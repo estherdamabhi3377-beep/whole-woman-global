@@ -1,12 +1,14 @@
 test("WHOLE Women Devotional Calendar lists twelve months with identifiable biblical women and references", () => {
-  const block = app.match(/const devotionals = \[([\\s\\S]*?)\\n\\];/);
+  const start = app.indexOf("const devotionals = [");
+  const end = app.indexOf("\\n];", start);
+  const block = start >= 0 && end > start ? app.slice(start, end) : "";
   assert.ok(block, "Devotional calendar data is present");
   const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  for (const month of months) assert.ok(block[1].includes(`["${month}"`), `Missing month: ${month}`);
-  assert.equal((block[1].match(/^  \["/gm) ?? []).length, 12);
-  assert.ok(!/Edith|requires confirmation|biblical identity.*confirm/i.test(block[1]), "Do not publish unresolved names or references");
-  assert.ok(block[1].includes("The Samaritan woman — John 4:1–42"));
-  assert.ok(block[1].includes("Leah — Genesis 29:16–35"));
+  for (const month of months) assert.ok(block.includes(`["${month}"`), `Missing month: ${month}`);
+  assert.equal((block.match(/^  \\["/gm) ?? []).length, 12);
+  assert.ok(!/Edith|requires confirmation|biblical identity.*confirm/i.test(block), "Do not publish unresolved names or references");
+  assert.ok(block.includes("The Samaritan woman — John 4:1–42"));
+  assert.ok(block.includes("Leah — Genesis 29:16–35"));
   assert.ok(app.includes("WHOLE Women Devotional Calendar"));
 });
 
