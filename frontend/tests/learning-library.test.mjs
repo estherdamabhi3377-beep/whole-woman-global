@@ -379,6 +379,8 @@ test("Health pathway validates saved reflections and announces storage failures 
   assert.ok(health.includes("modules.map(m=>m.title).filter(title=>value.includes(title))"), "Saved module progress should be limited to known modules and deduplicated in canonical order");
   assert.ok(health.includes("Object.entries(value).reduce<Record<string,string>>"), "Stored reflections should be filtered with a typed reducer compatible with the project TypeScript target");
   assert.ok(health.includes("modules.some(m=>key.startsWith(m.title+\"-\"))"));
+  assert.ok(health.includes("[0,1,2].some(i=>key===m.title+\"-\"+i)"), "Only the three real prompts for known modules should be restored");
+  assert.ok(health.includes("item.slice(0,5000)") && health.includes("maxLength={5000}"), "Health reflections should have a bounded size when restored and edited");
   assert.ok(health.includes("setStorageError(true)"));
   assert.ok(health.includes('role={storageError?"alert":"status"}'));
   assert.ok(health.includes("Your reflection is visible here but could not be saved."));
