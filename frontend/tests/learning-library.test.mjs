@@ -356,3 +356,18 @@ test("Journal provides accessible quick links to its major planning and privacy 
     assert.ok(app.includes('id="'+id+'"'));
   }
 });
+
+test("Health and Wellness pathway is integrated with seven evidence-conscious learning modules", () => {
+  const health = readFileSync(new URL("../src/Health.tsx", import.meta.url), "utf8");
+  assert.ok(app.includes('import Health from "./Health"'));
+  assert.ok(app.includes('["health","Health & Wellness"]'));
+  assert.ok(app.includes('{page==="health"&&<Health />}'));
+  for (const title of ["Build your health literacy","Nutrition and everyday nourishment","Movement, strength and restorative rest","Mental and emotional wellbeing","Reproductive, menstrual and sexual health","Pregnancy, postpartum and menopause","Prevention, screening and navigating care"]) {
+    assert.ok(health.includes(title), "Missing health module: " + title);
+  }
+  assert.ok(health.includes("not diagnosis or personal medical advice"));
+  assert.ok(health.includes('role="progressbar"'));
+  assert.ok(health.includes("wow-health-completed"));
+  assert.ok(health.includes("wow-health-reflections"));
+  assert.ok(health.includes("They are not encrypted or synchronised across devices."));
+});
