@@ -74,7 +74,12 @@ export default function Relationships() {
   const toggleCompleted = () => {
     const next = completed.includes(active) ? completed.filter((id) => id !== active) : [...completed, active].sort((a, b) => a - b);
     setCompleted(next);
-    try { localStorage.setItem("wwg-relationship-completed", JSON.stringify(next)); } catch { /* Keep learning available if storage is unavailable. */ }
+    try {
+      localStorage.setItem("wwg-relationship-completed", JSON.stringify(next));
+      setStorageWarning(false);
+    } catch {
+      setStorageWarning(true);
+    }
   };
   return (
     <section className="wow-section wwg-relationships" aria-labelledby="wwg-relationships-title">
@@ -103,13 +108,16 @@ export default function Relationships() {
                 <textarea id={"wwg-relationship-reflection-" + key} rows={3} value={answers[key] ?? ""} onChange={(event) => {
                   const next = { ...answers, [key]: event.target.value };
                   setAnswers(next);
-                  try { localStorage.setItem("wwg-relationship-reflections", JSON.stringify(next)); }
-                  catch { setStorageWarning(true); }
-                  if (storageWarning) setStorageWarning(false);
+                  try {
+                    localStorage.setItem("wwg-relationship-reflections", JSON.stringify(next));
+                    setStorageWarning(false);
+                  } catch {
+                    setStorageWarning(true);
+                  }
                 }} placeholder="Write only what feels safe and useful to you." />
               </li>;
             })}</ol>
-            <p className="wwg-reflection-privacy">These reflections are stored in this browser on this device. They are not sent to an account or server. Browser storage is not encrypted; avoid recording sensitive details on shared or monitored devices. Use the Journal data-export control if you want a backup.</p>
+            <p className="wwg-reflection-privacy">These reflections are stored in this browser on this device. They are not sent to an account or server. Browser storage is not encrypted; avoid recording sensitive details on shared or monitored devices. If someone may monitor your device, do not enter safety-sensitive information here. Use the Journal data-export control if you want a backup.</p>
           </div>
           <div className="wwg-practice"><h3>Practical exercise</h3><p>{current.practice}</p><p>You may adapt, postpone or skip this exercise. If it could increase risk or distress, prioritise your safety and seek appropriate support.</p></div>
           <div className="wwg-relationship-actions"><button type="button" className="wow-primary" onClick={toggleCompleted}>{completed.includes(active) ? "Mark module as not completed" : "Mark module as completed"}</button><button type="button" className="wow-primary" disabled={active === 0} onClick={() => setActive((value) => value - 1)}>Previous module</button><button type="button" className="wow-primary" disabled={active === modules.length - 1} onClick={() => setActive((value) => value + 1)}>Next module</button></div>
