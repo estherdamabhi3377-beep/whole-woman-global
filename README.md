@@ -21,7 +21,7 @@ Whole Woman Global is designed to support women across different ages, cultures,
 | Learn | Twelve foundational lessons, reflections, related lessons and local completion progress |
 | Relationships | Eight learning modules, saved reflections, practical exercises and local completion progress |
 | Financial Empowerment | Ten-module learning pathway with saved reflections, practical exercises and local completion progress (deployed successfully in the latest verified workflow; professional review remains outstanding) |
-| Career & Entrepreneurship | Nine-module career planning, job search, interview, negotiation and business learning pathway | Implemented; awaiting verification |
+| Career & Entrepreneurship | Nine-module career planning, job search, interview, negotiation and business learning pathway | Deployed successfully in the latest verified workflow; professional review remains outstanding |
 | Journal | Annual vision, quarterly goals, daily planning, year review, diary, prayer and notes |
 | About | Mission and transparent information about current services |
 
