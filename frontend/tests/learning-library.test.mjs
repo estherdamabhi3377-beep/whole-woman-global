@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const map = readFileSync(new URL("../CONTENT-MAP.md", import.meta.url), "utf8");
+const map = readFileSync(new URL("../../CONTENT-MAP.md", import.meta.url), "utf8");
 const enrichment = readFileSync(new URL("../src/lessonEnrichment.ts", import.meta.url), "utf8");
 const learn = readFileSync(new URL("../src/Learn.tsx", import.meta.url), "utf8");
 const app = readFileSync(new URL("../src/WOW.tsx", import.meta.url), "utf8");
