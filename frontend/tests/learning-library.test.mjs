@@ -24,8 +24,8 @@ test("every stable lesson ID has teaching, reflection and related content", () =
     assert.match(enrichment, new RegExp(`\\n  ${id}: \\{`), `Missing enrichment for lesson ${id}`);
   }
   assert.equal((enrichment.match(/^\s+\{ heading:/gm) ?? []).length, 48, "Expected four teaching sections per lesson");
-  assert.equal((enrichment.match(/reflectionQuestions:/g) ?? []).length, 12);
-  assert.equal((enrichment.match(/related:/g) ?? []).length, 12);
+  assert.equal((enrichment.match(/^\s+reflectionQuestions:/gm) ?? []).length, 12);
+  assert.equal((enrichment.match(/^\s+related:/gm) ?? []).length, 12);
 });
 
 test("all related-lesson links point to a real lesson", () => {
