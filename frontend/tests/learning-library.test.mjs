@@ -61,6 +61,19 @@ test("email signup is not presented as active before a provider is configured", 
   assert.ok(!app.includes("Join the community</button>"));
 });
 
+test("Relationships pathway is integrated with safety-first content", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  const master = readFileSync(new URL("../../content/relationships-partnership-master-knowledge-base.md", import.meta.url), "utf8");
+  assert.ok(app.includes('import Relationships from "./Relationships"'));
+  assert.ok(app.includes('"relationships"'));
+  assert.ok(app.includes('{page==="relationships"&&<Relationships />}'));
+  assert.equal((relationships.match(/title: "/g) ?? []).length, 8, "Expected eight learning modules");
+  assert.ok(relationships.includes("Your safety and freedom matter"));
+  assert.ok(relationships.includes("not therapy, legal advice or a safety service"));
+  assert.ok(master.includes("## Module 8 — Safety, coercion and help-seeking"));
+  assert.ok(master.includes("Local resource integrity"));
+});
+
 test("Learn connects to the existing enrichment and preserves the seven original pages", () => {
   assert.ok(learn.includes('from "./lessonEnrichment"'));
   for (const page of ["home", "period", "pregnancy", "food", "book", "journal", "about"]) {
