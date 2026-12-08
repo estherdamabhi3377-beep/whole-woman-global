@@ -85,6 +85,15 @@ test("Relationships tells learners when browser storage prevents a reflection fr
   assert.ok(relationships.includes('role="alert"'));
 });
 
+test("all eight Relationships modules have their own practical exercise", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  assert.equal((relationships.match(/practice: "/g) ?? []).length, 8);
+  assert.ok(relationships.includes("Write three values, three relationship needs"));
+  assert.ok(relationships.includes("After important conversations, note whether actions"));
+  assert.ok(relationships.includes("Hold a practical household meeting"));
+  assert.ok(relationships.includes("prioritise your safety and seek appropriate support"));
+});
+
 test("Relationships tracks completed modules separately from the module currently being viewed", () => {
   const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
   assert.ok(relationships.includes('localStorage.getItem("wwg-relationship-completed")'));
