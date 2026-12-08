@@ -67,7 +67,7 @@ The uploaded framework describes a much larger curriculum than the currently pub
 | Communication & relationships | Listening, assertiveness, repair, boundaries and difficult conversations | Partly represented in Learn lessons 3, 7–8 |
 | Leadership & influence | Self-leadership, ethical influence, decision-making and teams | Not yet a dedicated app pathway |
 | Career & entrepreneurship | Career planning, job search, negotiation, business foundations and work safety | Not yet a dedicated app pathway |
-| Financial empowerment | Budgeting, debt, savings, financial safety, investing literacy and retirement | Partly represented in Learn lesson 10 |
+| Financial empowerment | Budgeting, debt, savings, financial safety, investing literacy and retirement | Published: ten-module learning pathway; professional and jurisdiction-specific review remains required |
 | Health & wellness | Preventive care, nutrition, movement, sleep and life-stage health | Partly represented in Period, Pregnancy, Food & Body and Learn lesson 11 |
 | Pregnancy & postpartum | Antenatal care literacy, postpartum recovery, identity and mental health | Basic general information only; needs expert-reviewed pathway |
 | Menopause & hormonal health | Menopause transition, symptoms, treatment conversations and quality of life | Not yet a dedicated app pathway |
