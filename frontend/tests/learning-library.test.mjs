@@ -143,6 +143,16 @@ test("Financial Empowerment has ten complete learning modules and three reflecti
   assert.ok(finance.includes("Browser storage is not encrypted"));
 });
 
+test("Financial monthly money snapshot calculates without persisting sensitive amounts", () => {
+  const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
+  assert.ok(finance.includes("Your monthly money snapshot"));
+  assert.ok(finance.includes("const moneyTotals = useMemo"));
+  assert.ok(finance.includes("income - expenses"));
+  assert.ok(finance.includes("The figures are not saved to browser storage"));
+  assert.ok(finance.includes("Clear figures"));
+  assert.ok(!finance.includes('localStorage.setItem("wwg-finance-money'));
+});
+
 test("Financial Empowerment avoids credential collection and personalised financial advice", () => {
   const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
   assert.ok(finance.includes("not personal financial, investment, tax, pension, insurance, credit or legal advice"));
