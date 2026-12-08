@@ -49,3 +49,10 @@
   .wow-bottom-nav{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
   .wow-bottom-nav button{flex:0 0 auto;min-width:68px;white-space:nowrap}
 }
+
+
+/* Accessible saved reflections in the foundational learning pathway */
+.wwg-reflection .wwg-learning-reflection-label{display:block;color:var(--deep);font-size:14px;font-weight:650;line-height:1.65;margin:12px 0 8px}
+.wwg-reflection textarea{display:block;width:100%;min-height:88px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;color:var(--ink);font:inherit;font-size:14px;line-height:1.6}
+.wwg-reflection textarea:focus-visible{outline:3px solid #b56d99;outline-offset:2px}
+.wwg-reflection .wwg-reflection-privacy{font-size:12px;line-height:1.7;color:var(--muted);margin-top:14px}
