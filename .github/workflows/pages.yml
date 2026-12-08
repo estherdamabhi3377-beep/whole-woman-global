@@ -29,7 +29,7 @@ jobs:
         run: npm install
       - name: Build the website
         working-directory: frontend
-        run: npm run build
+        run: npm run typecheck && npm test && npm run build
       - name: Prepare website files for publishing
         uses: actions/upload-pages-artifact@v3
         with:
