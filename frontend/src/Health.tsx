@@ -39,7 +39,7 @@ const modules: HealthModule[] = [
   ],practice:"Create a simple personal care note: emergency contact, nearest suitable health facility, current medicines/allergies and three questions for your next check-up.",prompts:["Which preventive service should I ask about?","Do I know where to seek urgent help locally?","What practical barrier can I plan around now?"]}
 ];
 
-const readProgress = (): string[] => { try { const value=JSON.parse(localStorage.getItem("wow-health-completed")||"[]"); return Array.isArray(value)?value.filter((x):x is string=>typeof x==="string"&&modules.some(m=>m.title===x)):[]; } catch { return []; } };
+const readProgress = (): string[] => { try { const value=JSON.parse(localStorage.getItem("wow-health-completed")||"[]"); return Array.isArray(value)?modules.map(m=>m.title).filter(title=>value.includes(title)):[]; } catch { return []; } };
 const readReflections = (): Record<string,string> => { try { const value=JSON.parse(localStorage.getItem("wow-health-reflections")||"{}"); if(!value||typeof value!=="object"||Array.isArray(value))return {}; return Object.entries(value).reduce<Record<string,string>>((safe,[key,item])=>{if(typeof item==="string"&&modules.some(m=>key.startsWith(m.title+"-")))safe[key]=item;return safe;},{}); } catch { return {}; } };
 export default function Health(){
  const [active,setActive]=useState(0),[completed,setCompleted]=useState<string[]>(readProgress),[reflection,setReflection]=useState<Record<string,string>>(readReflections),[notice,setNotice]=useState(""),[storageError,setStorageError]=useState(false);
