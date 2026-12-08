@@ -85,7 +85,7 @@ export default function Relationships() {
       <div className="wwg-relationship-progress"><div><strong>{completed.length} of {modules.length} modules completed</strong><span>{progress}% learning progress</span></div><div role="progressbar" aria-label="Completed relationship modules" aria-valuemin={0} aria-valuemax={modules.length} aria-valuenow={completed.length}><span style={{width: progress + "%"}} /></div></div>
       <div className="wwg-relationship-layout">
         <nav className="wwg-relationship-nav" aria-label="Relationship learning modules">
-          {modules.map((module, index) => <button type="button" key={module.title} className={active === index ? "selected" : ""} aria-current={active === index ? "step" : undefined} onClick={() => {setActive(index);setShowReflection(false);}}><span>{String(index + 1).padStart(2,"0")}</span>{module.title}{completed.includes(index) && <span className="wwg-relationship-complete" aria-label="Completed">✓</span>}</button>)}
+          {modules.map((module, index) => <button type="button" key={module.title} className={active === index ? "selected" : ""} aria-current={active === index ? "step" : undefined} onClick={() => setActive(index)}><span>{String(index + 1).padStart(2,"0")}</span>{module.title}{completed.includes(index) && <span className="wwg-relationship-complete" aria-label="Completed">✓</span>}</button>)}
         </nav>
         <article className="wow-card wwg-relationship-content">
           <span className="wow-kicker">MODULE {String(active + 1).padStart(2,"0")}</span>
