@@ -3,6 +3,7 @@ import Learn from "./Learn";
 import Relationships from "./Relationships";
 import Finance from "./Finance";
 import Career from "./Career";
+import Health from "./Health";
 
 type Page = "home" | "period" | "pregnancy" | "food" | "book" | "journal" | "about" | "learn" | "relationships" | "finance" | "career";
 const pillars = [
@@ -58,7 +59,7 @@ function App(){
  const fmt=(d:Date)=>d.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
  const next=last?addDays(last,cycle):null, ov=last?addDays(last,cycle-14):null, weightKg=weight?(weightUnit==="kg"?Number(weight):Number(weight)*0.453592):0, heightM=height?(heightUnit==="cm"?Number(height)/100:Number(height)*0.0254):0, bmi=weightKg>0&&heightM>0?weightKg/(heightM**2):null;
  const chapters=bookChapters.filter(c=>(c.title+" "+c.text+" "+c.pillar).toLowerCase().includes(bookSearch.toLowerCase()));
- const nav=[["home","Home"],["period","Period"],["pregnancy","Pregnancy"],["food","Food & Body"],["book","My Book"],["learn","Learn"],["relationships","Relationships"],["finance","Financial Empowerment"],["career","Career & Entrepreneurship"],["journal","Journal"],["about","About"]] as [Page,string][];
+ const nav=[["home","Home"],["period","Period"],["pregnancy","Pregnancy"],["food","Food & Body"],["book","My Book"],["learn","Learn"],["relationships","Relationships"],["finance","Financial Empowerment"],["career","Career & Entrepreneurship"],["health","Health & Wellness"],["journal","Journal"],["about","About"]] as [Page,string][];
  const go=(p:Page)=>{setPage(p);window.scrollTo({top:0,behavior:"smooth"});};
  const toggle=(arr:string[],v:string,set:(v:string[])=>void)=>set(arr.includes(v)?arr.filter(x=>x!==v):[...arr,v]);
  const footer=<footer className="wow-footer"><b>WHOLE WOMAN GLOBAL</b><p>A place for women to learn, reflect and flourish through every season of WHOLE WOMANHOOD.</p><strong>You are strong. You are beautiful. You are a Woman.</strong><small>Educational content only. Not a substitute for professional medical care.</small></footer>;
@@ -74,6 +75,7 @@ function App(){
   {page==="relationships"&&<Relationships />}
  {page==="finance"&&<Finance />}
  {page==="career"&&<Career />}
+ {page==="health"&&<Health />}
  {page==="about"&&<section className="wow-section"><span className="wow-kicker">OUR PURPOSE</span><h1>About Whole Woman Global</h1><div className="wow-card"><p>Whole Woman Global is a learning and reflection space created to support women across the many dimensions of life: faith, relationships, family, health, financial wellbeing, identity and purpose.</p><p>Its foundation draws from the five pillars in the journal: Faith, Family & Friends, Finance, Femininity and Fulfilment. The platform welcomes women across cultures and countries, while respecting that every woman’s circumstances and choices are different.</p><p>Our mission includes making room for women facing loss, hardship and isolation, including widows, and helping women find knowledge, practical tools, community and renewed direction.</p></div><div className="wow-card"><h2>Stay connected</h2><p>We are preparing a secure email-update service. Email registration is not open yet, so this page will not ask you to submit an address until subscriptions can be handled properly.</p><p><strong>Coming soon:</strong> thoughtful updates, new learning pathways and community announcements.</p></div></section>}
  </main>{footer}<div className="wow-bottom-nav">{nav.map(([p,n])=><button key={p} className={page===p?"active":""} onClick={()=>go(p)}>{n}</button>)}</div></div>
 }
