@@ -157,6 +157,13 @@ test("Financial Empowerment is integrated into the application navigation", () =
   assert.ok(app.includes('{page==="finance"&&<Finance />}'));
 });
 
+test("home search routes financial topics to the Financial Empowerment pathway", () => {
+  for (const term of ['v.includes("finance")','v.includes("money")','v.includes("budget")','v.includes("debt")','v.includes("savings")','v.includes("income")','v.includes("business")','v.includes("investment")']) {
+    assert.ok(app.includes(term), `Missing financial search route: ${term}`);
+  }
+  assert.ok(app.includes('?"finance":v.includes("learn")'));
+});
+
 test("home search routes common topics to the relevant sections", () => {
   assert.ok(app.includes('v.includes("relationship")'));
   assert.ok(app.includes('v.includes("preg")||v.includes("baby")'));
