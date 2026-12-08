@@ -255,7 +255,8 @@ test("cycle and meal tools handle browser storage failures without losing entere
   assert.ok(app.includes('writeLS("wow-cycle-length"'));
   assert.ok(app.includes('writeLS("wow-period-length"'));
   assert.ok(app.includes("Your cycle entry could not be saved"));
-  assert.ok(app.includes("Your meal plan could not be saved"));
+  assert.ok(app.includes("Your browser could not save the meal notes and shopping list."));
+  assert.ok(app.includes("Your entries remain visible while this page is open."));
 });
 
 test("BMI screening clearly excludes pregnancy and people under 18", () => {
@@ -322,7 +323,7 @@ test("pregnancy last-period input rejects invalid and future dates before saving
 });
 
 test("Food and Body warns when meal-plan saving fails and explains browser-local privacy", () => {
-  assert.ok(app.includes('const [foodStorageWarning,setFoodStorageWarning]=useState(false)'));
+  assert.ok(app.includes("[foodStorageWarning,setFoodStorageWarning]=useState(false)"));
   assert.ok(app.includes("setFoodStorageWarning(true)"));
   assert.ok(app.includes("setFoodStorageWarning(false)"));
   assert.ok(app.includes("Your browser could not save the meal notes and shopping list."));
