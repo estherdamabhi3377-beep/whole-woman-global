@@ -161,7 +161,7 @@ test("Career and Entrepreneurship pathway includes nine modules and practical te
   assert.equal((career.match(/prompts: \[/g) ?? []).length, 9);
   assert.equal((career.match(/practice: "/g) ?? []).length, 9);
   assert.equal((master.match(/^## Module \d+/gm) ?? []).length, 9);
-  assert.ok(career.includes("Career & Entrepreneurship"));
+  assert.ok(career.includes("CAREER & ENTREPRENEURSHIP"));
   assert.ok(career.includes("wwg-career-reflections"));
   assert.ok(career.includes("wwg-career-completed"));
   assert.ok(career.includes("Do not enter passwords"));
@@ -216,7 +216,7 @@ test("home search routes financial topics to the Financial Empowerment pathway",
   for (const term of ['v.includes("finance")','v.includes("money")','v.includes("budget")','v.includes("debt")','v.includes("savings")','v.includes("income")','v.includes("business")','v.includes("investment")']) {
     assert.ok(app.includes(term), `Missing financial search route: ${term}`);
   }
-  assert.ok(app.includes('?"finance":v.includes("learn")'));
+  assert.ok(app.includes('?"finance":v.includes("career")'));
 });
 
 test("home search routes common topics to the relevant sections", () => {
