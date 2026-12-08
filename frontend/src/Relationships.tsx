@@ -68,6 +68,7 @@ export default function Relationships() {
   const [active, setActive] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>(readRelationshipReflections);
   const [completed, setCompleted] = useState<number[]>(readRelationshipProgress);
+  const [storageWarning, setStorageWarning] = useState(false);
   const current = modules[active];
   const progress = useMemo(() => Math.round((completed.length / modules.length) * 100), [completed]);
   const toggleCompleted = () => {
@@ -94,6 +95,7 @@ export default function Relationships() {
           <div className="wwg-reflection">
             <h3>Reflect at your own pace</h3>
             <p>You may answer any question, skip any question or return later. Your reflections are private to this browser profile.</p>
+            {storageWarning && <p role="alert" className="wwg-storage-warning">This browser could not save your latest reflection. Your answer remains visible while this page is open. Please copy it somewhere safe before leaving this page.</p>}
             <ol>{current.prompts.map((prompt, index) => {
               const key = String(active) + "-" + String(index);
               return <li key={key}>
@@ -101,7 +103,9 @@ export default function Relationships() {
                 <textarea id={"wwg-relationship-reflection-" + key} rows={3} value={answers[key] ?? ""} onChange={(event) => {
                   const next = { ...answers, [key]: event.target.value };
                   setAnswers(next);
-                  try { localStorage.setItem("wwg-relationship-reflections", JSON.stringify(next)); } catch { /* Keep the pathway usable if storage is unavailable. */ }
+                  try { localStorage.setItem("wwg-relationship-reflections", JSON.stringify(next)); }
+                  catch { setStorageWarning(true); }
+                  if (storageWarning) setStorageWarning(false);
                 }} placeholder="Write only what feels safe and useful to you." />
               </li>;
             })}</ol>
