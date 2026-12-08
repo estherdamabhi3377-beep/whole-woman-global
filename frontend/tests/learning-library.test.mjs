@@ -78,6 +78,13 @@ test("Relationships pathway is integrated with safety-first content", () => {
   assert.ok(master.includes("Local resource integrity"));
 });
 
+test("Relationships tells learners when browser storage prevents a reflection from saving", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  assert.ok(relationships.includes("This browser could not save your latest reflection"));
+  assert.ok(relationships.includes("Your answer remains visible while this page is open"));
+  assert.ok(relationships.includes('role="alert"'));
+});
+
 test("Relationships tracks completed modules separately from the module currently being viewed", () => {
   const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
   assert.ok(relationships.includes('localStorage.getItem("wwg-relationship-completed")'));
