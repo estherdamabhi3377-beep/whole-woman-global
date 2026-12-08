@@ -130,6 +130,33 @@ test("relationship reflections persist by module and prompt with a browser-local
   assert.ok(relationships.includes("Browser storage is not encrypted"));
 });
 
+test("Financial Empowerment has ten complete learning modules and three reflections each", () => {
+  const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
+  const master = readFileSync(new URL("../../content/financial-empowerment-master-knowledge-base.md", import.meta.url), "utf8");
+  assert.equal((finance.match(/title: "/g) ?? []).length, 10);
+  assert.equal((finance.match(/prompts: \[/g) ?? []).length, 10);
+  assert.equal((finance.match(/practice: "/g) ?? []).length, 10);
+  assert.equal((finance.match(/^      \["/gm) ?? []).length, 30);
+  assert.equal((master.match(/^## Module \d+/gm) ?? []).length, 10);
+  assert.ok(finance.includes("wwg-finance-reflections"));
+  assert.ok(finance.includes("wwg-finance-completed"));
+  assert.ok(finance.includes("Browser storage is not encrypted"));
+});
+
+test("Financial Empowerment avoids credential collection and personalised financial advice", () => {
+  const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
+  assert.ok(finance.includes("not personal financial, investment, tax, pension, insurance, credit or legal advice"));
+  assert.ok(finance.includes("Do not enter bank details, account numbers, passwords, PINs"));
+  assert.ok(finance.includes("seek qualified local advice"));
+});
+
+test("Financial Empowerment is integrated into the application navigation", () => {
+  assert.ok(app.includes('import Finance from "./Finance"'));
+  assert.ok(app.includes('"finance"'));
+  assert.ok(app.includes('["finance","Financial Empowerment"]'));
+  assert.ok(app.includes('{page==="finance"&&<Finance />}'));
+});
+
 test("home search routes common topics to the relevant sections", () => {
   assert.ok(app.includes('v.includes("relationship")'));
   assert.ok(app.includes('v.includes("preg")||v.includes("baby")'));
