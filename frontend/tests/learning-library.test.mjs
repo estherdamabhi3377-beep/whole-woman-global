@@ -334,6 +334,9 @@ test("Food and Body warns when meal-plan saving fails and explains browser-local
 });
 
 test("Journal backup restore validates the file, scopes imported keys and confirms replacement", () => {
+  assert.ok(app.includes('const payload={product:"Whole Woman Global",exportedAt:new Date().toISOString()'));
+  assert.ok(app.includes('Object.keys(localStorage).filter(key=>key.startsWith("wow-")||key.startsWith("wwg-"))'));
+  assert.ok(app.includes("JSON.stringify(payload,null,2)"));
   assert.ok(app.includes("const importPersonalData=(file:File|null)=>"));
   assert.ok(app.includes("file.size>2*1024*1024"));
   assert.ok(app.includes('parsed?.product!=="Whole Woman Global"'));
