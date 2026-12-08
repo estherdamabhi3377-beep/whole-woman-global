@@ -143,6 +143,17 @@ test("Relationships pathway contains eight modules with practical teaching and s
   assert.ok(relationships.includes("wwg-relationship-completed"));
 });
 
+test("Career planning and business idea tools provide copyable in-session templates", () => {
+  const career = readFileSync(new URL("../src/Career.tsx", import.meta.url), "utf8");
+  assert.ok(career.includes("My next career step"));
+  assert.ok(career.includes("Copy my career plan"));
+  assert.ok(career.includes("Start with a customer problem"));
+  assert.ok(career.includes("Copy my business test"));
+  assert.ok(career.includes("navigator.clipboard"));
+  assert.ok(!career.includes('localStorage.setItem("wwg-career-plan'));
+  assert.ok(!career.includes('localStorage.setItem("wwg-business-plan'));
+});
+
 test("Career and Entrepreneurship pathway includes nine modules and practical templates", () => {
   const career = readFileSync(new URL("../src/Career.tsx", import.meta.url), "utf8");
   const master = readFileSync(new URL("../../content/career-entrepreneurship-master-knowledge-base.md", import.meta.url), "utf8");
