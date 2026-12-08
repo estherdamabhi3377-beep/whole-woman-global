@@ -75,3 +75,8 @@ The Relationships & Partnership Master Knowledge Base is in [content/relationshi
 ## Contributing
 
 Preserve the existing architecture and user-facing functionality. Keep content original, accessible, non-shaming and safety-aware. Update the content map when adding or changing pathways. Never represent a planned service as active until its implementation, privacy requirements and operational readiness have been verified.
+
+
+## Health & Wellness pathway
+
+The first integrated Health & Wellness learning pathway contains seven modules covering health literacy, nutrition, movement and rest, mental and emotional wellbeing, reproductive and menstrual health, pregnancy/postpartum/menopause, and preventive care. Each module includes practical reflection and locally stored progress. The material is educational and requires qualified clinical review before being relied upon as clinical guidance. Progress and reflections remain in browser local storage; they are not encrypted or synchronised.
