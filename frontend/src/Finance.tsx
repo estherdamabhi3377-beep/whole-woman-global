@@ -143,6 +143,24 @@ export default function Finance() {
   const [answers, setAnswers] = useState<Record<string, string>>(readSaved);
   const [completed, setCompleted] = useState<number[]>(readCompleted);
   const [storageWarning, setStorageWarning] = useState(false);
+  const [money, setMoney] = useState({ housing: "", food: "", utilities: "", transport: "", healthCare: "", educationCare: "", debt: "", other: "", income: "" });
+  const moneyFields: { key: keyof typeof money; label: string }[] = [
+    { key: "income", label: "Total income available this month" },
+    { key: "housing", label: "Housing and accommodation" },
+    { key: "food", label: "Food and household essentials" },
+    { key: "utilities", label: "Utilities and communication" },
+    { key: "transport", label: "Transport" },
+    { key: "healthCare", label: "Healthcare and care responsibilities" },
+    { key: "educationCare", label: "Education and dependent care" },
+    { key: "debt", label: "Debt and required repayments" },
+    { key: "other", label: "Other essential commitments" }
+  ];
+  const moneyTotals = useMemo(() => {
+    const amount = (value: string) => value.trim() === "" ? 0 : Math.max(0, Number(value) || 0);
+    const income = amount(money.income);
+    const expenses = moneyFields.filter((field) => field.key !== "income").reduce((total, field) => total + amount(money[field.key]), 0);
+    return { income, expenses, remaining: income - expenses, hasInput: Object.values(money).some((value) => value.trim() !== "") };
+  }, [money]);
   const current = modules[active];
   const progress = useMemo(() => Math.round(completed.length / modules.length * 100), [completed]);
   const saveAnswer = (key: string, value: string) => {
@@ -173,6 +191,21 @@ export default function Finance() {
       <p>This learning pathway supports women at different income levels and life stages. Start where you are. Your financial circumstances are not a measure of your worth.</p>
       <div className="wow-info"><strong>Important:</strong> This is general financial education, not personal financial, investment, tax, pension, insurance, credit or legal advice. Rules differ by country. Verify providers and local requirements through official sources and seek appropriately qualified advice for individual decisions.</div>
       <div className="wow-info"><strong>Protect your information:</strong> Do not enter bank details, account numbers, passwords, PINs, one-time codes, identity documents or safety-sensitive information. Reflections are stored in this browser only; they are not encrypted or synchronised. Avoid using this feature on shared or monitored devices.</div>
+      <section className="wow-card wwg-money-snapshot" aria-labelledby="wwg-money-snapshot-title">
+        <span className="wow-kicker">A PRACTICAL TOOL</span>
+        <h2 id="wwg-money-snapshot-title">Your monthly money snapshot</h2>
+        <p>Enter approximate amounts in one currency of your choice. This quick calculation is temporary: the figures are not saved to browser storage. Include only what feels safe to enter on this device.</p>
+        <div className="wwg-money-fields">
+          {moneyFields.map((field) => <label key={field.key}>{field.label}<input type="number" min="0" step="any" inputMode="decimal" value={money[field.key]} onChange={(event) => setMoney((previous) => ({ ...previous, [field.key]: event.target.value }))} placeholder="0.00" /></label>)}
+        </div>
+        <div className="wwg-money-results" aria-live="polite">
+          <div><span>Total income</span><strong>{moneyTotals.income.toLocaleString(undefined,{maximumFractionDigits:2})}</strong></div>
+          <div><span>Essential costs and repayments</span><strong>{moneyTotals.expenses.toLocaleString(undefined,{maximumFractionDigits:2})}</strong></div>
+          <div><span>{moneyTotals.remaining >= 0 ? "Amount remaining" : "Shortfall"}</span><strong>{Math.abs(moneyTotals.remaining).toLocaleString(undefined,{maximumFractionDigits:2})}</strong></div>
+        </div>
+        <p className="wwg-money-note">{!moneyTotals.hasInput ? "Enter figures to see a simple overview." : moneyTotals.remaining < 0 ? "Your listed commitments are higher than the income entered. This is information, not a personal failure. Review the figures and consider safe, qualified support if essential needs cannot be met." : "This is a simple overview, not a complete budget. Remember irregular costs, savings goals, taxes and other responsibilities that may not be listed."}</p>
+        <button type="button" className="wow-primary" onClick={() => setMoney({ housing: "", food: "", utilities: "", transport: "", healthCare: "", educationCare: "", debt: "", other: "", income: "" })}>Clear figures</button>
+      </section>
       <div className="wwg-relationship-progress"><div><strong>{completed.length} of {modules.length} modules completed</strong><span>{progress}% learning progress</span></div><div role="progressbar" aria-label="Completed financial empowerment modules" aria-valuemin={0} aria-valuemax={modules.length} aria-valuenow={completed.length}><span style={{width: progress + "%"}} /></div></div>
       <div className="wwg-relationship-layout">
         <nav className="wwg-relationship-nav" aria-label="Financial empowerment modules">
