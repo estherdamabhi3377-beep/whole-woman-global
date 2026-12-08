@@ -148,10 +148,11 @@ Repository: https://github.com/estherdamabhi3377-beep/whole-woman-global
 Live site: https://estherdamabhi3377-beep.github.io/whole-woman-global/
 
 
-## Relationships & Partnership pathway — first app release
+## Relationships & Partnership pathway — published first release
 
-- Master knowledge base: `content/relationships-partnership-master-knowledge-base.md` (8 original modules; editorial draft).
-- App experience: `frontend/src/Relationships.tsx` (8 navigable modules, reflections held in page memory only, progress indicator, safety-first notice).
+- Master knowledge base: `content/relationships-partnership-master-knowledge-base.md` (eight modules; original editorial draft).
+- App experience: `frontend/src/Relationships.tsx` (eight navigable modules, three saved reflection prompts per module, optional practical exercises, locally stored completion progress, and safety-first guidance).
+- Reflections and completion progress are stored in browser local storage on the current device and browser profile. They are not encrypted, account-backed or synchronised. Do not enter safety-sensitive details on a shared or monitored device.
 - Integrated into the main application as the Relationships section.
 - Covers self-knowledge, discernment, communication and boundaries, conflict and trust, consent and intimacy, parenting and shared responsibilities, relationship transitions, and safety/help-seeking.
-- Expert review still required for clinical sexual-health, domestic-abuse, safeguarding and jurisdiction-specific legal material. Country-specific emergency and support contacts must be verified before publication.
+- Expert review remains required for clinical sexual-health, domestic-abuse, safeguarding and jurisdiction-specific legal material. Country-specific emergency and support contacts must be verified before publication.
