@@ -110,7 +110,7 @@ export default function Relationships() {
               return <li key={key}>
                 <label className="wwg-relationship-reflection-label" htmlFor={"wwg-relationship-reflection-" + key}>{prompt}</label>
                 <textarea id={"wwg-relationship-reflection-" + key} rows={3} maxLength={5000} value={answers[key] ?? ""} onChange={(event) => {
-                  const next = { ...answers, [key]: event.target.value };
+                  const next = { ...answers, [key]: event.target.value.slice(0, 5000) };
                   setAnswers(next);
                   try {
                     localStorage.setItem("wwg-relationship-reflections", JSON.stringify(next));
