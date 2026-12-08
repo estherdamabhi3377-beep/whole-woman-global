@@ -7,22 +7,22 @@ const pillars = [
   {name:"Faith",tag:"Grow in your relationship with God",body:"Make room for prayer, Scripture, worship, fellowship and a faith that shapes everyday choices. Your spiritual life can steady you through work, family, uncertainty and change."},
   {name:"Family & Friends",tag:"Build relationships with care",body:"Nurture healthy connection through time, honest communication, shared responsibility, kindness and boundaries. Community matters; you do not have to carry every season alone."},
   {name:"Finance",tag:"Manage money with wisdom",body:"Understand your income, spending, savings, debt and opportunities. Money is a tool for meeting needs, creating choices and contributing to the people and causes that matter."},
-  {name:"Femininity",tag:"Care for your whole self",body:"Attend to your physical health, appearance, rest, nutrition, movement and changing seasons of womanhood. Care is not vanity; it is part of looking after the life entrusted to you."},
+  {name:"Femininity",tag:"Care for your whole self",body:"Attend to your physical health, appearance, rest, nutrition, movement and changing seasons of WHOLE WOMANHOOD. Care is not vanity; it is part of looking after the life entrusted to you."},
   {name:"Fulfilment",tag:"Live with purpose and contribution",body:"Use your gifts in ways that serve others and build a meaningful life. Your contribution may grow through work, business, learning, parenting, mentoring, creativity or community service."}
 ];
 const devotionals = [
-  ["January","Ruth, Abigail and Naomi","Faith, loyalty, courage and wise choices"],
-  ["February","Deborah, Hannah and Jael","Leadership, prayer and courage"],
-  ["March","Hannah, Esther and Vashti","Voice, influence and conviction"],
-  ["April","The daughters of Zelophehad","Identity, justice and inheritance"],
-  ["May","Mary Magdalene and Noah’s wife","Faithfulness and resilience"],
-  ["June","Rahab, Delilah and Priscilla","Discernment, influence and service"],
-  ["July","Mary of Bethany and Bathsheba","Devotion, choices and restoration"],
-  ["August","Lois, Eunice, Eve and Rhoda","Legacy, faith and responsibility"],
-  ["September","Jezebel and the widow of Zarephath","Influence, stewardship and discernment"],
-  ["October","Sarah and Hagar","Waiting, decisions and trust"],
-  ["November","Edith, the Samaritan woman and Leah","Encounter, identity and renewal"],
-  ["December","Mary and Elizabeth; Anna","Purpose, encouragement and hope"]
+  ["January", "Ruth — Ruth 1:1–4:22; Naomi — Ruth 1:1–4:22; Abigail — 1 Samuel 25:2–42", "Loyalty, courage, wise counsel and faithful relationships"],
+  ["February", "Deborah — Judges 4:1–5:31; Hannah — 1 Samuel 1:1–2:21; Jael — Judges 4:17–22; 5:24–27", "Leadership, prayer, courage and decisive action"],
+  ["March", "Esther — Esther 1:1–10:3; Vashti — Esther 1:9–22", "Courage, conviction, voice and influence"],
+  ["April", "The daughters of Zelophehad — Numbers 27:1–11; 36:1–12", "Identity, justice, inheritance and speaking with courage"],
+  ["May", "Mary Magdalene — Luke 8:1–3; John 20:1–18; Noah’s wife (unnamed) — Genesis 6:18; 7:7; 8:16–18", "Faithfulness, witness and perseverance through uncertainty"],
+  ["June", "Rahab — Joshua 2:1–24; 6:22–25; Delilah — Judges 16:4–22; Priscilla — Acts 18:1–3, 18–28; Romans 16:3–5", "Discernment, influence, choices and service"],
+  ["July", "Mary of Bethany — Luke 10:38–42; John 11:1–44; 12:1–8; Bathsheba — 2 Samuel 11:1–12:25; 1 Kings 1:11–31", "Devotion, difficult choices, restoration and wisdom"],
+  ["August", "Lois — 2 Timothy 1:5; Eunice — 2 Timothy 1:5; Acts 16:1; Eve — Genesis 2:18–4:2; Rhoda — Acts 12:12–17", "Faith passed between generations, responsibility and legacy"],
+  ["September", "Jezebel — 1 Kings 16:29–33; 18:4, 13, 19; 19:1–2; 21:1–29; 2 Kings 9:30–37; the widow of Zarephath — 1 Kings 17:8–24", "Influence, integrity, stewardship and discernment"],
+  ["October", "Sarah — Genesis 12:10–20; 16:1–16; 17:15–21; 18:1–15; 21:1–7; Hebrews 11:11; Hagar — Genesis 16:1–16; 21:8–21", "Waiting, difficult decisions, trust and God’s care"],
+  ["November", "Edith — biblical identity and passage require confirmation; the Samaritan woman — John 4:1–42; Leah — Genesis 29:16–35; 30:1–21; 49:29–31", "Encounter, identity, longing and renewal"],
+  ["December", "Mary, mother of Jesus — Luke 1:26–56; 2:1–20; Elizabeth — Luke 1:5–25, 39–45, 57–66; Anna — Luke 2:36–38", "Purpose, encouragement, hope and faithful expectation"]
 ];
 const bookChapters = [
  {title:"The Five Pillars of WHOLE WOMANHOOD",pillar:"Foundations",text:"A whole life is not built in one area alone. Faith, family and friends, finance, femininity and fulfilment work together. Give each pillar a place in your plans, without demanding perfection from yourself."},
