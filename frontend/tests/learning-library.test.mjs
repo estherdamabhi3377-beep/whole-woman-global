@@ -94,6 +94,21 @@ test("home search routes common topics to the relevant sections", () => {
   assert.ok(app.includes('v.includes("learn")||v.includes("lesson")||v.includes("course")'));
 });
 
+test("cycle and meal tools handle browser storage failures without losing entered values", () => {
+  assert.ok(app.includes("function writeLS(key:string,value:string):boolean"));
+  assert.ok(app.includes('writeLS("wow-last-period"'));
+  assert.ok(app.includes('writeLS("wow-cycle-length"'));
+  assert.ok(app.includes('writeLS("wow-period-length"'));
+  assert.ok(app.includes("Your cycle entry could not be saved"));
+  assert.ok(app.includes("Your meal plan could not be saved"));
+});
+
+test("BMI screening clearly excludes pregnancy and people under 18", () => {
+  assert.ok(app.includes("For adults aged 18 and over; not for pregnancy or for assessing children and teenagers."));
+  assert.ok(app.includes('max={weightUnit==="kg"?700:1543}'));
+  assert.ok(app.includes('max={heightUnit==="cm"?300:120}'));
+});
+
 test("cycle and pregnancy date inputs prevent future dates and retain the selected date", () => {
   assert.equal((app.match(/type="date" max=\{localDateValue\(\)\}/g) ?? []).length, 2);
   assert.ok(app.includes('localStorage.setItem("wow-last-period",e.target.value)'));
