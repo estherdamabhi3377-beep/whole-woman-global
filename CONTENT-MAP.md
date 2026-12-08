@@ -113,6 +113,15 @@ Every pathway should have two linked layers:
 7. Include diverse family structures, single women, widows, women without children, disabled women, women with chronic conditions and women from different cultural and religious backgrounds.
 8. Do not infer a woman's identity, beliefs, health status or life stage from browsing behaviour.
 
+## Financial Empowerment pathway — master curriculum draft
+
+- Master knowledge base: `content/financial-empowerment-master-knowledge-base.md` (ten modules, practical worksheets, FAQs, safety and editorial guidance).
+- Status: curriculum draft created; not yet integrated into the live application and not yet professionally reviewed.
+- Covers financial foundations, spending plans, savings, debt and credit, financial safety, income and skills, entrepreneurship, investing literacy, insurance and retirement, and decisions across life stages.
+- All content is general education, not individual financial, investment, tax, pension, insurance, credit or legal advice.
+- Country-specific financial rules and consumer-protection resources must be checked against current official sources before publication. Do not recommend products, promise returns or imply that any business or investment will succeed.
+- The future app experience should use hypothetical examples and optional browser-local worksheets. Do not collect bank credentials, account numbers, PINs, one-time codes or identity documents.
+
 ## Resources identified in the project library
 
 - framework.docx: large curriculum and platform strategy source. It contains useful topic structures but also inconsistent status claims and some medical assertions that require independent verification. Its content is source material, not evidence that the corresponding pathways have been implemented.
