@@ -155,10 +155,10 @@ export default function Career() {
     try { localStorage.setItem("wwg-career-completed", JSON.stringify(next)); setStorageWarning(false); }
     catch { setStorageWarning(true); }
   };
-  const careerPlan = [
+  const careerPlan: [string, string][] = [
     ["Career goal", goal], ["Strengths to use", strength], ["Evidence or experience", evidence], ["Next action", nextStep], ["Review date", reviewDate]
   ];
-  const businessPlan = [
+  const businessPlan: [string, string][] = [
     ["Customer", ideaCustomer], ["Problem", ideaProblem], ["Offer", ideaOffer], ["Estimated test cost", ideaCost], ["Small test", ideaTest]
   ];
   const copyPlan = (items: [string, string][]) => {
