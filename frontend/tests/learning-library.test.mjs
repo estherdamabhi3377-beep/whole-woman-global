@@ -371,3 +371,15 @@ test("Health and Wellness pathway is integrated with seven evidence-conscious le
   assert.ok(health.includes("wow-health-reflections"));
   assert.ok(health.includes("They are not encrypted or synchronised across devices."));
 });
+
+
+test("Health pathway validates saved reflections and announces storage failures accessibly", () => {
+  const health = readFileSync(new URL("../src/Health.tsx", import.meta.url), "utf8");
+  assert.ok(health.includes("const readReflections = (): Record<string,string>"));
+  assert.ok(health.includes("Object.fromEntries(Object.entries(value).filter"));
+  assert.ok(health.includes("modules.some(m=>key.startsWith(m.title+\"-\"))"));
+  assert.ok(health.includes("setStorageError(true)"));
+  assert.ok(health.includes('role={storageError?"alert":"status"}'));
+  assert.ok(health.includes("Your reflection is visible here but could not be saved."));
+  assert.ok(health.includes("Your progress could not be saved in this browser."));
+});
