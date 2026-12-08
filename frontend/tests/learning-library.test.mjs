@@ -130,6 +130,19 @@ test("relationship reflections persist by module and prompt with a browser-local
   assert.ok(relationships.includes("Browser storage is not encrypted"));
 });
 
+test("Relationships pathway contains eight modules with practical teaching and safety-first guidance", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  assert.equal((relationships.match(/title: "/g) ?? []).length, 8);
+  assert.equal((relationships.match(/prompts:\[/g) ?? []).length, 8);
+  assert.equal((relationships.match(/practice: "/g) ?? []).length, 8);
+  assert.ok(relationships.includes("Abuse is not a communication problem"));
+  assert.ok(relationships.includes("do not use a boundary script"));
+  assert.ok(relationships.includes("coercive control"));
+  assert.ok(relationships.includes("not encrypted"));
+  assert.ok(relationships.includes("wwg-relationship-reflections"));
+  assert.ok(relationships.includes("wwg-relationship-completed"));
+});
+
 test("Financial Empowerment has ten complete learning modules and three reflections each", () => {
   const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
   const master = readFileSync(new URL("../../content/financial-empowerment-master-knowledge-base.md", import.meta.url), "utf8");
@@ -148,7 +161,7 @@ test("Financial monthly money snapshot calculates without persisting sensitive a
   assert.ok(finance.includes("Your monthly money snapshot"));
   assert.ok(finance.includes("const moneyTotals = useMemo"));
   assert.ok(finance.includes("income - expenses"));
-  assert.ok(finance.includes("The figures are not saved to browser storage"));
+  assert.ok(finance.includes("the figures are not saved to browser storage"));
   assert.ok(finance.includes("Clear figures"));
   assert.ok(!finance.includes('localStorage.setItem("wwg-finance-money'));
 });
