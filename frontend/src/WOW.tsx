@@ -23,7 +23,7 @@ const devotionals = [
   ["August", "Lois — 2 Timothy 1:5; Eunice — 2 Timothy 1:5; Acts 16:1; Eve — Genesis 2:18–25; 3:1–24; 4:1–2; Rhoda — Acts 12:12–17", "Faith passed between generations, responsibility and legacy"],
   ["September", "Jezebel — 1 Kings 16:29–33; 18:4, 13, 19; 19:1–2; 21:1–29; 2 Kings 9:30–37; the widow of Zarephath — 1 Kings 17:8–24", "Influence, integrity, stewardship and discernment"],
   ["October", "Sarah — Genesis 12:10–20; 16:1–16; 17:15–21; 18:1–15; 21:1–7; Hebrews 11:11; Hagar — Genesis 16:1–16; 21:8–21", "Waiting, difficult decisions, trust and God’s care"],
-  ["November", "Edith — biblical identity and passage require confirmation; the Samaritan woman — John 4:1–42; Leah — Genesis 29:16–35; 30:1–21; 49:29–31", "Encounter, identity, longing and renewal"],
+  ["November", "The Samaritan woman — John 4:1–42; Leah — Genesis 29:16–35; 30:1–21; 49:29–31", "Encounter, identity, longing and renewal"],
   ["December", "Mary, mother of Jesus — Luke 1:26–56; 2:1–20; Elizabeth — Luke 1:5–25, 39–45, 57–66; Anna — Luke 2:36–38", "Purpose, encouragement, hope and faithful expectation"]
 ];
 const bookChapters = [
