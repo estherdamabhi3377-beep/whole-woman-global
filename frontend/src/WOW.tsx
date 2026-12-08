@@ -5,7 +5,7 @@ import Finance from "./Finance";
 import Career from "./Career";
 import Health from "./Health";
 
-type Page = "home" | "period" | "pregnancy" | "food" | "book" | "journal" | "about" | "learn" | "relationships" | "finance" | "career";
+type Page = "home" | "period" | "pregnancy" | "food" | "book" | "journal" | "about" | "learn" | "relationships" | "finance" | "career" | "health";
 const pillars = [
   {name:"Faith",tag:"Grow in your relationship with God",body:"Make room for prayer, Scripture, worship, fellowship and a faith that shapes everyday choices. Your spiritual life can steady you through work, family, uncertainty and change."},
   {name:"Family & Friends",tag:"Build relationships with care",body:"Nurture healthy connection through time, honest communication, shared responsibility, kindness and boundaries. Community matters; you do not have to carry every season alone."},
