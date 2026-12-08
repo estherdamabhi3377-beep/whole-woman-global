@@ -94,6 +94,14 @@ test("stored pregnancy and cycle records are validated before use", () => {
   assert.ok(app.includes("{checks.length} of {signs.length} signs selected."));
 });
 
+test("Learn reflections are saved separately for each question and disclosed as browser-local", () => {
+  assert.ok(learn.includes('localStorage.getItem("wwg-learning-reflections")'));
+  assert.ok(learn.includes('localStorage.setItem("wwg-learning-reflections"'));
+  assert.ok(learn.includes('Your reflections are saved only in this browser on this device'));
+  assert.ok(learn.includes("wwg-learning-reflection-"));
+  assert.ok(learn.includes("Avoid recording sensitive details on a shared or monitored device"));
+});
+
 test("Learn connects to the existing enrichment and preserves the seven original pages", () => {
   assert.ok(learn.includes('from "./lessonEnrichment"'));
   for (const page of ["home", "period", "pregnancy", "food", "book", "journal", "about"]) {
