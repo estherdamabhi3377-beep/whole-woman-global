@@ -20,7 +20,7 @@ Whole Woman Global is designed to support women across different ages, cultures,
 | My Book | Five-pillar framework, selected chapter cards and devotional calendar |
 | Learn | Twelve foundational lessons, reflections, related lessons and local completion progress |
 | Relationships | Eight learning modules, saved reflections, practical exercises and local completion progress |
-| Financial Empowerment | Ten-module learning pathway, saved reflections, practical exercises and local completion progress | Implemented; awaiting deployment verification and professional review
+| Financial Empowerment | Ten-module learning pathway with saved reflections, practical exercises and local completion progress (awaiting deployment verification and professional review) |
 | Journal | Annual vision, quarterly goals, daily planning, year review, diary, prayer and notes |
 | About | Mission and transparent information about current services |
 
