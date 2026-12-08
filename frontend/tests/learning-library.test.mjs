@@ -376,7 +376,7 @@ test("Health and Wellness pathway is integrated with seven evidence-conscious le
 test("Health pathway validates saved reflections and announces storage failures accessibly", () => {
   const health = readFileSync(new URL("../src/Health.tsx", import.meta.url), "utf8");
   assert.ok(health.includes("const readReflections = (): Record<string,string>"));
-  assert.ok(health.includes("Object.fromEntries(Object.entries(value).filter"));
+  assert.ok(health.includes("Object.entries(value).reduce<Record<string,string>>"), "Stored reflections should be filtered with a typed reducer compatible with the project TypeScript target");
   assert.ok(health.includes("modules.some(m=>key.startsWith(m.title+\"-\"))"));
   assert.ok(health.includes("setStorageError(true)"));
   assert.ok(health.includes('role={storageError?"alert":"status"}'));
