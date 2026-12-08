@@ -1,50 +1,147 @@
-# Whole Woman Global — Master Content Map
+# Whole Woman Global — Master Content & Product Map
 
-Purpose: preserve the existing 12-lesson library while assigning deeper material from the saved framework to the correct learning pathways. The 12 lessons are the current entry-level foundation, not the limits of the platform.
+Last reviewed: 8 December 2026
 
-## Current 12 lessons and where deeper material belongs
+## Product purpose
 
-| ID | Current lesson | Existing framework material to integrate | Placement decision |
-|---|---|---|---|
-| 1 | You Are More Than What You Do | Bloom Blueprint; Emotional Healing Academy; Confidence & Identity | Core identity, self-worth, identity beyond roles, shame and self-compassion |
-| 2 | Know What Matters to You | Purpose & Calling; Leadership; Career & Entrepreneurship; Financial Empowerment | Values, priorities, decision-making and alignment |
-| 3 | Boundaries Are a Form of Wisdom | Communication Mastery; Marriage & Intimacy; Leadership; workplace safety | Limits, assertive communication, consent, workload and safety-aware boundaries |
-| 4 | Name What You Feel | Emotional Healing Academy; Mental Health Master Module | Emotional literacy, triggers, regulation, when to seek professional support |
-| 5 | Rest Is Not Laziness | Emotional Healing; Mental Health; Health & Wellness | Rest, stress, sustainable routines and recognising when fatigue needs medical care |
-| 6 | When Life Feels Heavy | Emotional Healing; Mental Health; Grief & Loss | Overwhelm, support-seeking, grief, crisis/safety pathways and small next steps |
-| 7 | Words Build or Break Relationships | Communication Mastery; Marriage & Intimacy; Parenting; Leadership | Listening, repair, difficult conversations, parent-child communication and conflict |
-| 8 | Love Needs Grace and Responsibility | Marriage & Intimacy; Parenting; Emotional Healing; Sexual Health | Trust, accountability, shared responsibility, consent and safe relationship guidance |
-| 9 | Purpose Can Grow With You | Purpose & Calling; Leadership; Career & Entrepreneurship; Generosity & Legacy | Calling across seasons, strengths, experiments, career change and contribution |
-| 10 | Money Is a Tool, Not Your Identity | Financial Empowerment; Career & Entrepreneurship; wealth and decision-making principles | Money awareness, planning, risk, financial agency and relationship finances |
-| 11 | Your Health Deserves a Place on the Calendar | Nutrition Science; Physical Fitness & Movement; Pregnancy/Postpartum; Menopause; Mental Health | Everyday health literacy, prevention, adaptations and referral to qualified care |
-| 12 | Your Next Right Step | Leadership; Career & Entrepreneurship; Purpose & Calling; all learning pathways | Turning insight into safe, measurable action and reviewing progress |
+Whole Woman Global is a whole-life learning and reflection platform for women across ages, cultures, family structures, professions, faith traditions and life stages. It should help women build knowledge, make informed choices, develop practical skills and find appropriate support. It must never imply that every woman has the same priorities or that a digital resource replaces qualified care.
 
-## First implementation delivered
+The five foundational pillars currently used in the product are Faith, Family & Friends, Finance, Femininity and Fulfilment. Faith-centred material is an offered pathway, not a condition of belonging. Content should remain respectful of women with different beliefs and those who do not identify with a faith tradition.
 
-- Added frontend/src/lessonEnrichment.ts with full teaching sections for all 12 current lessons.
-- Each lesson now has four substantial teaching sections, three lesson-specific reflection questions and links to related lessons.
-- Updated frontend/src/main.tsx so opening a lesson displays its full teaching, questions to reflect on, practice and related themes.
-- Added responsive styles in frontend/src/styles.css for long-form reading on mobile and desktop.
+## Current published application
 
-## Existing framework sections identified
+The deployed frontend is a React + TypeScript + Vite application on GitHub Pages.
 
-The saved framework.docx describes material for Emotional Healing Academy, Mental Health Master Module, Marriage & Intimacy Mastery, Parenting by Life Stage, Leadership Academy, Career & Entrepreneurship, Financial Empowerment, Nutrition Science, Physical Fitness & Movement, AI & Digital Skills, Confidence & Identity, Communication Mastery, Grief & Loss, Purpose & Calling, Generosity & Legacy, Spiritual Growth and Community & Social Connection.
+| Area | Current implementation | Honest status |
+|---|---|---|
+| Home | Platform introduction, five pillars and navigation | Published |
+| Period | Cycle estimates, symptom notes and period history | Published; estimates are educational, not diagnostic |
+| Pregnancy | General pregnancy information, checklist and week selector | Published; not a clinical pregnancy-care service |
+| Food & Body | Meal ideas, meal planning, shopping notes and BMI calculator | Published; not individualised nutrition care |
+| My Book | Five-pillar framework, selected chapter cards and devotional calendar | Published; not a complete transcription or full course |
+| Learn | Twelve foundational lessons with four teaching sections each, reflections, related lessons and local progress | Published |
+| Journal | Vision, goals, planning, reviews, diary, prayer and notes | Published; browser-local storage only |
+| About | Mission and platform purpose | Published; email subscriptions are not active |
 
-Important editorial rule: the framework contains different snapshots of the project's status, including conflicting labels such as “complete,” “in progress” and “queued.” Treat those labels as planning notes, not proof that every full module is present or publication-ready. Review actual text before marking any module complete.
+### Learn library
 
-## Next content-development sequence
+The twelve stable lesson IDs are:
 
-1. Expand Marriage & Intimacy Mastery into a dedicated learning pathway, using the saved framework material and adding safety-aware, evidence-informed teaching.
-2. Build Parenting by Life Stage, separating early childhood, school age, teens and adult children.
-3. Expand Emotional Healing and Mental Health with clear scope boundaries and professional-help guidance.
-4. Build Career & Entrepreneurship and Financial Empowerment.
-5. Build Health & Wellness pathways, then Spiritual Growth and Bible Reading as a dedicated, optional faith-centred pathway.
-6. Add a secure AI Coach only after a backend and protected API credentials are configured. The current GitHub Pages frontend does not provide a secure place for an AI provider secret.
+1. You Are More Than What You Do
+2. Know What Matters to You
+3. Boundaries Are a Form of Wisdom
+4. Name What You Feel
+5. Rest Is Not Laziness
+6. When Life Feels Heavy
+7. Words Build or Break Relationships
+8. Love Needs Grace and Responsibility
+9. Purpose Can Grow With You
+10. Money Is a Tool, Not Your Identity
+11. Your Health Deserves a Place on the Calendar
+12. Your Next Right Step
 
-## Global publishing standard
+Each has four teaching sections, three reflection questions and three related lesson references. Automated tests validate lesson presence, section counts, reflections, related links and preservation of the original seven application areas.
 
-Every substantial module should include: learning outcomes, a complete teaching, practical real-life examples, reflection questions, an exercise or worksheet, a knowledge check where appropriate, related lessons, and clear guidance about when to seek qualified support. Content should be accessible, culturally aware, respectful of different backgrounds, and explicit about safety. Health, mental-health, legal and financial content must not pretend to replace qualified professional advice.
+## Data, privacy and technical boundaries
 
-## Maintenance rule
+- The GitHub Pages frontend stores the current user's app data in browser localStorage on that device and browser profile.
+- The journal provides a JSON export of app-owned browser data and a confirmed clear-data action.
+- Browser localStorage is not encrypted by this application, is not an account-backed service, and does not synchronise between devices. A downloaded backup may contain sensitive information and must be stored privately.
+- There is no live account registration, password reset, server-side journal sync, email subscription provider, moderated community, mentorship matching, payments or AI coaching integration.
+- The Express backend currently exposes only a health endpoint and is not deployed as part of GitHub Pages. It is not an authentication or user-data backend.
+- Do not place API secrets in frontend code or GitHub Pages assets. A future AI coach must use a protected server-side integration, clear consent, privacy disclosures, safety design and abuse monitoring.
+- Do not claim encryption, clinical review, professional endorsement, secure cloud backup or live community moderation unless those services are implemented and independently verified.
 
-When new materials are supplied, preserve the original source in the project archive, identify the most relevant pathway(s), adapt the learning content in original wording, cross-link it to existing lessons, update this map, and verify the build and deployment. Add new lessons by stable IDs rather than replacing existing ones, so saved reflections and progress remain associated with the correct lessons.
+## Master curriculum architecture — planned pathways
+
+The uploaded framework describes a much larger curriculum than the currently published 12-lesson library. Its historic labels such as “complete”, “in progress” and “queued” are planning notes, not proof of current app delivery. Only mark a module published after its complete source content, safety review, learner experience and tests exist in this repository.
+
+| Pathway | Planned scope | Current app status |
+|---|---|---|
+| Self-discovery, confidence & identity | Values, strengths, identity, self-trust and agency | Partly represented in Learn lessons 1–2 |
+| Emotional healing | Emotional wounds, self-compassion, boundaries and support | Partly represented in Learn lessons 1, 3–6 |
+| Mental health literacy | Common conditions, treatment literacy, support and crisis pathways | Not yet a dedicated app pathway |
+| Marriage & intimacy | Partner choice, attachment, communication, conflict, trust, intimacy, consent and safety | Partly represented in Learn lessons 3, 7–8 |
+| Parenting by life stage | Early childhood, school age, teens, adult children, co-parenting and caregiver wellbeing | Not yet a dedicated app pathway |
+| Communication & relationships | Listening, assertiveness, repair, boundaries and difficult conversations | Partly represented in Learn lessons 3, 7–8 |
+| Leadership & influence | Self-leadership, ethical influence, decision-making and teams | Not yet a dedicated app pathway |
+| Career & entrepreneurship | Career planning, job search, negotiation, business foundations and work safety | Not yet a dedicated app pathway |
+| Financial empowerment | Budgeting, debt, savings, financial safety, investing literacy and retirement | Partly represented in Learn lesson 10 |
+| Health & wellness | Preventive care, nutrition, movement, sleep and life-stage health | Partly represented in Period, Pregnancy, Food & Body and Learn lesson 11 |
+| Pregnancy & postpartum | Antenatal care literacy, postpartum recovery, identity and mental health | Basic general information only; needs expert-reviewed pathway |
+| Menopause & hormonal health | Menopause transition, symptoms, treatment conversations and quality of life | Not yet a dedicated app pathway |
+| AI & digital skills | Digital confidence, AI literacy, productivity, safety and responsible income skills | Not yet a dedicated app pathway |
+| Beauty & presence | Evidence-aware skincare, personal style, self-expression and aging | Not yet a dedicated app pathway |
+| Grief & loss | Bereavement, relationship loss, identity changes and support | Partly represented in Learn lesson 6 |
+| Spiritual growth | Optional faith-centred formation, prayer and Scripture study | Limited devotional content in My Book |
+| Community & social connection | Friendship, belonging, isolation, caregiving and service | Mission-level content only; no live community |
+| Generosity & legacy | Mentorship, contribution, stewardship and intergenerational impact | Not yet a dedicated app pathway |
+
+## Content standard for every substantial pathway
+
+Every pathway should have two linked layers:
+
+### Layer 1 — Master knowledge base
+- Clear scope, intended audience and learning outcomes.
+- Substantial, original teaching with accurate concepts and definitions.
+- Practical examples from varied life situations and cultures.
+- Evidence notes and reputable references where factual or health claims require them.
+- Trauma-informed, non-shaming and accessibility-aware language.
+- Clear boundaries and referral guidance for health, mental health, legal, financial and safety matters.
+- Worksheets, exercises, checklists, scripts, FAQs and assessment design.
+- Cross-links to related pathways without duplicating the same teaching.
+- Editorial review date, authoring status and reviewer requirements.
+
+### Layer 2 — App learning experience
+- Short lessons derived from the approved knowledge base.
+- Reflection questions and realistic action steps.
+- Exercises, quizzes and progress tracking where appropriate.
+- Printable or exportable resources.
+- Accessible mobile and desktop presentation.
+- Clear progress and privacy explanations.
+- No simulated AI, community, professional service or clinical functionality presented as live.
+
+## Editorial and safety principles
+
+1. Use original writing. Extract ideas and principles from uploaded materials; do not reproduce copyrighted passages or large portions of books.
+2. Review claims rather than accepting source-document assertions as medical or scientific fact.
+3. Health content must distinguish general education from diagnosis and treatment. Include urgent-care guidance where appropriate and require qualified clinical review before presenting detailed clinical protocols.
+4. Mental health content must avoid diagnosis by quiz, guaranteed recovery timelines, medication instructions or coercive advice. Crisis resources must be localised and kept current before publication.
+5. Relationship content must distinguish ordinary conflict from coercion, abuse and immediate danger. Never instruct a woman to remain in an unsafe relationship.
+6. Financial content must explain risk and uncertainty, avoid promised returns and distinguish general education from regulated advice.
+7. Include diverse family structures, single women, widows, women without children, disabled women, women with chronic conditions and women from different cultural and religious backgrounds.
+8. Do not infer a woman's identity, beliefs, health status or life stage from browsing behaviour.
+
+## Resources identified in the project library
+
+- framework.docx: large curriculum and platform strategy source. It contains useful topic structures but also inconsistent status claims and some medical assertions that require independent verification. Its content is source material, not evidence that the corresponding pathways have been implemented.
+- Additional books and resources should be indexed and reviewed when supplied. Record which principles were integrated, where they were placed and which claims require verification.
+
+## Delivery roadmap
+
+### Priority 1 — Stabilise the current release
+- Keep TypeScript, automated lesson tests and production build in the publishing workflow.
+- Review dependency advisories and upgrade compatible packages deliberately.
+- Add reliable functional tests for the main user journeys and storage/export behaviour.
+- Verify the live Pages site after each production deployment.
+- Improve keyboard navigation, semantic headings, accessible labels, contrast and small-screen usability.
+- Review date calculations, input validation, storage failure handling and health disclaimers.
+
+### Priority 2 — Complete the first premium pathway
+Build one substantial pathway from the Master Knowledge Base through to the App Experience. The strategic starting point is Marriage & Intimacy because the source framework provides a clear foundation and the topic connects communication, emotional wellbeing, parenting, sexual health and safety. Include partner choice, compatibility, attachment as a lens rather than a diagnosis, shared responsibility, conflict repair, trust, consent, intimacy across life stages, abuse recognition and help-seeking. Require expert review for clinical, sexual-health and safety content.
+
+### Priority 3 — Expand practical life capability
+Build Financial Empowerment and Career & Entrepreneurship with practical templates, decision tools, job-search resources, business fundamentals, financial safety and realistic examples.
+
+### Priority 4 — Build parenting and life-stage wellbeing
+Build Parenting by Life Stage and expert-reviewed pathways for pregnancy/postpartum, menopause, nutrition, movement and preventive health. Design for women who are not mothers as well as mothers and caregivers.
+
+### Priority 5 — Add services only when ready
+Secure accounts, cloud synchronisation, email subscriptions, AI coaching, moderated community, payments, reminders and professional directories require backend infrastructure, privacy/security review, operations and user support. Do not simulate these services in the static frontend.
+
+## Release verification
+
+A GitHub Actions deployment completed successfully on 8 December 2026 for commit d65a0056333d58d678d96bf682bbed102033d39e. Subsequent changes to journal data controls and the About-page email messaging are newer than that release and must pass the workflow and be deployed before they are described as live.
+
+Repository: https://github.com/estherdamabhi3377-beep/whole-woman-global
+Live site: https://estherdamabhi3377-beep.github.io/whole-woman-global/
