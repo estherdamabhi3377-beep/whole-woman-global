@@ -320,3 +320,14 @@ test("pregnancy last-period input rejects invalid and future dates before saving
   assert.ok(app.includes("isValidPastDate(value)?value"));
   assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);writeLS("wow-last-period",value)}'));
 });
+
+test("Food and Body warns when meal-plan saving fails and explains browser-local privacy", () => {
+  assert.ok(app.includes('const [foodStorageWarning,setFoodStorageWarning]=useState(false)'));
+  assert.ok(app.includes("setFoodStorageWarning(true)"));
+  assert.ok(app.includes("setFoodStorageWarning(false)"));
+  assert.ok(app.includes("Your browser could not save the meal notes and shopping list."));
+  assert.ok(app.includes("Your entries remain visible while this page is open."));
+  assert.ok(app.includes('role="alert"'));
+  assert.ok(app.includes("They are not encrypted or synchronised across devices."));
+  assert.ok(app.includes('localStorage.setItem("wow-meal-notes",mealNotes);localStorage.setItem("wow-shopping-list",shoppingList)'));
+});
