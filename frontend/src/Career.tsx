@@ -115,8 +115,14 @@ const readSaved = (): Record<string, string> => {
     const raw = localStorage.getItem("wwg-career-reflections");
     const value: unknown = raw ? JSON.parse(raw) : {};
     if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-    return Object.fromEntries(Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
-  } catch { return {}; }
+    return Object.entries(value).reduce<Record<string, string>>((safe, [key, item]) => {
+      const validKey = modules.some((_, moduleIndex) => [0, 1, 2].some(promptIndex => key === String(moduleIndex) + "-" + String(promptIndex)));
+      if (typeof item === "string" && validKey) safe[key] = item.slice(0, 5000);
+      return safe;
+    }, {});
+  } catch {
+    return {};
+  }
 };
 const readCompleted = (): number[] => {
   try {
@@ -212,7 +218,7 @@ export default function Career() {
           {current.sections.map(([heading, body], index) => <section className="wwg-teaching-section" key={heading}><h3>{index + 1}. {heading}</h3><p>{body}</p></section>)}
           <div className="wwg-reflection"><h3>Reflect at your own pace</h3><p>Answer only what you choose. You can skip a question and return later.</p>
             {storageWarning && <p role="alert" className="wwg-storage-warning">This browser could not save your latest change. Your text remains visible while this page is open. Copy it somewhere safe before leaving if you need to keep it.</p>}
-            <ol>{current.prompts.map((prompt, index) => {const key = String(active) + "-" + String(index);return <li key={key}><label className="wwg-relationship-reflection-label" htmlFor={"wwg-career-reflection-" + key}>{prompt}</label><textarea id={"wwg-career-reflection-" + key} rows={3} value={answers[key] ?? ""} onChange={(event) => saveAnswer(key, event.target.value)} placeholder="Write only what is safe and useful for you." /></li>;})}</ol>
+            <ol>{current.prompts.map((prompt, index) => {const key = String(active) + "-" + String(index);return <li key={key}><label className="wwg-relationship-reflection-label" htmlFor={"wwg-career-reflection-" + key}>{prompt}</label><textarea id={"wwg-career-reflection-" + key} rows={3} maxLength={5000} value={answers[key] ?? ""} onChange={(event) => saveAnswer(key, event.target.value.slice(0, 5000))} placeholder="Write only what is safe and useful for you." /></li>;})}</ol>
             <p className="wwg-reflection-privacy">Reflections are stored in this browser on this device. They are not sent to an account or server. Browser storage is not encrypted. Do not record private employment, financial or customer information here.</p>
           </div>
           <div className="wwg-practice"><h3>Practical step</h3><p>{current.practice}</p><p>Adapt this exercise to your circumstances. You may postpone or skip it. For legal, tax, employment or regulated decisions, seek qualified local advice.</p></div>
