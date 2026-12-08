@@ -313,3 +313,10 @@ test("stored cycle settings are clamped and invalid or future period dates are i
   assert.ok(app.includes('entry.symptoms.filter((item:unknown):item is string=>typeof item==="string")'));
   assert.ok(app.includes('note:typeof entry.note==="string"?entry.note:""'));
 });
+
+test("pregnancy last-period input rejects invalid and future dates before saving", () => {
+  assert.ok(app.includes("function isValidPastDate(value:string):boolean"));
+  assert.ok(app.includes("value>localDateValue()"));
+  assert.ok(app.includes("isValidPastDate(value)?value"));
+  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);writeLS("wow-last-period",value)}'));
+});
