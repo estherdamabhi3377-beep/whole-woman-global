@@ -21,6 +21,7 @@ The deployed frontend is a React + TypeScript + Vite application on GitHub Pages
 | My Book | Five-pillar framework, selected chapter cards and devotional calendar | Published; not a complete transcription or full course |
 | Learn | Twelve foundational lessons with four teaching sections each, reflections, related lessons and local progress | Published |
 | Journal | Vision, goals, planning, reviews, diary, prayer and notes | Published; browser-local storage only |
+| Relationships | Eight learning modules on discernment, communication, boundaries, trust, consent, shared responsibilities, transitions and safety | Published after the latest successful release; expert/local resource review remains required |
 | About | Mission and platform purpose | Published; email subscriptions are not active |
 
 ### Learn library
