@@ -78,6 +78,16 @@ test("Relationships pathway is integrated with safety-first content", () => {
   assert.ok(master.includes("Local resource integrity"));
 });
 
+test("Relationships has eight modules, three reflection prompts and three teaching sections per module", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  assert.equal((relationships.match(/title: "/g) ?? []).length, 8);
+  assert.equal((relationships.match(/prompts:\[/g) ?? []).length, 8);
+  assert.equal((relationships.match(/practice: "/g) ?? []).length, 8);
+  assert.equal((relationships.match(/^    \["/gm) ?? []).length, 24);
+  assert.ok(relationships.includes("Your reflections are private to this browser profile."));
+  assert.ok(relationships.includes("Browser storage is not encrypted"));
+});
+
 test("Relationships tells learners when browser storage prevents a reflection from saving", () => {
   const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
   assert.ok(relationships.includes("This browser could not save your latest reflection"));
