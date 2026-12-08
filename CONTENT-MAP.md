@@ -66,7 +66,7 @@ The uploaded framework describes a much larger curriculum than the currently pub
 | Parenting by life stage | Early childhood, school age, teens, adult children, co-parenting and caregiver wellbeing | Not yet a dedicated app pathway |
 | Communication & relationships | Listening, assertiveness, repair, boundaries and difficult conversations | Partly represented in Learn lessons 3, 7–8 |
 | Leadership & influence | Self-leadership, ethical influence, decision-making and teams | Not yet a dedicated app pathway |
-| Career & entrepreneurship | Career planning, job search, negotiation, business foundations and work safety | Not yet a dedicated app pathway |
+| Career & entrepreneurship | Career planning, job search, CVs, interviews, negotiation, workplace safety and business foundations | Nine-module pathway implemented; awaiting automated verification and professional review |
 | Financial empowerment | Budgeting, debt, savings, financial safety, investing literacy and retirement | Published: ten-module learning pathway; professional and jurisdiction-specific review remains required |
 | Health & wellness | Preventive care, nutrition, movement, sleep and life-stage health | Partly represented in Period, Pregnancy, Food & Body and Learn lesson 11 |
 | Pregnancy & postpartum | Antenatal care literacy, postpartum recovery, identity and mental health | Basic general information only; needs expert-reviewed pathway |
@@ -122,6 +122,14 @@ Every pathway should have two linked layers:
 - Country-specific financial rules and consumer-protection resources must be checked against current official sources before publication. Do not recommend products, promise returns or imply that any business or investment will succeed.
 - App experience: `frontend/src/Finance.tsx` (ten navigable modules, three saved reflection questions per module, practical exercises and local completion progress). Reflections and progress are browser-local, not encrypted, account-backed or synchronised. Do not enter sensitive financial credentials or use on a shared or monitored device.
 - Do not collect bank credentials, account numbers, PINs, one-time codes or identity documents.
+
+## Career & Entrepreneurship pathway — master curriculum
+
+- Master knowledge base: `content/career-entrepreneurship-master-knowledge-base.md`.
+- App component: `frontend/src/Career.tsx`.
+- Nine modules: strengths and direction; career goals; CV and portfolio; job search; interviews; pay and negotiation; workplace rights and safety; business idea validation; business operations and ethical growth.
+- Includes browser-local reflections and progress tracking. The current app is a static frontend; it does not provide job placement, recruitment, legal representation, business funding or guaranteed outcomes.
+- Country-specific employment, tax, company registration, intellectual property and consumer rules require current official sources and qualified local advice.
 
 ## Resources identified in the project library
 
