@@ -1,0 +1,110 @@
+import React, { useMemo, useState } from "react";
+import { lessonEnrichment } from "./lessonEnrichment";
+
+const lessons = [
+  "You Are More Than What You Do",
+  "Know What Matters to You",
+  "Boundaries Are a Form of Wisdom",
+  "Name What You Feel",
+  "Rest Is Not Laziness",
+  "When Life Feels Heavy",
+  "Words Build or Break Relationships",
+  "Love Needs Grace and Responsibility",
+  "Purpose Can Grow With You",
+  "Money Is a Tool, Not Your Identity",
+  "Your Health Deserves a Place on the Calendar",
+  "Your Next Right Step"
+].map((title, index) => ({
+  id: index + 1,
+  title
+}));
+
+const readProgress = (): number[] => {
+  try {
+    const value = localStorage.getItem("wwg-learning-completed");
+    const parsed: unknown = value ? JSON.parse(value) : [];
+    return Array.isArray(parsed) ? parsed.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 12) : [];
+  } catch {
+    return [];
+  }
+};
+
+export default function Learn() {
+  const [selectedId, setSelectedId] = useState(1);
+  const [search, setSearch] = useState("");
+  const [completed, setCompleted] = useState<number[]>(readProgress);
+  const selected = lessons.find((lesson) => lesson.id === selectedId) ?? lessons[0];
+  const content = lessonEnrichment[selected.id];
+  const filtered = useMemo(
+    () => lessons.filter((lesson) => lesson.title.toLowerCase().includes(search.trim().toLowerCase())),
+    [search]
+  );
+
+  const markComplete = () => {
+    const next = completed.includes(selected.id)
+      ? completed.filter((id) => id !== selected.id)
+      : [...completed, selected.id].sort((a, b) => a - b);
+    setCompleted(next);
+    try {
+      localStorage.setItem("wwg-learning-completed", JSON.stringify(next));
+    } catch {
+      // Learning remains usable if browser storage is unavailable.
+    }
+  };
+
+  const openRelated = (title: string) => {
+    const match = lessons.find((lesson) => lesson.title === title);
+    if (match) {
+      setSelectedId(match.id);
+      setSearch("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <section className="wow-section wwg-learn" aria-labelledby="wwg-learn-title">
+      <span className="wow-kicker">WHOLE WOMAN GLOBAL · FOUNDATIONAL LEARNING</span>
+      <h1 id="wwg-learn-title">Learn, reflect and grow.</h1>
+      <p>Explore the twelve foundational lessons. Each lesson includes the original expanded teaching, questions for reflection and a practical invitation. Move at your own pace.</p>
+      <div className="wwg-learning-progress" aria-live="polite">
+        <div><strong>{completed.length} of 12 lessons completed</strong><span>{Math.round((completed.length / 12) * 100)}% of your learning journey</span></div>
+        <div className="wwg-progress-track" role="progressbar" aria-label="Learning progress" aria-valuemin={0} aria-valuemax={12} aria-valuenow={completed.length}><span style={{ width: `${(completed.length / 12) * 100}%` }} /></div>
+      </div>
+      <label className="wow-search wwg-learn-search">⌕ <input aria-label="Search lessons" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search the 12 lessons…" /></label>
+      <div className="wwg-learn-layout">
+        <aside className="wwg-lesson-list" aria-label="Foundational lessons">
+          {filtered.map((lesson) => (
+            <button type="button" key={lesson.id} className={selected.id === lesson.id ? "selected" : ""} onClick={() => setSelectedId(lesson.id)} aria-current={selected.id === lesson.id ? "page" : undefined}>
+              <span className="wwg-lesson-number">{String(lesson.id).padStart(2, "0")}</span>
+              <span>{lesson.title}</span>
+              {completed.includes(lesson.id) && <span className="wwg-complete-mark" aria-label="Completed">✓</span>}
+            </button>
+          ))}
+          {filtered.length === 0 && <p className="wwg-empty">No lesson matches that search. Try another word.</p>}
+        </aside>
+        <article className="wow-card wwg-lesson-content">
+          <span className="wow-kicker">LESSON {String(selected.id).padStart(2, "0")} · FOUNDATIONAL SERIES</span>
+          <h2>{selected.title}</h2>
+          {content.teaching.map((section, index) => (
+            <section className="wwg-teaching-section" key={section.heading}>
+              <h3>{index + 1}. {section.heading}</h3>
+              <p>{section.body}</p>
+            </section>
+          ))}
+          <div className="wwg-reflection">
+            <h3>Pause and reflect</h3>
+            <ol>{content.reflectionQuestions.map((question) => <li key={question}>{question}</li>)}</ol>
+          </div>
+          <div className="wwg-practice">
+            <h3>Your practical next step</h3>
+            <p>Choose one question above. Write an honest response in your journal, then identify one realistic action you can take. If the topic touches on safety, health, finances or a difficult relationship, seek appropriate qualified support where needed.</p>
+          </div>
+          <button type="button" className="wow-primary" onClick={markComplete}>{completed.includes(selected.id) ? "Mark lesson as not completed" : "Mark lesson as completed"}</button>
+          <div className="wwg-related"><h3>Continue exploring</h3><div>{content.related.map((title) => <button type="button" key={title} onClick={() => openRelated(title)} disabled={!lessons.some((lesson) => lesson.title === title)}>{title} →</button>)}</div></div>
+        </article>
+      </div>
+      <div className="wow-info">Your lesson-completion record is stored in this browser on this device. It is not yet linked to a personal account or synchronised across devices.</div>
+      <p className="wwg-signoff">You are strong. You are beautiful. You are a Woman.</p>
+    </section>
+  );
+}
