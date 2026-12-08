@@ -1,3 +1,24 @@
+test("WHOLE Women Devotional Calendar lists twelve months with identifiable biblical women and references", () => {
+  const block = app.match(/const devotionals = \[([\\s\\S]*?)\\n\\];/);
+  assert.ok(block, "Devotional calendar data is present");
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  for (const month of months) assert.ok(block[1].includes(`["${month}"`), `Missing month: ${month}`);
+  assert.equal((block[1].match(/^  \["/gm) ?? []).length, 12);
+  assert.ok(!/Edith|requires confirmation|biblical identity.*confirm/i.test(block[1]), "Do not publish unresolved names or references");
+  assert.ok(block[1].includes("The Samaritan woman — John 4:1–42"));
+  assert.ok(block[1].includes("Leah — Genesis 29:16–35"));
+  assert.ok(app.includes("WHOLE Women Devotional Calendar"));
+});
+
+test("Journal and My Book retain clear, practical whole-life reflection prompts", () => {
+  for (const heading of ["My Year, My Vision and My Priorities","My Daily Plan and Time Map","My Year in Review","Skills, work and financial opportunities","Relationships I nurtured and boundaries I strengthened","Service, generosity and contribution","Faith, devotion and spiritual development"]) {
+    assert.ok(app.includes(heading), `Missing Journal section: ${heading}`);
+  }
+  for (const heading of ["The Five Pillars of WHOLE WOMANHOOD","Plan the vision and make it practical","Gratitude and honest reflection","Nourishment and everyday meal planning"]) {
+    assert.ok(app.includes(heading), `Missing My Book framework content: ${heading}`);
+  }
+});
+
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
