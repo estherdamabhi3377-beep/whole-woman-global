@@ -116,11 +116,12 @@ Every pathway should have two linked layers:
 ## Financial Empowerment pathway — master curriculum draft
 
 - Master knowledge base: `content/financial-empowerment-master-knowledge-base.md` (ten modules, practical worksheets, FAQs, safety and editorial guidance).
-- Status: curriculum draft created; not yet integrated into the live application and not yet professionally reviewed.
+- Status: master curriculum and first app learning experience created; deployment verification and professional review remain outstanding.
 - Covers financial foundations, spending plans, savings, debt and credit, financial safety, income and skills, entrepreneurship, investing literacy, insurance and retirement, and decisions across life stages.
 - All content is general education, not individual financial, investment, tax, pension, insurance, credit or legal advice.
 - Country-specific financial rules and consumer-protection resources must be checked against current official sources before publication. Do not recommend products, promise returns or imply that any business or investment will succeed.
-- The future app experience should use hypothetical examples and optional browser-local worksheets. Do not collect bank credentials, account numbers, PINs, one-time codes or identity documents.
+- App experience: `frontend/src/Finance.tsx` (ten navigable modules, three saved reflection questions per module, practical exercises and local completion progress). Reflections and progress are browser-local, not encrypted, account-backed or synchronised. Do not enter sensitive financial credentials or use on a shared or monitored device.
+- Do not collect bank credentials, account numbers, PINs, one-time codes or identity documents.
 
 ## Resources identified in the project library
 
