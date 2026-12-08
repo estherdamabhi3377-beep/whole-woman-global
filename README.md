@@ -19,7 +19,7 @@ Whole Woman Global is designed to support women across different ages, cultures,
 | Food & Body | Meal ideas, meal planning, shopping notes and BMI screening calculator |
 | My Book | Five-pillar framework, selected chapter cards and devotional calendar |
 | Learn | Twelve foundational lessons, reflections, related lessons and local completion progress |
-| Relationships | Eight learning modules on discernment, communication, boundaries, trust, consent, shared responsibilities, transitions and safety |
+| Relationships | Eight learning modules, saved reflections, practical exercises and local completion progress |
 | Journal | Annual vision, quarterly goals, daily planning, year review, diary, prayer and notes |
 | About | Mission and transparent information about current services |
 
@@ -68,7 +68,7 @@ Health, pregnancy, nutrition and relationship material is educational. It does n
 
 See [CONTENT-MAP.md](./CONTENT-MAP.md) for the product scope, content roadmap, editorial principles, source-material handling and release boundaries.
 
-The Relationships & Partnership Master Knowledge Base is in [content/relationships-partnership-master-knowledge-base.md](./content/relationships-partnership-master-knowledge-base.md). It is an original editorial draft; expert review remains necessary for clinical sexual-health, domestic-abuse, safeguarding and jurisdiction-specific legal material.
+The Relationships & Partnership Master Knowledge Base is in [content/relationships-partnership-master-knowledge-base.md](./content/relationships-partnership-master-knowledge-base.md). Reflections and completion progress are stored in browser local storage on the current device and browser profile; they are not encrypted, account-backed or synchronised. Avoid entering safety-sensitive details on shared or monitored devices. Expert review remains necessary for clinical sexual-health, domestic-abuse, safeguarding and jurisdiction-specific legal material.
 
 ## Contributing
 
