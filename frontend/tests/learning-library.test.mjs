@@ -143,6 +143,27 @@ test("Relationships pathway contains eight modules with practical teaching and s
   assert.ok(relationships.includes("wwg-relationship-completed"));
 });
 
+test("Career and Entrepreneurship pathway includes nine modules and practical templates", () => {
+  const career = readFileSync(new URL("../src/Career.tsx", import.meta.url), "utf8");
+  const master = readFileSync(new URL("../../content/career-entrepreneurship-master-knowledge-base.md", import.meta.url), "utf8");
+  assert.equal((career.match(/title: "/g) ?? []).length, 9);
+  assert.equal((career.match(/prompts: \[/g) ?? []).length, 9);
+  assert.equal((career.match(/practice: "/g) ?? []).length, 9);
+  assert.equal((master.match(/^## Module \d+/gm) ?? []).length, 9);
+  assert.ok(career.includes("Career & Entrepreneurship"));
+  assert.ok(career.includes("wwg-career-reflections"));
+  assert.ok(career.includes("wwg-career-completed"));
+  assert.ok(career.includes("Do not enter passwords"));
+});
+
+test("Career pathway connects to navigation and home search", () => {
+  assert.ok(app.includes('import Career from "./Career"'));
+  assert.ok(app.includes('"career"'));
+  assert.ok(app.includes('["career","Career & Entrepreneurship"]'));
+  assert.ok(app.includes('{page==="career"&&<Career />}'));
+  for (const term of ['v.includes("career")','v.includes("job")','v.includes("employment")','v.includes("resume")','v.includes("interview")','v.includes("entrepreneur")']) assert.ok(app.includes(term), `Missing career search route: ${term}`);
+});
+
 test("Financial Empowerment has ten complete learning modules and three reflections each", () => {
   const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
   const master = readFileSync(new URL("../../content/financial-empowerment-master-knowledge-base.md", import.meta.url), "utf8");
