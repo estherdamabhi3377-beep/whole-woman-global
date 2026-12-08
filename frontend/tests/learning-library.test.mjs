@@ -74,6 +74,26 @@ test("Relationships pathway is integrated with safety-first content", () => {
   assert.ok(master.includes("Local resource integrity"));
 });
 
+test("home search routes common topics to the relevant sections", () => {
+  assert.ok(app.includes('v.includes("relationship")'));
+  assert.ok(app.includes('v.includes("preg")||v.includes("baby")'));
+  assert.ok(app.includes('v.includes("journal")||v.includes("goal")||v.includes("plan")'));
+  assert.ok(app.includes('v.includes("learn")||v.includes("lesson")||v.includes("course")'));
+});
+
+test("cycle and pregnancy date inputs prevent future dates and retain the selected date", () => {
+  assert.equal((app.match(/type="date" max=\{localDateValue\(\)\}/g) ?? []).length, 2);
+  assert.ok(app.includes('localStorage.setItem("wow-last-period",e.target.value)'));
+  assert.ok(app.includes("function localDateValue()"), "Use local calendar dates rather than UTC date boundaries");
+});
+
+test("stored pregnancy and cycle records are validated before use", () => {
+  assert.ok(app.includes("function readStringArray(key:string)"));
+  assert.ok(app.includes("function readPeriodHistory()"));
+  assert.ok(app.includes("Array.isArray(entry.symptoms)"));
+  assert.ok(app.includes("{checks.length} of {signs.length} signs selected."));
+});
+
 test("Learn connects to the existing enrichment and preserves the seven original pages", () => {
   assert.ok(learn.includes('from "./lessonEnrichment"'));
   for (const page of ["home", "period", "pregnancy", "food", "book", "journal", "about"]) {
