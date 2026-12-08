@@ -42,3 +42,10 @@
 .wwg-relationship-actions button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:760px){.wwg-relationship-layout{grid-template-columns:1fr}.wwg-relationship-nav{position:static;max-height:280px;grid-template-columns:1fr 1fr}}
 @media(max-width:440px){.wwg-relationship-nav{grid-template-columns:1fr}.wwg-relationship-actions button{flex:1}}
+
+/* Keep expanded navigation usable on narrow screens */
+@media(max-width:560px){
+  .wow-header nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wow-bottom-nav{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .wow-bottom-nav button{flex:0 0 auto;min-width:68px;white-space:nowrap}
+}
