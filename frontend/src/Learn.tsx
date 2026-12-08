@@ -48,6 +48,7 @@ export default function Learn() {
   const [search, setSearch] = useState("");
   const [completed, setCompleted] = useState<number[]>(readProgress);
   const [reflections, setReflections] = useState<LessonReflections>(readReflections);
+  const [storageWarning, setStorageWarning] = useState(false);
   const selected = lessons.find((lesson) => lesson.id === selectedId) ?? lessons[0];
   const content = lessonEnrichment[selected.id];
   const filtered = useMemo(
@@ -62,8 +63,9 @@ export default function Learn() {
     setCompleted(next);
     try {
       localStorage.setItem("wwg-learning-completed", JSON.stringify(next));
+      setStorageWarning(false);
     } catch {
-      // Learning remains usable if browser storage is unavailable.
+      setStorageWarning(true);
     }
   };
 
@@ -121,8 +123,9 @@ export default function Learn() {
                     setReflections(next);
                     try {
                       localStorage.setItem("wwg-learning-reflections", JSON.stringify(next));
+                      setStorageWarning(false);
                     } catch {
-                      // The lesson remains usable if browser storage is unavailable.
+                      setStorageWarning(true);
                     }
                   }}
                   rows={3}
@@ -140,7 +143,8 @@ export default function Learn() {
           <div className="wwg-related"><h3>Continue exploring</h3><div>{content.related.map((title) => <button type="button" key={title} onClick={() => openRelated(title)} disabled={!lessons.some((lesson) => lesson.title === title)}>{title} →</button>)}</div></div>
         </article>
       </div>
-      <div className="wow-info">Your lesson-completion record is stored in this browser on this device. It is not yet linked to a personal account or synchronised across devices.</div>
+      {storageWarning && <p className="wow-info" role="alert">This browser could not save your latest reflection or learning progress. Your current entry remains visible while this page is open. Check your browser storage settings before leaving this page.</p>}
+      <div className="wow-info">Your lesson-completion record and reflections are stored in this browser on this device. They are not encrypted, linked to a personal account or synchronised across devices. Avoid recording sensitive details on shared or monitored devices.</div>
       <p className="wwg-signoff">You are strong. You are beautiful. You are a Woman.</p>
     </section>
   );
