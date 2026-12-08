@@ -111,6 +111,23 @@ test("Relationships has eight modules, three reflection prompts and three teachi
   assert.ok(relationships.includes("Browser storage is not encrypted"));
 });
 
+test("Relationships, Finance and Career restore only valid prompt answers with bounded text", () => {
+  const cases = [
+    ["Relationships.tsx", "wwg-relationship-reflections"],
+    ["Finance.tsx", "wwg-finance-reflections"],
+    ["Career.tsx", "wwg-career-reflections"]
+  ];
+  for (const [file, store] of cases) {
+    const source = readFileSync(new URL("../src/" + file, import.meta.url), "utf8");
+    assert.ok(source.includes('localStorage.getItem("' + store + '")'), file + " should read its own reflection store");
+    assert.ok(source.includes("modules.some((_, moduleIndex) => [0, 1, 2].some(promptIndex => key === String(moduleIndex) + \"-\" + String(promptIndex)))"), file + " should restore only known module prompts");
+    assert.ok(source.includes("item.slice(0, 5000)"), file + " should bound restored answers");
+    assert.ok(source.includes("maxLength={5000}"), file + " should limit input length");
+  }
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  assert.ok(relationships.includes("event.target.value.slice(0, 5000)"), "Relationships should bound answers before saving");
+});
+ 
 test("Relationships tells learners when browser storage prevents a reflection from saving", () => {
   const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
   assert.ok(relationships.includes("This browser could not save your latest reflection"));
