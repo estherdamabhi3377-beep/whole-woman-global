@@ -62,3 +62,10 @@
 .wwg-relationship-reflection-label{display:block;margin:12px 0 8px;font-weight:650;line-height:1.6;color:var(--deep)}
 .wwg-relationships .wwg-reflection textarea{display:block;width:100%;min-height:88px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;color:var(--ink);font:inherit;font-size:14px;line-height:1.6}
 .wwg-relationships .wwg-reflection textarea:focus-visible{outline:3px solid #b56d99;outline-offset:2px}
+
+
+/* Financial Empowerment pathway */
+.wwg-finance .wwg-relationship-content{min-width:0}
+.wwg-finance .wwg-reflection textarea{min-height:92px}
+.wwg-finance .wwg-storage-warning{padding:12px;border-left:3px solid #a45f35;background:#fff5eb;color:#713e22;border-radius:8px}
+.wwg-finance .wwg-relationship-nav button{min-height:54px}
