@@ -266,7 +266,7 @@ test("BMI screening clearly excludes pregnancy and people under 18", () => {
 
 test("cycle and pregnancy date inputs prevent future dates and retain the selected date", () => {
   assert.equal((app.match(/type="date" max=\{localDateValue\(\)\}/g) ?? []).length, 2);
-  assert.ok(app.includes('localStorage.setItem("wow-last-period",e.target.value)'));
+  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);writeLS("wow-last-period",value)}'));
   assert.ok(app.includes("function localDateValue()"), "Use local calendar dates rather than UTC date boundaries");
 });
 
