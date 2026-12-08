@@ -24,7 +24,11 @@ The deployed frontend is a React + TypeScript + Vite application on GitHub Pages
 | Relationships | Eight learning modules on discernment, communication, boundaries, trust, consent, shared responsibilities, transitions and safety | Published after the latest successful release; expert/local resource review remains required |
 | About | Mission and platform purpose | Published; email subscriptions are not active |
 
-### Learn library
+### Devotional calendar editorial note
+
+The My Book section presents the **WHOLE Women Devotional Calendar**. Each month pairs biblical women with relevant Scripture references. An unverified name previously present in the November list was removed rather than published with an unresolved identity or passage. Restore or replace it only after checking the user's original source material.
+
+## Learn library
 
 The twelve stable lesson IDs are:
 
@@ -66,7 +70,7 @@ The uploaded framework describes a much larger curriculum than the currently pub
 | Parenting by life stage | Early childhood, school age, teens, adult children, co-parenting and caregiver wellbeing | Not yet a dedicated app pathway |
 | Communication & relationships | Listening, assertiveness, repair, boundaries and difficult conversations | Partly represented in Learn lessons 3, 7–8 |
 | Leadership & influence | Self-leadership, ethical influence, decision-making and teams | Not yet a dedicated app pathway |
-| Career & entrepreneurship | Career planning, job search, CVs, interviews, negotiation, workplace safety and business foundations | Nine-module pathway implemented; awaiting automated verification and professional review |
+| Career & entrepreneurship | Career planning, job search, CVs, interviews, negotiation, workplace safety and business foundations | Nine-module pathway published; automated release checks passed; professional and jurisdiction-specific review remains required |
 | Financial empowerment | Budgeting, debt, savings, financial safety, investing literacy and retirement | Published: ten-module learning pathway; professional and jurisdiction-specific review remains required |
 | Health & wellness | Preventive care, nutrition, movement, sleep and life-stage health | Partly represented in Period, Pregnancy, Food & Body and Learn lesson 11 |
 | Pregnancy & postpartum | Antenatal care literacy, postpartum recovery, identity and mental health | Basic general information only; needs expert-reviewed pathway |
