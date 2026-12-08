@@ -126,8 +126,14 @@ const readSaved = (): Record<string, string> => {
     const raw = localStorage.getItem("wwg-finance-reflections");
     const value: unknown = raw ? JSON.parse(raw) : {};
     if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-    return Object.fromEntries(Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
-  } catch { return {}; }
+    return Object.entries(value).reduce<Record<string, string>>((safe, [key, item]) => {
+      const validKey = modules.some((_, moduleIndex) => [0, 1, 2].some(promptIndex => key === String(moduleIndex) + "-" + String(promptIndex)));
+      if (typeof item === "string" && validKey) safe[key] = item.slice(0, 5000);
+      return safe;
+    }, {});
+  } catch {
+    return {};
+  }
 };
 
 const readCompleted = (): number[] => {
@@ -222,7 +228,7 @@ export default function Finance() {
             {storageWarning && <p role="alert" className="wwg-storage-warning">This browser could not save your latest change. Your text remains visible while this page is open. Copy it somewhere safe before leaving if you need to keep it.</p>}
             <ol>{current.prompts.map((prompt, index) => {
               const key = String(active) + "-" + String(index);
-              return <li key={key}><label className="wwg-relationship-reflection-label" htmlFor={"wwg-finance-reflection-" + key}>{prompt}</label><textarea id={"wwg-finance-reflection-" + key} rows={3} value={answers[key] ?? ""} onChange={(event) => saveAnswer(key, event.target.value)} placeholder="Write only what is safe and useful for you." /></li>;
+              return <li key={key}><label className="wwg-relationship-reflection-label" htmlFor={"wwg-finance-reflection-" + key}>{prompt}</label><textarea id={"wwg-finance-reflection-" + key} rows={3} maxLength={5000} value={answers[key] ?? ""} onChange={(event) => saveAnswer(key, event.target.value.slice(0, 5000))} placeholder="Write only what is safe and useful for you." /></li>;
             })}</ol>
             <p className="wwg-reflection-privacy">These reflections are stored in this browser on this device. They are not sent to an account or server. Browser storage is not encrypted. Do not record private financial credentials or identifying account details here.</p>
           </div>
