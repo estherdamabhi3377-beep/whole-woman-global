@@ -292,3 +292,12 @@ test("Learn connects to the existing enrichment and preserves the seven original
   }
   assert.ok(app.includes('"learn"'), "Learn navigation is not connected");
 });
+
+test("Learn reports browser-storage failures instead of silently losing reflections or progress", () => {
+  assert.ok(learn.includes("const [storageWarning, setStorageWarning] = useState(false)"));
+  assert.ok(learn.includes("setStorageWarning(true)"));
+  assert.ok(learn.includes("setStorageWarning(false)"));
+  assert.ok(learn.includes('role="alert"'));
+  assert.ok(learn.includes("Your current entry remains visible while this page is open"));
+  assert.ok(learn.includes("They are not encrypted, linked to a personal account or synchronised across devices."));
+});
