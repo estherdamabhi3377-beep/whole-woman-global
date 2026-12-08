@@ -51,7 +51,7 @@ test("journal privacy controls allow backup and deletion of app-owned browser da
   assert.ok(app.includes("whole-woman-global-personal-backup-"), "The backup should have a recognisable filename");
   assert.ok(app.includes("const clearPersonalData="), "A clear-data action should exist");
   assert.ok(app.includes("window.confirm("), "Deletion must require explicit confirmation");
-  assert.ok(app.includes("startsWith(\\"wow-\\")||key.startsWith(\\"wwg-\\")"), "Data deletion should be limited to app-owned keys");
+  assert.ok(app.includes('key.startsWith("wow-")') && app.includes('key.startsWith("wwg-")'), "Data deletion should be limited to app-owned keys");
   assert.ok(app.includes("Download my data"), "The journal should expose the export action");
   assert.ok(app.includes("Clear my saved data"), "The journal should expose the deletion action");
 });
