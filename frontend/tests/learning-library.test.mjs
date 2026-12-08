@@ -37,7 +37,7 @@ test("all related-lesson links point to a real lesson", () => {
     "Purpose Can Grow With You", "Money Is a Tool, Not Your Identity",
     "Your Health Deserves a Place on the Calendar", "Your Next Right Step"
   ];
-  const relatedBlocks = [...enrichment.matchAll(/related:\s*\\[([^\\]]*)\\]/g)];
+  const relatedBlocks = enrichment.split(/\n\s*related:\s*\[/).slice(1).map((block) => block.split("]")[0]);
   assert.equal(relatedBlocks.length, 12, "Every lesson should provide related lessons");
   for (const block of relatedBlocks) {
     const links = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
