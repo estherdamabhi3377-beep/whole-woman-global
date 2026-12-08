@@ -43,9 +43,20 @@ const modules = [
   ], prompts:["Who could I contact privately if I needed support?","What is a safer way to seek help if my device may be monitored?","Is there any exercise on this page I should skip to protect my safety?"] }
 ];
 
+const readRelationshipReflections = (): Record<string, string> => {
+  try {
+    const raw = localStorage.getItem("wwg-relationship-reflections");
+    const value: unknown = raw ? JSON.parse(raw) : {};
+    if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+    return Object.fromEntries(Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+  } catch {
+    return {};
+  }
+};
+
 export default function Relationships() {
   const [active, setActive] = useState(0);
-  const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [answers, setAnswers] = useState<Record<string, string>>(readRelationshipReflections);
   const [showReflection, setShowReflection] = useState(false);
   const current = modules[active];
   const progress = useMemo(() => Math.round(((active + 1) / modules.length) * 100), [active]);
@@ -65,7 +76,22 @@ export default function Relationships() {
           <h2>{current.title}</h2>
           <p>{current.summary}</p>
           {current.sections.map(([heading, body], index) => <section className="wwg-teaching-section" key={heading}><h3>{index + 1}. {heading}</h3><p>{body}</p></section>)}
-          <div className="wwg-reflection"><h3>Reflect at your own pace</h3><ol>{current.prompts.map((prompt) => <li key={prompt}>{prompt}</li>)}</ol><button type="button" className="wow-primary" onClick={() => setShowReflection((value) => !value)}>{showReflection ? "Hide my reflection space" : "Open my reflection space"}</button>{showReflection && <div className="wwg-reflection-input"><label htmlFor="wwg-relationship-notes">Private reflection (stored only while this page is open)</label><textarea id="wwg-relationship-notes" value={answers[active] ?? ""} onChange={(event) => setAnswers((previous) => ({...previous, [active]: event.target.value}))} placeholder="Write only what feels safe and useful to you."/><p>Your reflection is not saved to an account or server. Avoid writing sensitive details on a shared or monitored device.</p></div>}</div>
+          <div className="wwg-reflection">
+            <h3>Reflect at your own pace</h3>
+            <p>You may answer any question, skip any question or return later. Your reflections are private to this browser profile.</p>
+            <ol>{current.prompts.map((prompt, index) => {
+              const key = String(active) + "-" + String(index);
+              return <li key={key}>
+                <label className="wwg-relationship-reflection-label" htmlFor={"wwg-relationship-reflection-" + key}>{prompt}</label>
+                <textarea id={"wwg-relationship-reflection-" + key} rows={3} value={answers[key] ?? ""} onChange={(event) => {
+                  const next = { ...answers, [key]: event.target.value };
+                  setAnswers(next);
+                  try { localStorage.setItem("wwg-relationship-reflections", JSON.stringify(next)); } catch { /* Keep the pathway usable if storage is unavailable. */ }
+                }} placeholder="Write only what feels safe and useful to you." />
+              </li>;
+            })}</ol>
+            <p className="wwg-reflection-privacy">These reflections are stored in this browser on this device. They are not sent to an account or server. Browser storage is not encrypted; avoid recording sensitive details on shared or monitored devices. Use the Journal data-export control if you want a backup.</p>
+          </div>
           <div className="wwg-practice"><h3>One practical step</h3><p>Choose one small, safe action from this module. It may be a conversation, a boundary, a request for support or simply taking time to think. You do not have to act before you feel ready.</p></div>
           <div className="wwg-relationship-actions"><button type="button" className="wow-primary" disabled={active === 0} onClick={() => {setActive((value) => value - 1);setShowReflection(false);}}>Previous module</button><button type="button" className="wow-primary" disabled={active === modules.length - 1} onClick={() => {setActive((value) => value + 1);setShowReflection(false);}}>Next module</button></div>
         </article>
