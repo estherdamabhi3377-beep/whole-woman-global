@@ -40,7 +40,7 @@ const modules: HealthModule[] = [
 ];
 
 const readProgress = (): string[] => { try { const value=JSON.parse(localStorage.getItem("wow-health-completed")||"[]"); return Array.isArray(value)?value.filter((x):x is string=>typeof x==="string"&&modules.some(m=>m.title===x)):[]; } catch { return []; } };
-const readReflections = (): Record<string,string> => { try { const value=JSON.parse(localStorage.getItem("wow-health-reflections")||"{}"); if(!value||typeof value!=="object"||Array.isArray(value))return {}; return Object.fromEntries(Object.entries(value).filter(([key,item])=>modules.some(m=>key.startsWith(m.title+"-"))&&typeof item==="string")); } catch { return {}; } };
+const readReflections = (): Record<string,string> => { try { const value=JSON.parse(localStorage.getItem("wow-health-reflections")||"{}"); if(!value||typeof value!=="object"||Array.isArray(value))return {}; return Object.entries(value).reduce<Record<string,string>>((safe,[key,item])=>{if(typeof item==="string"&&modules.some(m=>key.startsWith(m.title+"-")))safe[key]=item;return safe;},{}); } catch { return {}; } };
 export default function Health(){
  const [active,setActive]=useState(0),[completed,setCompleted]=useState<string[]>(readProgress),[reflection,setReflection]=useState<Record<string,string>>(readReflections),[notice,setNotice]=useState(""),[storageError,setStorageError]=useState(false);
  useEffect(()=>{try{localStorage.setItem("wow-health-completed",JSON.stringify(completed));setNotice("");setStorageError(false);}catch{setNotice("Your progress could not be saved in this browser. Your current selection remains visible until you leave this page.");setStorageError(true);}},[completed]);
