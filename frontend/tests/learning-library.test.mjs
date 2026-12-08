@@ -28,6 +28,24 @@ test("every stable lesson ID has teaching, reflection and related content", () =
   assert.equal((enrichment.match(/related:/g) ?? []).length, 12);
 });
 
+test("all related-lesson links point to a real lesson", () => {
+  const titles = [
+    "You Are More Than What You Do", "Know What Matters to You",
+    "Boundaries Are a Form of Wisdom", "Name What You Feel",
+    "Rest Is Not Laziness", "When Life Feels Heavy",
+    "Words Build or Break Relationships", "Love Needs Grace and Responsibility",
+    "Purpose Can Grow With You", "Money Is a Tool, Not Your Identity",
+    "Your Health Deserves a Place on the Calendar", "Your Next Right Step"
+  ];
+  const relatedBlocks = [...enrichment.matchAll(/related:\s*\\[([^\\]]*)\\]/g)];
+  assert.equal(relatedBlocks.length, 12, "Every lesson should provide related lessons");
+  for (const block of relatedBlocks) {
+    const links = [...block[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+    assert.equal(links.length, 3, "Each lesson should offer three related lessons");
+    for (const title of links) assert.ok(titles.includes(title), `Related lesson does not exist: ${title}`);
+  }
+});
+
 test("Learn connects to the existing enrichment and preserves the seven original pages", () => {
   assert.ok(learn.includes('from "./lessonEnrichment"'));
   for (const page of ["home", "period", "pregnancy", "food", "book", "journal", "about"]) {
