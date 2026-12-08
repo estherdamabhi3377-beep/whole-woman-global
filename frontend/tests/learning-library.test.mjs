@@ -348,3 +348,11 @@ test("Journal backup restore validates the file, scopes imported keys and confir
   assert.ok(app.includes("Restore from backup"));
   assert.ok(app.includes("Only recognised Whole Woman Global records are imported."));
 });
+
+test("Journal provides accessible quick links to its major planning and privacy sections", () => {
+  assert.ok(app.includes('<nav className="wow-journal-nav" aria-label="Journal sections">'));
+  for (const id of ["journal-annual-plan","journal-daily-plan","journal-year-review","journal-writing","journal-data"]) {
+    assert.ok(app.includes('href="#'+id+'"'));
+    assert.ok(app.includes('id="'+id+'"'));
+  }
+});
