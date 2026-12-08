@@ -78,6 +78,16 @@ test("Relationships pathway is integrated with safety-first content", () => {
   assert.ok(master.includes("Local resource integrity"));
 });
 
+test("Relationships tracks completed modules separately from the module currently being viewed", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  assert.ok(relationships.includes('localStorage.getItem("wwg-relationship-completed")'));
+  assert.ok(relationships.includes('localStorage.setItem("wwg-relationship-completed"'));
+  assert.ok(relationships.includes("Completed relationship modules"));
+  assert.ok(relationships.includes("Mark module as completed"));
+  assert.ok(relationships.includes("Mark module as not completed"));
+  assert.ok(relationships.includes("0 of {modules.length} modules completed") === false, "Progress should be derived from the saved completion count");
+});
+
 test("relationship reflections persist by module and prompt with a browser-local privacy notice", () => {
   const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
   assert.ok(relationships.includes('localStorage.getItem("wwg-relationship-reflections")'));
