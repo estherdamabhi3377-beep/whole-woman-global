@@ -145,3 +145,12 @@ A GitHub Actions deployment completed successfully on 8 December 2026 for commit
 
 Repository: https://github.com/estherdamabhi3377-beep/whole-woman-global
 Live site: https://estherdamabhi3377-beep.github.io/whole-woman-global/
+
+
+## Relationships & Partnership pathway — first app release
+
+- Master knowledge base: `content/relationships-partnership-master-knowledge-base.md` (8 original modules; editorial draft).
+- App experience: `frontend/src/Relationships.tsx` (8 navigable modules, reflections held in page memory only, progress indicator, safety-first notice).
+- Integrated into the main application as the Relationships section.
+- Covers self-knowledge, discernment, communication and boundaries, conflict and trust, consent and intimacy, parenting and shared responsibilities, relationship transitions, and safety/help-seeking.
+- Expert review still required for clinical sexual-health, domestic-abuse, safeguarding and jurisdiction-specific legal material. Country-specific emergency and support contacts must be verified before publication.
