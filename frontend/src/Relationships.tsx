@@ -48,7 +48,11 @@ const readRelationshipReflections = (): Record<string, string> => {
     const raw = localStorage.getItem("wwg-relationship-reflections");
     const value: unknown = raw ? JSON.parse(raw) : {};
     if (!value || typeof value !== "object" || Array.isArray(value)) return {};
-    return Object.fromEntries(Object.entries(value).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+    return Object.entries(value).reduce<Record<string, string>>((safe, [key, item]) => {
+      const validKey = modules.some((_, moduleIndex) => [0, 1, 2].some(promptIndex => key === String(moduleIndex) + "-" + String(promptIndex)));
+      if (typeof item === "string" && validKey) safe[key] = item.slice(0, 5000);
+      return safe;
+    }, {});
   } catch {
     return {};
   }
@@ -105,7 +109,7 @@ export default function Relationships() {
               const key = String(active) + "-" + String(index);
               return <li key={key}>
                 <label className="wwg-relationship-reflection-label" htmlFor={"wwg-relationship-reflection-" + key}>{prompt}</label>
-                <textarea id={"wwg-relationship-reflection-" + key} rows={3} value={answers[key] ?? ""} onChange={(event) => {
+                <textarea id={"wwg-relationship-reflection-" + key} rows={3} maxLength={5000} value={answers[key] ?? ""} onChange={(event) => {
                   const next = { ...answers, [key]: event.target.value };
                   setAnswers(next);
                   try {
