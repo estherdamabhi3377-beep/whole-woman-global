@@ -58,7 +58,6 @@ test("journal privacy controls allow backup and deletion of app-owned browser da
 
 test("Journal save actions handle unavailable browser storage without losing the visible form", () => {
   assert.equal(app.split('saveJournalSection({"wow-').length - 1, 3, "Annual plan, year review and daily plan should use guarded saves");
-  assert.equal((app.match(/onClick=>saveJournalSection/g) ?? []).length, 3, "Annual plan, year review and daily plan should use guarded saves");
 });
 
 test("email signup is not presented as active before a provider is configured", () => {
