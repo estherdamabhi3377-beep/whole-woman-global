@@ -178,3 +178,13 @@ Live site: https://estherdamabhi3377-beep.github.io/whole-woman-global/
 - Integrated into the main application as the Relationships section.
 - Covers self-knowledge, discernment, communication and boundaries, conflict and trust, consent and intimacy, parenting and shared responsibilities, relationship transitions, and safety/help-seeking.
 - Expert review remains required for clinical sexual-health, domestic-abuse, safeguarding and jurisdiction-specific legal material. Country-specific emergency and support contacts must be verified before publication.
+
+
+## Health & Wellness pathway — first integrated release (8 December 2026)
+
+- App experience: `frontend/src/Health.tsx` (seven modules covering health literacy, nutrition, movement and rest, mental and emotional wellbeing, reproductive and menstrual health, pregnancy/postpartum/menopause, and prevention and navigating care).
+- Each module includes concise teaching sections, a practical activity and reflection prompts. Learners can mark modules complete and save reflections locally.
+- Integrated into the main application navigation as Health & Wellness.
+- General education only; it does not diagnose, prescribe, or replace qualified care. Emergency warning signs are signposted in broad terms; local emergency contacts are not listed until verified.
+- Completion and reflections use browser local storage on the current device and browser profile. They are not encrypted, account-backed or synchronised. Avoid entering sensitive health information on shared or monitored devices.
+- Clinical review by qualified health professionals is required before treating this pathway as authoritative clinical guidance, particularly for reproductive, maternity, postpartum and menopause content. Review against current WHO and relevant national guidance before broad public promotion.
