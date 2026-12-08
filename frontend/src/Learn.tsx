@@ -29,10 +29,25 @@ const readProgress = (): number[] => {
   }
 };
 
+type LessonReflections = Record<string, string>;
+const readReflections = (): LessonReflections => {
+  try {
+    const value = localStorage.getItem("wwg-learning-reflections");
+    const parsed: unknown = value ? JSON.parse(value) : {};
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    return Object.fromEntries(
+      Object.entries(parsed).filter((entry): entry is [string, string] => typeof entry[1] === "string")
+    );
+  } catch {
+    return {};
+  }
+};
+
 export default function Learn() {
   const [selectedId, setSelectedId] = useState(1);
   const [search, setSearch] = useState("");
   const [completed, setCompleted] = useState<number[]>(readProgress);
+  const [reflections, setReflections] = useState<LessonReflections>(readReflections);
   const selected = lessons.find((lesson) => lesson.id === selectedId) ?? lessons[0];
   const content = lessonEnrichment[selected.id];
   const filtered = useMemo(
@@ -93,7 +108,29 @@ export default function Learn() {
           ))}
           <div className="wwg-reflection">
             <h3>Pause and reflect</h3>
-            <ol>{content.reflectionQuestions.map((question) => <li key={question}>{question}</li>)}</ol>
+            <p>Take your time with these questions. You may answer one, several or none. There is no pressure to share your reflections.</p>
+            <ol>{content.reflectionQuestions.map((question, index) => {
+              const key = `${selected.id}-${index}`;
+              return <li key={key}>
+                <label className="wwg-learning-reflection-label" htmlFor={`wwg-learning-reflection-${key}`}>{question}</label>
+                <textarea
+                  id={`wwg-learning-reflection-${key}`}
+                  value={reflections[key] ?? ""}
+                  onChange={(event) => {
+                    const next = { ...reflections, [key]: event.target.value };
+                    setReflections(next);
+                    try {
+                      localStorage.setItem("wwg-learning-reflections", JSON.stringify(next));
+                    } catch {
+                      // The lesson remains usable if browser storage is unavailable.
+                    }
+                  }}
+                  rows={3}
+                  placeholder="Write what feels useful to you…"
+                />
+              </li>;
+            })}</ol>
+            <p className="wwg-reflection-privacy">Your reflections are saved only in this browser on this device. They are not sent to an account or server. Avoid recording sensitive details on a shared or monitored device. You can use the Journal's data-export control to download app-owned saved data.</p>
           </div>
           <div className="wwg-practice">
             <h3>Your practical next step</h3>
