@@ -332,3 +332,16 @@ test("Food and Body warns when meal-plan saving fails and explains browser-local
   assert.ok(app.includes("They are not encrypted or synchronised across devices."));
   assert.ok(app.includes('localStorage.setItem("wow-meal-notes",mealNotes);localStorage.setItem("wow-shopping-list",shoppingList)'));
 });
+
+test("Journal backup restore validates the file, scopes imported keys and confirms replacement", () => {
+  assert.ok(app.includes("const importPersonalData=(file:File|null)=>"));
+  assert.ok(app.includes("file.size>2*1024*1024"));
+  assert.ok(app.includes('parsed?.product!=="Whole Woman Global"'));
+  assert.ok(app.includes('(key.startsWith("wow-")||key.startsWith("wwg-"))&&typeof value==="string"'));
+  assert.ok(app.includes("Existing items with matching names will be replaced"));
+  assert.ok(app.includes("const previous=new Map(entries.map"));
+  assert.ok(app.includes("localStorage.setItem(key,value)"));
+  assert.ok(app.includes('accept=".json,application/json"'));
+  assert.ok(app.includes("Restore from backup"));
+  assert.ok(app.includes("Only recognised Whole Woman Global records are imported."));
+});
