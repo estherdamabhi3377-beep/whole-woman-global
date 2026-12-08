@@ -74,6 +74,15 @@ test("Relationships pathway is integrated with safety-first content", () => {
   assert.ok(master.includes("Local resource integrity"));
 });
 
+test("relationship reflections persist by module and prompt with a browser-local privacy notice", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  assert.ok(relationships.includes('localStorage.getItem("wwg-relationship-reflections")'));
+  assert.ok(relationships.includes('localStorage.setItem("wwg-relationship-reflections"'));
+  assert.ok(relationships.includes("These reflections are stored in this browser on this device"));
+  assert.ok(relationships.includes("wwg-relationship-reflection-"));
+  assert.ok(relationships.includes("Browser storage is not encrypted"));
+});
+
 test("home search routes common topics to the relevant sections", () => {
   assert.ok(app.includes('v.includes("relationship")'));
   assert.ok(app.includes('v.includes("preg")||v.includes("baby")'));
