@@ -56,6 +56,12 @@ test("journal privacy controls allow backup and deletion of app-owned browser da
   assert.ok(app.includes("Clear my saved data"), "The journal should expose the deletion action");
 });
 
+test("Journal save actions handle unavailable browser storage without losing the visible form", () => {
+  assert.ok(app.includes("function saveJournalSection("));
+  assert.ok(app.includes("Your entries remain on screen"));
+  assert.equal((app.match(/onClick=>saveJournalSection/g) ?? []).length, 3, "Annual plan, year review and daily plan should use guarded saves");
+});
+
 test("email signup is not presented as active before a provider is configured", () => {
   assert.ok(app.includes("Email registration is not open yet"));
   assert.ok(!app.includes("Join the community</button>"));
