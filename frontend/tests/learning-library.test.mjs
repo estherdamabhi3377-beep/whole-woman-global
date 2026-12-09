@@ -528,3 +528,9 @@ test("site supports visible keyboard focus and reduced-motion preferences", () =
   assert.ok(styles.includes("@media(prefers-reduced-motion:reduce)"), "Motion should be reduced when the visitor requests it");
   assert.ok(styles.includes("animation-duration:.01ms!important"), "Decorative animations should be minimised for reduced-motion users");
 });
+
+
+test("Financial Empowerment restores completed modules in canonical order", () => {
+  const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
+  assert.ok(finance.includes("[...new Set(value.filter((id): id is number => Number.isInteger(id) && id >= 0 && id < modules.length))].sort((a, b) => a - b)"), "Finance progress should discard invalid and duplicate IDs and sort the remaining module IDs");
+});
