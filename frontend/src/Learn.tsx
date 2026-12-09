@@ -62,9 +62,9 @@ export default function Learn() {
     const next = completed.includes(selected.id)
       ? completed.filter((id) => id !== selected.id)
       : [...completed, selected.id].sort((a, b) => a - b);
-    setCompleted(next);
     try {
       localStorage.setItem("wwg-learning-completed", JSON.stringify(next));
+      setCompleted(next);
       setStorageWarning(false);
     } catch {
       setStorageWarning(true);
