@@ -457,3 +457,15 @@ test("Financial monthly snapshot ignores non-finite and implausibly large amount
   assert.ok(finance.includes('max="1000000000000"'));
   assert.ok(finance.includes("const expenses = moneyFields.filter((field) => field.key !== \"income\")"));
 });
+
+
+test("Journal save actions provide accessible non-blocking success and failure feedback", () => {
+  assert.ok(app.includes("function saveJournalSection(records:Record<string,string>):boolean"));
+  assert.ok(app.includes("const saveJournalSectionWithStatus=(records:Record<string,string>,section:string)=>"));
+  assert.ok(app.includes('role={journalSaveStatus.startsWith("Saved ")?"status":"alert"}'));
+  assert.ok(app.includes('aria-live="polite"'));
+  assert.ok(app.includes("Your entries remain visible while this page is open."));
+  assert.ok(app.includes('onClick={()=>saveJournalSectionWithStatus({"wow-vision":vision'));
+  assert.ok(app.includes('onClick={()=>saveJournalSectionWithStatus({"wow-review-lessons":reviewLessons'));
+  assert.ok(app.includes('onClick={()=>saveJournalSectionWithStatus({"wow-plan-date":planDate'));
+});
