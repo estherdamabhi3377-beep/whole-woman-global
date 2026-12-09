@@ -79,6 +79,15 @@ test("journal privacy controls allow backup and deletion of app-owned browser da
   assert.ok(app.includes("Clear my saved data"), "The journal should expose the deletion action");
 });
 
+test("backup restore validates record names, value types, per-item and total size before writing", () => {
+  assert.ok(app.includes("const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/"), "Only app-owned, well-formed storage keys should be restored");
+  assert.ok(app.includes("allEntries.length>100"), "Restore should reject unexpectedly large record counts");
+  assert.ok(app.includes("value.length>200000"), "Restore should bound individual records");
+  assert.ok(app.includes("totalCharacters>1800000"), "Restore should bound the combined backup content");
+  assert.ok(app.includes("No information was restored"), "Invalid backups should be rejected before writing");
+  assert.ok(app.includes("const previous=new Map(entries.map(([key])=>[key,localStorage.getItem(key)]))"), "Restore should retain previous values for best-effort rollback");
+});
+ 
 test("Journal save actions handle unavailable browser storage without losing the visible form", () => {
   assert.equal(app.split('saveJournalSection({"wow-').length - 1, 4, "Journal entries, annual plan, year review and daily plan should use guarded saves");
 });
