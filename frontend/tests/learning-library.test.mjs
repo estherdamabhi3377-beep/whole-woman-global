@@ -631,3 +631,18 @@ test("Backup restoration snapshots matching records before writing and attempts 
   assert.ok(restore.includes("entries.forEach(([key,value])=>localStorage.setItem(key,value))"), "Backup entries are restored only after validation and confirmation");
   assert.ok(restore.includes("previous.forEach((value,key)=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch"), "A partial restore failure must attempt rollback");
 });
+
+test("Period tracker rejects impossible and future dates before changing state or storage", () => {
+  assert.ok(app.includes('value={last} onChange={e=>{const value=e.target.value;if(value===""||isValidPastDate(value)){setLast(value);setPeriodStorageError(!writeLS("wow-last-period",value));}else{setPeriodStorageError(true);}}}'), "Period date input must validate before changing the displayed or saved date");
+  assert.ok(app.includes('function isValidPastDate(value:string):boolean'));
+  assert.ok(app.includes('value>localDateValue()'), "Future dates must be rejected using the local calendar date");
+  assert.ok(app.includes('parsed.getFullYear()===year&&parsed.getMonth()===month-1&&parsed.getDate()===day'), "Impossible dates must not be normalised into another calendar day");
+});
+
+test("BMI calculator hides results outside its supported adult measurement bounds", () => {
+  assert.ok(app.includes('weightKg>=1&&weightKg<=700&&heightM>=0.5&&heightM<=3'), "BMI must reject implausible or incomplete measurement ranges");
+  assert.ok(app.includes("BMI is a rough screening measure, not a diagnosis."));
+  assert.ok(app.includes("It is not suitable for pregnancy, children or teenagers"));
+  assert.ok(app.includes('max={weightUnit==="kg"?700:1543}'));
+  assert.ok(app.includes('max={heightUnit==="cm"?300:120}'));
+});
