@@ -470,3 +470,13 @@ test("Journal save actions provide accessible non-blocking success and failure f
   assert.ok(app.includes('onClick={()=>saveJournalSectionWithStatus({"wow-review-lessons":reviewLessons'));
   assert.ok(app.includes('onClick={()=>saveJournalSectionWithStatus({"wow-plan-date":planDate'));
 });
+
+
+test("mobile layout keeps navigation, controls and content usable on narrow screens", () => {
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.ok(styles.includes("grid-template-columns:repeat(3,minmax(0,1fr))"), "Mobile navigation should use flexible columns");
+  assert.ok(styles.includes("max-height:min(42vh,320px)"), "Long mobile navigation should remain scrollable within the viewport");
+  assert.ok(styles.includes("overflow-wrap:anywhere"), "Long labels and values should not force horizontal overflow");
+  assert.ok(styles.includes("env(safe-area-inset-bottom)"), "Bottom navigation should respect device safe areas");
+  assert.ok(styles.includes("@media(max-width:360px)"), "Very narrow devices should receive additional layout adjustments");
+});
