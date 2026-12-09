@@ -446,7 +446,7 @@ test("Health pathway validates saved reflections and announces storage failures 
   assert.ok(health.includes("setStorageError(true)"));
   assert.ok(health.includes('role={storageError?"alert":"status"}'));
   assert.ok(health.includes("Your reflection is visible here but could not be saved."));
-  assert.ok(health.includes("Your progress could not be saved in this browser."));
+  assert.ok(health.includes("Your progress could not be saved. Your previous completion record has been kept."));
 });
 
 
