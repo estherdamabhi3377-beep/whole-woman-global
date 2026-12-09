@@ -158,7 +158,7 @@ test("Relationships tells learners when browser storage prevents a reflection fr
 test("Relationships keeps storage warnings accurate after failed and successful saves", () => {
   const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
   assert.ok(relationships.includes('localStorage.setItem("wwg-relationship-reflections", JSON.stringify(next));\n                    setStorageWarning(false);'));
-  assert.ok(relationships.includes('localStorage.setItem("wwg-relationship-completed", JSON.stringify(next));\n      setStorageWarning(false);'));
+  assert.ok(/localStorage\.setItem\("wwg-relationship-completed", JSON\.stringify\(next\)\);\s*setCompleted\(next\);\s*setStorageWarning\(false\);/.test(relationships));
   assert.ok(relationships.includes("If someone may monitor your device, do not enter safety-sensitive information here."));
 });
 
