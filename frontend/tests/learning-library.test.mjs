@@ -99,7 +99,8 @@ test("Period history restores only valid, bounded entries and approved symptom v
 });
  
 test("Journal save actions handle unavailable browser storage without losing the visible form", () => {
-  assert.equal(app.split('saveJournalSection({"wow-').length - 1, 4, "Journal entries, annual plan, year review and daily plan should use guarded saves");
+  assert.equal(app.split('saveJournalSectionWithStatus({"wow-').length - 1, 3, "Annual plan, year review and daily plan should use the accessible guarded-save handler");
+  assert.ok(app.includes("const saveJournal=()=>saveJournalSectionWithStatus("), "Journal entries should use the same accessible guarded-save handler");
 });
 
 test("email signup is not presented as active before a provider is configured", () => {
