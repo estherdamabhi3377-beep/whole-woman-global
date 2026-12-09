@@ -449,3 +449,11 @@ test("Pregnancy checklist and last-period date disclose browser storage failures
   assert.ok(app.includes('role="alert"'));
   assert.ok(app.includes('isValidPastDate(value)'));
 });
+
+
+test("Financial monthly snapshot ignores non-finite and implausibly large amounts", () => {
+  const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
+  assert.ok(finance.includes("Number.isFinite(parsed) && parsed >= 0 && parsed <= 1_000_000_000_000"));
+  assert.ok(finance.includes('max="1000000000000"'));
+  assert.ok(finance.includes("const expenses = moneyFields.filter((field) => field.key !== \"income\")"));
+});
