@@ -348,7 +348,7 @@ test("stored cycle settings are clamped and invalid or future period dates are i
   assert.ok(app.includes("d{4}-"));
   assert.ok(app.includes("Number.isFinite(Date.parse(entry.date))"));
   assert.ok(app.includes('entry.symptoms.filter((item:unknown):item is string=>typeof item==="string"&&periodSymptomOptions.includes(item))'), "Stored symptoms should be restricted to recognised symptom options");
-  assert.ok(app.includes('note:typeof entry.note==="string"?entry.note:""'));
+  assert.ok(app.includes('note:(entry.note as string).slice(0,2000)'), "Stored period notes should be limited to 2,000 characters when restored");
 });
 
 test("pregnancy last-period input rejects invalid and future dates before saving", () => {
