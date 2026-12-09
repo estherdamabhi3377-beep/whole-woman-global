@@ -358,6 +358,13 @@ test("pregnancy last-period input rejects invalid and future dates before saving
   assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);writeLS("wow-last-period",value)}'));
 });
 
+test("pregnancy symptom checklist restores only unique recognised signs within the allowed count", () => {
+  assert.ok(app.includes("function readPregnancyChecks():string[]"));
+  assert.ok(app.includes('value.filter((item):item is string=>typeof item==="string"&&signs.includes(item))'));
+  assert.ok(app.includes("Array.from(new Set("));
+  assert.ok(app.includes('useState<string[]>(()=>readPregnancyChecks())'));
+});
+
 test("Food and Body warns when meal-plan saving fails and explains browser-local privacy", () => {
   assert.ok(app.includes("[foodStorageWarning,setFoodStorageWarning]=useState(false)"));
   assert.ok(app.includes("setFoodStorageWarning(true)"));
