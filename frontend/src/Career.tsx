@@ -128,7 +128,7 @@ const readCompleted = (): number[] => {
   try {
     const raw = localStorage.getItem("wwg-career-completed");
     const value: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(value) ? [...new Set(value.filter((id): id is number => Number.isInteger(id) && id >= 0 && id < modules.length))] : [];
+    return Array.isArray(value) ? [...new Set(value.filter((id): id is number => Number.isInteger(id) && id >= 0 && id < modules.length))].sort((a, b) => a - b) : [];
   } catch { return []; }
 };
 
