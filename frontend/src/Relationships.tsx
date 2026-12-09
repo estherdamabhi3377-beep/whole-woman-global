@@ -77,9 +77,9 @@ export default function Relationships() {
   const progress = useMemo(() => Math.round((completed.length / modules.length) * 100), [completed]);
   const toggleCompleted = () => {
     const next = completed.includes(active) ? completed.filter((id) => id !== active) : [...completed, active].sort((a, b) => a - b);
-    setCompleted(next);
     try {
       localStorage.setItem("wwg-relationship-completed", JSON.stringify(next));
+      setCompleted(next);
       setStorageWarning(false);
     } catch {
       setStorageWarning(true);
