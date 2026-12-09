@@ -366,7 +366,12 @@ test("Journal backup restore validates the file, scopes imported keys and confir
   assert.ok(app.includes("const importPersonalData=(file:File|null)=>"));
   assert.ok(app.includes("file.size>2*1024*1024"));
   assert.ok(app.includes('parsed?.product!=="Whole Woman Global"'));
-  assert.ok(app.includes('(key.startsWith("wow-")||key.startsWith("wwg-"))&&typeof value==="string"'));
+  assert.ok(app.includes('const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/'), "Restore should accept only well-formed app-owned storage keys");
+  assert.ok(app.includes("allEntries.length>100"), "Restore should cap record count");
+  assert.ok(app.includes("value.length>200000"), "Restore should cap individual record size");
+  assert.ok(app.includes("totalCharacters>1800000"), "Restore should cap total restored text");
+  assert.ok(app.includes("No information was restored"), "Invalid data should be rejected before storage writes");
+  assert.ok(app.includes("const previous=new Map(entries.map"));
   assert.ok(app.includes("Existing items with matching names will be replaced"));
   assert.ok(app.includes("const previous=new Map(entries.map"));
   assert.ok(app.includes("localStorage.setItem(key,value)"));
