@@ -537,7 +537,7 @@ test("Financial Empowerment restores completed modules in canonical order", () =
 
 test("Period tracker reports when its date and cycle settings cannot be saved", () => {
   assert.ok(app.includes("[periodStorageError,setPeriodStorageError]=useState(false)"), "Period tracker should track browser-storage failures");
-  assert.ok(app.includes('setPeriodStorageError(!writeLS("wow-last-period",e.target.value))'), "Last-period date saving should expose storage failure");
+  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);setPeriodStorageError(!writeLS("wow-last-period",value));}else{setPeriodStorageError(true);}'), "Last-period date saving should validate the date before saving and expose storage failure");
   assert.ok(app.includes('setPeriodStorageError(!writeLS("wow-cycle-length",String(value)))'), "Cycle-length saving should expose storage failure");
   assert.ok(app.includes('setPeriodStorageError(!writeLS("wow-period-length",String(value)))'), "Period-length saving should expose storage failure");
   assert.ok(app.includes("Your period tracker change is visible on this page but could not be saved in this browser."), "Visitors should be told when their period settings are not persisted");
