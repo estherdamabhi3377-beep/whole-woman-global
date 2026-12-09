@@ -609,3 +609,25 @@ test("Learning and pathway completion state changes only after browser storage a
   assert.ok(health.includes("Your previous completion record has been kept."));
   assert.ok(!health.includes("useEffect(()=>{try{localStorage.setItem(\"wow-health-completed\""), "Health progress must not update through an effect after the UI has already changed");
 });
+
+test("Transactional saves handle storage snapshot failures before writing any records", () => {
+  assert.ok(app.includes("let previous:Map<string,string|null>;try{previous=new Map(Object.keys(records).map(key=>[key,localStorage.getItem(key)]));}catch{return false;}"), "A storage read failure must stop before attempting any writes");
+  assert.ok(app.includes("for(const [key,value] of Object.entries(records))localStorage.setItem(key,value);return true;"), "Records should only be written after the complete snapshot is available");
+  assert.ok(app.includes("previous.forEach((value,key)=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch"), "A partial write failure should trigger best-effort restoration");
+});
+
+test("Pregnancy checklist restores only known unique signs and reports persistence failures", () => {
+  assert.ok(app.includes("function readPregnancyChecks():string[]"));
+  assert.ok(app.includes("Array.from(new Set(value.filter((item):item is string=>typeof item===\"string\"&&signs.includes(item))))"), "Unknown and duplicate checklist values must not be restored");
+  assert.ok(app.includes('setPregnancyStorageError(!writeLS("wow-pregnancy-checks",JSON.stringify(updated)))'), "Checklist storage failures must be visible");
+  assert.ok(app.includes("Your change is visible on this page but could not be saved in this browser."), "Visitors must be told when checklist selections are not persistent");
+});
+
+test("Backup restoration snapshots matching records before writing and attempts rollback after partial failure", () => {
+  const start = app.indexOf("const importPersonalData=");
+  const end = app.indexOf("const clearPersonalData=", start);
+  const restore = app.slice(start, end);
+  assert.ok(restore.includes("const previous=new Map(entries.map(([key])=>[key,localStorage.getItem(key)]))"), "Existing values must be captured before restore");
+  assert.ok(restore.includes("entries.forEach(([key,value])=>localStorage.setItem(key,value))"), "Backup entries are restored only after validation and confirmation");
+  assert.ok(restore.includes("previous.forEach((value,key)=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch"), "A partial restore failure must attempt rollback");
+});
