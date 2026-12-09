@@ -550,3 +550,11 @@ test("Period history is cleared only after browser storage removal succeeds", ()
   assert.ok(app.includes("catch{setPeriodStorageError(true)}"), "A storage failure while clearing history should be reported");
   assert.ok(app.includes('setPeriodStorageError(false)'), "A successful clear should dismiss the previous storage warning");
 });
+
+
+test("Period log saves all related records transactionally before updating visible history", () => {
+  assert.ok(app.includes('const saved=saveJournalSection({"wow-period-history":JSON.stringify(updated),"wow-period-log":JSON.stringify(entry),"wow-cycle-length":String(cycle),"wow-period-length":String(periodDays)})'), "The period history, latest log and cycle settings should be saved as one guarded operation");
+  assert.ok(app.includes("setPeriodStorageError(!saved)"), "The tracker should surface a failed transactional save");
+  assert.ok(app.includes("if(saved){setPeriodHistory(updated)"), "Visible history should update only after storage succeeds");
+  assert.ok(app.includes("Your cycle entry could not be saved."), "A failed save should explain that the entry was not persisted");
+});
