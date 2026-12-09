@@ -321,6 +321,11 @@ test("Learn reflections are saved separately for each question and disclosed as 
   assert.ok(learn.includes('Your reflections are saved only in this browser on this device'));
   assert.ok(learn.includes("wwg-learning-reflection-"));
   assert.ok(learn.includes("Avoid recording sensitive details on a shared or monitored device"));
+  assert.ok(learn.includes("/^([1-9]|1[0-2])-[0-2]$/"), "Only the 12 lesson IDs and three real question slots should be restored");
+  assert.ok(learn.includes("value.slice(0, 5000)"), "Stored learning reflections should be bounded when read");
+  assert.ok(learn.includes("event.target.value.slice(0, 5000)"), "New reflection input should be capped before saving");
+  assert.ok(learn.includes("maxLength={5000}"), "Reflection input should expose its character limit");
+  assert.ok(learn.includes("[...new Set(parsed.filter"), "Saved lesson completion IDs should be deduplicated");
 });
 
 test("Learn connects to the existing enrichment and preserves the seven original pages", () => {
