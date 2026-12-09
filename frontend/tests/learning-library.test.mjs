@@ -358,6 +358,11 @@ test("pregnancy last-period input rejects invalid and future dates before saving
   assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);writeLS("wow-last-period",value)}'));
 });
 
+test("Food and Body BMI calculation rejects non-finite and implausible measurement values", () => {
+  assert.ok(app.includes("Number.isFinite(weightKg)&&Number.isFinite(heightM)"));
+  assert.ok(app.includes("weightKg>=1&&weightKg<=700&&heightM>=0.5&&heightM<=3"));
+});
+
 test("pregnancy symptom checklist restores only unique recognised signs within the allowed count", () => {
   assert.ok(app.includes("function readPregnancyChecks():string[]"));
   assert.ok(app.includes('value.filter((item):item is string=>typeof item==="string"&&signs.includes(item))'));
