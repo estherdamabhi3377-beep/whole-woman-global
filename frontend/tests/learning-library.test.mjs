@@ -676,3 +676,19 @@ test("Each pathway bounds restored reflection text and rejects malformed saved r
     assert.ok(source.includes("Array.isArray(value)") || source.includes("Array.isArray(parsed)") || source.includes("typeof value!==\"object\"") || source.includes("typeof parsed !== \"object\""), file + " should reject invalid saved data shapes");
   }
 });
+
+test("Pregnancy date input visibly reports rejected future or impossible dates", () => {
+  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);setPregnancyStorageError(!writeLS("wow-last-period",value));}else{setPregnancyStorageError(true);}}}/></label>'), "Invalid pregnancy dates should not silently disappear; show the shared date warning");
+  assert.ok(app.includes("Your change is visible on this page but could not be saved in this browser."), "The date warning should explain when data is not saved");
+});
+
+test("Journal clear-data operation snapshots only app-owned records before deleting and attempts recovery", () => {
+  const start = app.indexOf("const clearPersonalData=");
+  const end = app.indexOf("const addDays=", start);
+  const clear = app.slice(start, end);
+  assert.ok(clear.includes('Object.keys(localStorage).filter(key=>key.startsWith("wow-")||key.startsWith("wwg-"))'), "Deletion must remain scoped to Whole Woman Global records");
+  assert.ok(clear.includes("const previous=new Map(keys.map(key=>[key,localStorage.getItem(key)]))"), "Existing values must be captured before clearing");
+  assert.ok(clear.includes("keys.forEach(key=>localStorage.removeItem(key))"), "The saved records must be cleared only after the snapshot");
+  assert.ok(clear.includes("previous.forEach((value,key)=>{try{if(value!==null)localStorage.setItem(key,value);}catch"), "A partial clear failure must attempt to restore previous values");
+  assert.ok(clear.includes("window.confirm("), "Clearing must require explicit confirmation");
+});
