@@ -398,6 +398,10 @@ test("Journal backup restore validates the file, scopes imported keys and confir
   assert.ok(app.includes("Existing items with matching names will be replaced"));
   assert.ok(app.includes("const previous=new Map(entries.map"));
   assert.ok(app.includes("localStorage.setItem(key,value)"));
+  assert.ok(app.includes("previous.forEach((value,key)=>{"), "A failed restore should attempt to roll back every key it touched");
+  assert.ok(app.includes("if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);"), "Rollback should restore prior values or remove newly created keys");
+  assert.ok(app.includes("entries.forEach(([key,value])=>localStorage.setItem(key,value))"), "Only validated entries should be written during restore");
+  assert.ok(app.includes("if(!window.confirm("), "Restore must require explicit confirmation before replacing existing data");
   assert.ok(app.includes('accept=".json,application/json"'));
   assert.ok(app.includes("Restore from backup"));
   assert.ok(app.includes("Only recognised Whole Woman Global records are imported."));
