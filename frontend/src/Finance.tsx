@@ -162,7 +162,7 @@ export default function Finance() {
     { key: "other", label: "Other essential commitments" }
   ];
   const moneyTotals = useMemo(() => {
-    const amount = (value: string) => value.trim() === "" ? 0 : Math.max(0, Number(value) || 0);
+    const amount = (value: string) => { if (value.trim() === "") return 0; const parsed = Number(value); return Number.isFinite(parsed) && parsed >= 0 && parsed <= 1_000_000_000_000 ? parsed : 0; };
     const income = amount(money.income);
     const expenses = moneyFields.filter((field) => field.key !== "income").reduce((total, field) => total + amount(money[field.key]), 0);
     return { income, expenses, remaining: income - expenses, hasInput: Object.values(money).some((value) => value.trim() !== "") };
@@ -202,7 +202,7 @@ export default function Finance() {
         <h2 id="wwg-money-snapshot-title">Your monthly money snapshot</h2>
         <p>Enter approximate amounts in one currency of your choice. This quick calculation is temporary: the figures are not saved to browser storage. Include only what feels safe to enter on this device.</p>
         <div className="wwg-money-fields">
-          {moneyFields.map((field) => <label key={field.key}>{field.label}<input type="number" min="0" step="any" inputMode="decimal" value={money[field.key]} onChange={(event) => setMoney((previous) => ({ ...previous, [field.key]: event.target.value }))} placeholder="0.00" /></label>)}
+          {moneyFields.map((field) => <label key={field.key}>{field.label}<input type="number" min="0" max="1000000000000" step="any" inputMode="decimal" value={money[field.key]} onChange={(event) => setMoney((previous) => ({ ...previous, [field.key]: event.target.value }))} placeholder="0.00" /></label>)}
         </div>
         <div className="wwg-money-results" aria-live="polite">
           <div><span>Total income</span><strong>{moneyTotals.income.toLocaleString(undefined,{maximumFractionDigits:2})}</strong></div>
