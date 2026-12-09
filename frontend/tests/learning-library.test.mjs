@@ -572,3 +572,17 @@ test("Journal clear protects saved data with a rollback attempt if removal fails
   assert.ok(app.includes("previous.forEach((value,key)=>{try{if(value!==null)localStorage.setItem(key,value);}catch"));
   assert.ok(app.includes("The website attempted to restore the saved items."));
 });
+
+test("Pregnancy date validation rejects impossible calendar dates without UTC timezone drift", () => {
+  assert.ok(app.includes('const [year,month,day]=value.split("-").map(Number)'));
+  assert.ok(app.includes('parsed.getFullYear()===year&&parsed.getMonth()===month-1&&parsed.getDate()===day'));
+  assert.ok(app.includes('value>localDateValue()'), "Future dates must remain invalid");
+  assert.ok(app.includes('if(value===""||isValidPastDate(value))'), "The pregnancy date field must validate before updating state or storage");
+});
+
+test("BMI unit switching converts entered measurements instead of changing the measured body size", () => {
+  assert.ok(app.includes('setWeight(convertMeasurement(weight,e.target.value==="lb"?2.2046226218:1/2.2046226218,1))'));
+  assert.ok(app.includes('setHeight(convertMeasurement(height,e.target.value==="in"?1/2.54:2.54,2))'));
+  assert.ok(app.includes('function convertMeasurement(value:string,factor:number,precision=1):string'));
+  assert.ok(app.includes('weightKg>=1&&weightKg<=700&&heightM>=0.5&&heightM<=3'));
+});
