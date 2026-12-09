@@ -88,6 +88,16 @@ test("backup restore validates record names, value types, per-item and total siz
   assert.ok(app.includes("const previous=new Map(entries.map(([key])=>[key,localStorage.getItem(key)]))"), "Restore should retain previous values for best-effort rollback");
 });
  
+test("Period history restores only valid, bounded entries and approved symptom values", () => {
+  assert.ok(app.includes("type PeriodHistoryEntry = {id:number;date:string;symptoms:string[];note:string;flow:string[]}"));
+  assert.ok(app.includes("Number.isSafeInteger(entry.id)"), "History IDs should be safe integers");
+  assert.ok(app.includes("Date.parse(entry.date)<=Date.now()"), "Future-dated logs should not be restored");
+  assert.ok(app.includes("slice(0,60)"), "History should be capped at sixty records");
+  assert.ok(app.includes("periodSymptomOptions.includes(item)"), "Only approved symptom labels should be restored");
+  assert.ok(app.includes('(entry.note as string).slice(0,2000)'), "Restored notes should be bounded");
+  assert.ok(app.includes("maxLength={2000}") && app.includes("symptomNote.slice(0,2000)"), "New symptom notes should be bounded too");
+});
+ 
 test("Journal save actions handle unavailable browser storage without losing the visible form", () => {
   assert.equal(app.split('saveJournalSection({"wow-').length - 1, 4, "Journal entries, annual plan, year review and daily plan should use guarded saves");
 });
