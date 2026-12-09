@@ -564,3 +564,11 @@ test("Food and Body meal plan uses rollback-protected storage", () => {
   assert.ok(app.includes("setFoodStorageWarning(!saved)"), "The Food and Body section should expose failed saves");
   assert.ok(app.includes("Your meal plan could not be saved."), "Visitors should be told when meal plan persistence fails");
 });
+
+test("Journal clear protects saved data with a rollback attempt if removal fails", () => {
+  assert.ok(app.includes("const keys=Object.keys(localStorage).filter(key=>key.startsWith(\"wow-\")||key.startsWith(\"wwg-\"))"));
+  assert.ok(app.includes("const previous=new Map(keys.map(key=>[key,localStorage.getItem(key)]))"));
+  assert.ok(app.includes("keys.forEach(key=>localStorage.removeItem(key))"));
+  assert.ok(app.includes("previous.forEach((value,key)=>{try{if(value!==null)localStorage.setItem(key,value);}catch"));
+  assert.ok(app.includes("The website attempted to restore the saved items."));
+});
