@@ -81,6 +81,7 @@ export default function Relationships() {
       localStorage.setItem("wwg-relationship-completed", JSON.stringify(next));
       setCompleted(next);
       setStorageWarning(false);
+      setStorageWarning(false);
     } catch {
       setStorageWarning(true);
     }
