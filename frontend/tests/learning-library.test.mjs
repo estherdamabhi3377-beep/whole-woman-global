@@ -512,3 +512,19 @@ test("Career, Relationships and Health restore progress in stable canonical orde
   assert.ok(relationships.includes("[...new Set(value.filter((id): id is number => Number.isInteger(id) && id >= 0 && id < modules.length))].sort((a, b) => a - b)"), "Relationships progress should use the same stable order");
   assert.ok(health.includes("modules.map(m=>m.title).filter(title=>value.includes(title))"), "Health progress should use the module's canonical order");
 });
+
+
+test("Health pathway controls use explicit button types for predictable keyboard and form behaviour", () => {
+  const health = readFileSync(new URL("../src/Health.tsx", import.meta.url), "utf8");
+  assert.ok(health.includes('<button type="button" key={m.title}'), "Module navigation should not accidentally submit an enclosing form");
+  assert.ok(health.includes('<button type="button" className="wow-primary"'), "Completion action should be an explicit button");
+  assert.ok(health.includes('<button type="button" disabled={active===0}'), "Previous control should be an explicit button");
+  assert.ok(health.includes('<button type="button" disabled={active===modules.length-1}'), "Next control should be an explicit button");
+});
+
+test("site supports visible keyboard focus and reduced-motion preferences", () => {
+  const styles = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.ok(styles.includes("#main-content:focus-visible"), "Keyboard focus should be visible after using the skip link");
+  assert.ok(styles.includes("@media(prefers-reduced-motion:reduce)"), "Motion should be reduced when the visitor requests it");
+  assert.ok(styles.includes("animation-duration:.01ms!important"), "Decorative animations should be minimised for reduced-motion users");
+});
