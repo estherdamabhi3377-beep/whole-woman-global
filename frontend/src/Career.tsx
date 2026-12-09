@@ -157,8 +157,8 @@ export default function Career() {
   };
   const toggleCompleted = () => {
     const next = completed.includes(active) ? completed.filter((id) => id !== active) : [...completed, active].sort((a, b) => a - b);
-    setCompleted(next);
-    try { localStorage.setItem("wwg-career-completed", JSON.stringify(next)); setStorageWarning(false); }
+    try { localStorage.setItem("wwg-career-completed", JSON.stringify(next));
+      setCompleted(next); setStorageWarning(false); }
     catch { setStorageWarning(true); }
   };
   const careerPlan: [string, string][] = [
