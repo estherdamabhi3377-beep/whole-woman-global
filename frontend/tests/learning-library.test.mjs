@@ -502,3 +502,13 @@ test("Relationships and Health normalize stored progress and validate saved refl
   assert.ok(health.includes("const validKey=modules.some(m=>[0,1,2].some(i=>key===m.title+\"-\"+i))"), "Only recognised Health reflection prompts should be restored");
   assert.ok(health.includes("item.slice(0,5000)"), "Health reflections should be bounded when restored");
 });
+
+
+test("Career, Relationships and Health restore progress in stable canonical order", () => {
+  const career = readFileSync(new URL("../src/Career.tsx", import.meta.url), "utf8");
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  const health = readFileSync(new URL("../src/Health.tsx", import.meta.url), "utf8");
+  assert.ok(career.includes("[...new Set(value.filter((id): id is number => Number.isInteger(id) && id >= 0 && id < modules.length))].sort((a, b) => a - b)"), "Career progress should discard invalid and duplicate IDs and sort the remaining module IDs");
+  assert.ok(relationships.includes("[...new Set(value.filter((id): id is number => Number.isInteger(id) && id >= 0 && id < modules.length))].sort((a, b) => a - b)"), "Relationships progress should use the same stable order");
+  assert.ok(health.includes("modules.map(m=>m.title).filter(title=>value.includes(title))"), "Health progress should use the module's canonical order");
+});
