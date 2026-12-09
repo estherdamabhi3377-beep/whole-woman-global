@@ -489,3 +489,16 @@ test("mobile layout keeps navigation, controls and content usable on narrow scre
   assert.ok(styles.includes("env(safe-area-inset-bottom)"), "Bottom navigation should respect device safe areas");
   assert.ok(styles.includes("@media(max-width:360px)"), "Very narrow devices should receive additional layout adjustments");
 });
+
+
+test("Relationships and Health normalize stored progress and validate saved reflections", () => {
+  const relationships = readFileSync(new URL("../src/Relationships.tsx", import.meta.url), "utf8");
+  const health = readFileSync(new URL("../src/Health.tsx", import.meta.url), "utf8");
+  assert.ok(relationships.includes("[...new Set(value.filter"), "Relationship progress should discard duplicate and invalid module IDs");
+  assert.ok(relationships.includes(".sort((a, b) => a - b)"), "Relationship progress should be stored in a stable order");
+  assert.ok(relationships.includes("item.slice(0, 5000)"), "Relationship reflections should be bounded when restored");
+  assert.ok(health.includes("const value: unknown=JSON.parse"), "Health storage should be parsed as untrusted data");
+  assert.ok(health.includes("modules.map(m=>m.title).filter(title=>value.includes(title))"), "Only known Health module titles should count as completed");
+  assert.ok(health.includes("const validKey=modules.some(m=>[0,1,2].some(i=>key===m.title+\"-\"+i))"), "Only recognised Health reflection prompts should be restored");
+  assert.ok(health.includes("item.slice(0,5000)"), "Health reflections should be bounded when restored");
+});
