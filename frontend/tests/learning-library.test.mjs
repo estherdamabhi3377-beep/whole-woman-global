@@ -439,3 +439,13 @@ test("Health pathway validates saved reflections and announces storage failures 
   assert.ok(health.includes("Your reflection is visible here but could not be saved."));
   assert.ok(health.includes("Your progress could not be saved in this browser."));
 });
+
+
+test("Pregnancy checklist and last-period date disclose browser storage failures", () => {
+  assert.ok(app.includes("[pregnancyStorageError,setPregnancyStorageError]=useState(false)"));
+  assert.ok(app.includes('setPregnancyStorageError(!writeLS("wow-pregnancy-checks",JSON.stringify(updated)))'));
+  assert.ok(app.includes('setPregnancyStorageError(!writeLS("wow-last-period",value))'));
+  assert.ok(app.includes("Your change is visible on this page but could not be saved in this browser."));
+  assert.ok(app.includes('role="alert"'));
+  assert.ok(app.includes('isValidPastDate(value)'));
+});
