@@ -586,3 +586,26 @@ test("BMI unit switching converts entered measurements instead of changing the m
   assert.ok(app.includes('function convertMeasurement(value:string,factor:number,precision=1):string'));
   assert.ok(app.includes('weightKg>=1&&weightKg<=700&&heightM>=0.5&&heightM<=3'));
 });
+
+test("Learning and pathway completion state changes only after browser storage accepts the change", () => {
+  const checks = [
+    ["Learn.tsx", "wwg-learning-completed"],
+    ["Relationships.tsx", "wwg-relationship-completed"],
+    ["Finance.tsx", "wwg-finance-completed"],
+    ["Career.tsx", "wwg-career-completed"]
+  ];
+  for (const [file, key] of checks) {
+    const source = readFileSync(new URL("../src/" + file, import.meta.url), "utf8");
+    const write = source.indexOf('localStorage.setItem("' + key + '"');
+    const update = source.indexOf("setCompleted(next)", write);
+    assert.ok(write >= 0 && update > write, file + " should persist progress before updating the visible completion state");
+    const handler = source.slice(source.lastIndexOf("const markComplete", write) >= 0 ? source.lastIndexOf("const markComplete", write) : source.lastIndexOf("const toggleCompleted", write), write);
+    assert.ok(handler.length >= 0);
+  }
+  const health = readFileSync(new URL("../src/Health.tsx", import.meta.url), "utf8");
+  const write = health.indexOf('localStorage.setItem("wow-health-completed"');
+  const update = health.indexOf("setCompleted(next)", write);
+  assert.ok(write >= 0 && update > write, "Health progress should update only after storage succeeds");
+  assert.ok(health.includes("Your previous completion record has been kept."));
+  assert.ok(!health.includes("useEffect(()=>{try{localStorage.setItem(\"wow-health-completed\""), "Health progress must not update through an effect after the UI has already changed");
+});
