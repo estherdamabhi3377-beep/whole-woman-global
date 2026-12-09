@@ -347,7 +347,7 @@ test("stored cycle settings are clamped and invalid or future period dates are i
   assert.ok(app.includes("value>localDateValue()"));
   assert.ok(app.includes("d{4}-"));
   assert.ok(app.includes("Number.isFinite(Date.parse(entry.date))"));
-  assert.ok(app.includes('entry.symptoms.filter((item:unknown):item is string=>typeof item==="string")'));
+  assert.ok(app.includes('entry.symptoms.filter((item:unknown):item is string=>typeof item==="string"&&periodSymptomOptions.includes(item))'), "Stored symptoms should be restricted to recognised symptom options");
   assert.ok(app.includes('note:typeof entry.note==="string"?entry.note:""'));
 });
 
