@@ -23,7 +23,7 @@ const readProgress = (): number[] => {
   try {
     const value = localStorage.getItem("wwg-learning-completed");
     const parsed: unknown = value ? JSON.parse(value) : [];
-    return Array.isArray(parsed) ? parsed.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 12) : [];
+    return Array.isArray(parsed) ? [...new Set(parsed.filter((id): id is number => Number.isInteger(id) && id >= 1 && id <= 12))].sort((a, b) => a - b) : [];
   } catch {
     return [];
   }
@@ -36,7 +36,9 @@ const readReflections = (): LessonReflections => {
     const parsed: unknown = value ? JSON.parse(value) : {};
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
     return Object.fromEntries(
-      Object.entries(parsed).filter((entry): entry is [string, string] => typeof entry[1] === "string")
+      Object.entries(parsed).filter((entry): entry is [string, string] =>
+        /^([1-9]|1[0-2])-[0-2]$/.test(entry[0]) && typeof entry[1] === "string"
+      ).map(([key, value]) => [key, value.slice(0, 5000)])
     );
   } catch {
     return {};
@@ -119,7 +121,7 @@ export default function Learn() {
                   id={`wwg-learning-reflection-${key}`}
                   value={reflections[key] ?? ""}
                   onChange={(event) => {
-                    const next = { ...reflections, [key]: event.target.value };
+                    const next = { ...reflections, [key]: event.target.value.slice(0, 5000) };
                     setReflections(next);
                     try {
                       localStorage.setItem("wwg-learning-reflections", JSON.stringify(next));
@@ -129,6 +131,7 @@ export default function Learn() {
                     }
                   }}
                   rows={3}
+                  maxLength={5000}
                   placeholder="Write what feels useful to you…"
                 />
               </li>;
