@@ -558,3 +558,10 @@ test("Period log saves all related records transactionally before updating visib
   assert.ok(app.includes("if(saved){setPeriodHistory(updated)"), "Visible history should update only after storage succeeds");
   assert.ok(app.includes("Your cycle entry could not be saved."), "A failed save should explain that the entry was not persisted");
 });
+
+
+test("Food and Body meal plan uses rollback-protected storage", () => {
+  assert.ok(app.includes('const saved=saveJournalSection({"wow-meal-notes":mealNotes,"wow-shopping-list":shoppingList})'), "Meal notes and shopping list should be saved together using the guarded storage helper");
+  assert.ok(app.includes("setFoodStorageWarning(!saved)"), "The Food and Body section should expose failed saves");
+  assert.ok(app.includes("Your meal plan could not be saved."), "Visitors should be told when meal plan persistence fails");
+});
