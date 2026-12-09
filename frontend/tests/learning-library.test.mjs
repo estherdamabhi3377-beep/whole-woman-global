@@ -646,3 +646,33 @@ test("BMI calculator hides results outside its supported adult measurement bound
   assert.ok(app.includes('max={weightUnit==="kg"?700:1543}'));
   assert.ok(app.includes('max={heightUnit==="cm"?300:120}'));
 });
+
+test("All five learning pathways retain their expected module counts and independent progress records", () => {
+  const expectations = [
+    ["Relationships.tsx", 8, "wwg-relationship-completed", "wwg-relationship-reflections"],
+    ["Finance.tsx", 10, "wwg-finance-completed", "wwg-finance-reflections"],
+    ["Career.tsx", 9, "wwg-career-completed", "wwg-career-reflections"],
+    ["Health.tsx", 7, "wow-health-completed", "wow-health-reflections"]
+  ];
+  for (const [file, count, progressKey, reflectionKey] of expectations) {
+    const source = readFileSync(new URL("../src/" + file, import.meta.url), "utf8");
+    const titleCount = (source.match(/title:\s*["']/g) || []).length;
+    assert.equal(titleCount, count, file + " should retain its expected number of learning modules");
+    assert.ok(source.includes(progressKey), file + " should keep its own completion record");
+    assert.ok(source.includes(reflectionKey), file + " should keep its own reflection record");
+    assert.ok(source.includes("localStorage.setItem(" + JSON.stringify(progressKey)), file + " should save completion progress");
+    assert.ok(source.includes("localStorage.setItem(" + JSON.stringify(reflectionKey)), file + " should save reflections");
+    assert.ok(source.includes("setStorageWarning(true)") || source.includes("setStorageError(true)"), file + " should visibly report a failed save");
+  }
+  const learn = readFileSync(new URL("../src/Learn.tsx", import.meta.url), "utf8");
+  assert.equal((learn.match(/^  "\w.*",?$/gm) || []).length >= 12, true, "Foundational learning should retain its 12 lesson titles");
+  assert.ok(learn.includes("wwg-learning-completed") && learn.includes("wwg-learning-reflections"));
+});
+
+test("Each pathway bounds restored reflection text and rejects malformed saved reflection records", () => {
+  for (const file of ["Learn.tsx", "Relationships.tsx", "Finance.tsx", "Career.tsx", "Health.tsx"]) {
+    const source = readFileSync(new URL("../src/" + file, import.meta.url), "utf8");
+    assert.ok(source.includes(".slice(0,5000)") || source.includes(".slice(0, 5000)"), file + " should cap restored reflection length");
+    assert.ok(source.includes("Array.isArray(value)") || source.includes("Array.isArray(parsed)") || source.includes("typeof value!==\"object\"") || source.includes("typeof parsed !== \"object\""), file + " should reject invalid saved data shapes");
+  }
+});
