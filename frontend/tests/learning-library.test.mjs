@@ -534,3 +534,12 @@ test("Financial Empowerment restores completed modules in canonical order", () =
   const finance = readFileSync(new URL("../src/Finance.tsx", import.meta.url), "utf8");
   assert.ok(finance.includes("[...new Set(value.filter((id): id is number => Number.isInteger(id) && id >= 0 && id < modules.length))].sort((a, b) => a - b)"), "Finance progress should discard invalid and duplicate IDs and sort the remaining module IDs");
 });
+
+
+test("Period tracker reports when its date and cycle settings cannot be saved", () => {
+  assert.ok(app.includes("[periodStorageError,setPeriodStorageError]=useState(false)"), "Period tracker should track browser-storage failures");
+  assert.ok(app.includes('setPeriodStorageError(!writeLS("wow-last-period",e.target.value))'), "Last-period date saving should expose storage failure");
+  assert.ok(app.includes('setPeriodStorageError(!writeLS("wow-cycle-length",String(value)))'), "Cycle-length saving should expose storage failure");
+  assert.ok(app.includes('setPeriodStorageError(!writeLS("wow-period-length",String(value)))'), "Period-length saving should expose storage failure");
+  assert.ok(app.includes("Your period tracker change is visible on this page but could not be saved in this browser."), "Visitors should be told when their period settings are not persisted");
+});
