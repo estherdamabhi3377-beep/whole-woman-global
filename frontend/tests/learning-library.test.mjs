@@ -543,3 +543,10 @@ test("Period tracker reports when its date and cycle settings cannot be saved", 
   assert.ok(app.includes('setPeriodStorageError(!writeLS("wow-period-length",String(value)))'), "Period-length saving should expose storage failure");
   assert.ok(app.includes("Your period tracker change is visible on this page but could not be saved in this browser."), "Visitors should be told when their period settings are not persisted");
 });
+
+
+test("Period history is cleared only after browser storage removal succeeds", () => {
+  assert.ok(app.includes('localStorage.removeItem("wow-period-history");localStorage.removeItem("wow-period-log");setPeriodHistory([])'), "Visible history should clear only after both stored history keys are removed");
+  assert.ok(app.includes("catch{setPeriodStorageError(true)}"), "A storage failure while clearing history should be reported");
+  assert.ok(app.includes('setPeriodStorageError(false)'), "A successful clear should dismiss the previous storage warning");
+});
