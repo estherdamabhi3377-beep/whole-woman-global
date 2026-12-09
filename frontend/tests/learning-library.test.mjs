@@ -378,13 +378,12 @@ test("pregnancy symptom checklist restores only unique recognised signs within t
 
 test("Food and Body warns when meal-plan saving fails and explains browser-local privacy", () => {
   assert.ok(app.includes("[foodStorageWarning,setFoodStorageWarning]=useState(false)"));
-  assert.ok(app.includes("setFoodStorageWarning(true)"));
-  assert.ok(app.includes("setFoodStorageWarning(false)"));
-  assert.ok(app.includes("Your browser could not save the meal notes and shopping list."));
+  assert.ok(app.includes("setFoodStorageWarning(!saved)"));
+  assert.ok(app.includes("Your meal plan could not be saved."));
   assert.ok(app.includes("Your entries remain visible while this page is open."));
   assert.ok(app.includes('role="alert"'));
   assert.ok(app.includes("They are not encrypted or synchronised across devices."));
-  assert.ok(app.includes('localStorage.setItem("wow-meal-notes",mealNotes);localStorage.setItem("wow-shopping-list",shoppingList)'));
+  assert.ok(app.includes('saveJournalSection({"wow-meal-notes":mealNotes,"wow-shopping-list":shoppingList})'));
 });
 
 test("Journal backup restore validates the file, scopes imported keys and confirms replacement", () => {
