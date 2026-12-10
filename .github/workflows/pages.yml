@@ -30,6 +30,12 @@ jobs:
       - name: Build the website
         working-directory: frontend
         run: npm run typecheck && npm test && npm run build
+      - name: Install Chromium for browser tests
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+      - name: Run browser-level regression tests
+        working-directory: frontend
+        run: npm run test:e2e
       - name: Prepare website files for publishing
         uses: actions/upload-pages-artifact@v3
         with:
