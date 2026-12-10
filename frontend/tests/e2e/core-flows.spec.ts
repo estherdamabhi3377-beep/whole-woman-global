@@ -92,13 +92,14 @@ test("Journal backup restores validated app records through the real file input"
     exportedAt: new Date().toISOString(),
     records: { "wow-vision": "Restored from a verified backup." },
   };
-  page.once("dialog", dialog => dialog.accept());
+  page.on("dialog", dialog => dialog.accept());
   await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
     name: "whole-woman-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(backup)),
   });
-  await page.waitForLoadState("load");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("wow-vision"))).toBe("Restored from a verified backup.");
+  await page.reload();
   await nav(page, "Journal").click();
   await expect(page.getByLabel("My vision and direction for the year")).toHaveValue("Restored from a verified backup.");
 });
