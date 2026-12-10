@@ -83,11 +83,12 @@ test("backup restore validates record names, value types, per-item and total siz
   assert.ok(app.includes("const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/"), "Only app-owned, well-formed storage keys should be restored");
   assert.ok(app.includes("allEntries.length>100"), "Restore should reject unexpectedly large record counts");
   assert.ok(app.includes("value.length>200000"), "Restore should bound individual records");
-  assert.ok(app.includes("totalCharacters>1800000"), "Restore should bound the combined backup content");
+  assert.ok(app.includes("totalCharacters>1800000"), "Restore should bound combined backup content");
   assert.ok(app.includes("No information was restored"), "Invalid backups should be rejected before writing");
-  assert.ok(app.includes("const previous=new Map(entries.map(([key])=>[key,localStorage.getItem(key)]))"), "Restore should retain previous values for best-effort rollback");
+  const storage = readFileSync(new URL("../src/storage.js", import.meta.url), "utf8");
+  assert.ok(storage.includes("new Map(Object.keys(records).map((key) => [key, storage.getItem(key)]))"), "Restore snapshots matching existing records before writes");
+  assert.ok(storage.includes("Best-effort rollback"), "A failed restore attempts to restore the previous values");
 });
- 
 test("Period history restores only valid, bounded entries and approved symptom values", () => {
   assert.ok(app.includes("type PeriodHistoryEntry = {id:number;date:string;symptoms:string[];note:string;flow:string[]}"));
   assert.ok(app.includes("Number.isSafeInteger(entry.id)"), "History IDs should be safe integers");
@@ -393,24 +394,18 @@ test("Journal backup restore validates the file, scopes imported keys and confir
   assert.ok(app.includes("const importPersonalData=(file:File|null)=>"));
   assert.ok(app.includes("file.size>2*1024*1024"));
   assert.ok(app.includes('parsed?.product!=="Whole Woman Global"'));
-  assert.ok(app.includes('const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/'), "Restore should accept only well-formed app-owned storage keys");
-  assert.ok(app.includes("allEntries.length>100"), "Restore should cap record count");
-  assert.ok(app.includes("value.length>200000"), "Restore should cap individual record size");
-  assert.ok(app.includes("totalCharacters>1800000"), "Restore should cap total restored text");
-  assert.ok(app.includes("No information was restored"), "Invalid data should be rejected before storage writes");
-  assert.ok(app.includes("const previous=new Map(entries.map"));
+  assert.ok(app.includes('const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/'));
+  assert.ok(app.includes("allEntries.length>100"));
+  assert.ok(app.includes("value.length>200000"));
+  assert.ok(app.includes("totalCharacters>1800000"));
+  assert.ok(app.includes("No information was restored"));
+  assert.ok(app.includes("writeRecordsTransactional(localStorage,Object.fromEntries(entries))"));
   assert.ok(app.includes("Existing items with matching names will be replaced"));
-  assert.ok(app.includes("const previous=new Map(entries.map"));
-  assert.ok(app.includes("localStorage.setItem(key,value)"));
-  assert.ok(app.includes("previous.forEach((value,key)=>{"), "A failed restore should attempt to roll back every key it touched");
-  assert.ok(app.includes("if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);"), "Rollback should restore prior values or remove newly created keys");
-  assert.ok(app.includes("entries.forEach(([key,value])=>localStorage.setItem(key,value))"), "Only validated entries should be written during restore");
-  assert.ok(app.includes("if(!window.confirm("), "Restore must require explicit confirmation before replacing existing data");
+  assert.ok(app.includes("if(!window.confirm("));
   assert.ok(app.includes('accept=".json,application/json"'));
   assert.ok(app.includes("Restore from backup"));
   assert.ok(app.includes("Only recognised Whole Woman Global records are imported."));
 });
-
 test("Journal provides accessible quick links to its major planning and privacy sections", () => {
   assert.ok(app.includes('<nav className="wow-journal-nav" aria-label="Journal sections">'));
   for (const id of ["journal-annual-plan","journal-daily-plan","journal-year-review","journal-writing","journal-data"]) {
@@ -566,13 +561,14 @@ test("Food and Body meal plan uses rollback-protected storage", () => {
 });
 
 test("Journal clear protects saved data with a rollback attempt if removal fails", () => {
-  assert.ok(app.includes("const keys=Object.keys(localStorage).filter(key=>key.startsWith(\"wow-\")||key.startsWith(\"wwg-\"))"));
-  assert.ok(app.includes("const previous=new Map(keys.map(key=>[key,localStorage.getItem(key)]))"));
-  assert.ok(app.includes("keys.forEach(key=>localStorage.removeItem(key))"));
-  assert.ok(app.includes("previous.forEach((value,key)=>{try{if(value!==null)localStorage.setItem(key,value);}catch"));
+  assert.ok(app.includes('const keys=Object.keys(localStorage).filter(key=>key.startsWith("wow-")||key.startsWith("wwg-"))'));
+  assert.ok(app.includes("removeRecordsTransactional(localStorage,keys)"));
+  const storage = readFileSync(new URL("../src/storage.js", import.meta.url), "utf8");
+  assert.ok(storage.includes("new Map(keys.map((key) => [key, storage.getItem(key)]))"), "Clear snapshots only selected app-owned records");
+  assert.ok(storage.includes("storage.removeItem(key)"), "Clear removes the selected records");
+  assert.ok(storage.includes("Best-effort rollback"), "A failed clear attempts to restore removed records");
   assert.ok(app.includes("The website attempted to restore the saved items."));
 });
-
 test("Pregnancy date validation rejects impossible calendar dates without UTC timezone drift", () => {
   assert.ok(app.includes('const [year,month,day]=value.split("-").map(Number)'));
   assert.ok(app.includes('parsed.getFullYear()===year&&parsed.getMonth()===month-1&&parsed.getDate()===day'));
