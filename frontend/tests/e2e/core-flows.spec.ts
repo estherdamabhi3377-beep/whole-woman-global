@@ -295,3 +295,63 @@ test("desktop layout and essential accessibility landmarks remain available", as
   await expect(page.getByRole("progressbar", { name: "Completed financial empowerment modules" })).toHaveAttribute("aria-valuenow", "0");
   await expect(page.locator(".wwg-reflection textarea").first()).toBeVisible();
 });
+
+
+test("screen-reader essentials expose named controls, image alternatives and ordered headings", async ({ page }) => {
+  const sections = ["Home", "Pregnancy", "Food & Body", "Learn", "Relationships", "Financial Empowerment", "Career & Entrepreneurship", "Health & Wellness", "Journal"];
+  for (const section of sections) {
+    await nav(page, section).click();
+    const audit = await page.evaluate(() => {
+      const visible = (element: Element) => {
+        const style = getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+        return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
+      };
+      const controls = Array.from(document.querySelectorAll("button, a, input, select, textarea"))
+        .filter(visible)
+        .map(element => {
+          const el = element as HTMLInputElement;
+          const labelled = Boolean(
+            el.getAttribute("aria-label") ||
+            el.getAttribute("aria-labelledby") ||
+            el.getAttribute("title") ||
+            (el.labels && el.labels.length > 0) ||
+            (el.tagName === "BUTTON" && el.textContent?.trim()) ||
+            (el.tagName === "A" && el.textContent?.trim())
+          );
+          return { tag: el.tagName, type: el.type, labelled };
+        });
+      const images = Array.from(document.querySelectorAll("img")).filter(visible)
+        .map(img => ({ alt: img.getAttribute("alt"), decorative: img.getAttribute("role") === "presentation" || img.getAttribute("aria-hidden") === "true" }));
+      const headings = Array.from(document.querySelectorAll("h1,h2,h3,h4,h5,h6")).filter(visible).map(h => Number(h.tagName.slice(1)));
+      return { controls, images, headings };
+    });
+    expect(audit.controls.filter(control => !control.labelled), `${section}: unnamed visible controls`).toEqual([]);
+    expect(audit.images.filter(img => img.alt === null && !img.decorative), `${section}: images missing alt text`).toEqual([]);
+    expect(audit.headings.length, `${section}: no visible heading`).toBeGreaterThan(0);
+    expect(audit.headings[0], `${section}: first heading should be an h1`).toBe(1);
+    for (let index = 1; index < audit.headings.length; index++) {
+      expect(audit.headings[index] - audit.headings[index - 1], `${section}: heading level skipped`).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test("keyboard focus can move through visible navigation and form controls on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await nav(page, "Journal").click();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  const focused = await page.evaluate(() => {
+    const element = document.activeElement;
+    return {
+      tag: element?.tagName,
+      name: element?.getAttribute("aria-label") || element?.textContent?.trim() || "",
+      visible: Boolean(element && element.getBoundingClientRect().width && element.getBoundingClientRect().height),
+    };
+  });
+  expect(focused.tag).toBeTruthy();
+  expect(focused.visible).toBe(true);
+  await page.getByLabel("My vision and direction for the year").focus();
+  await expect(page.getByLabel("My vision and direction for the year")).toBeFocused();
+});
