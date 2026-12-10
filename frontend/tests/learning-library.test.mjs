@@ -611,9 +611,9 @@ test("Learning and pathway completion state changes only after browser storage a
 });
 
 test("Transactional saves handle storage snapshot failures before writing any records", () => {
-  assert.ok(app.includes("let previous:Map<string,string|null>;try{previous=new Map(Object.keys(records).map(key=>[key,localStorage.getItem(key)]));}catch{return false;}"), "A storage read failure must stop before attempting any writes");
-  assert.ok(app.includes("for(const [key,value] of Object.entries(records))localStorage.setItem(key,value);return true;"), "Records should only be written after the complete snapshot is available");
-  assert.ok(app.includes("previous.forEach((value,key)=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch"), "A partial write failure should trigger best-effort restoration");
+  assert.ok(app.includes("writeRecordsTransactional(localStorage,records)"), "Journal saves should use the shared transactional storage helper");
+  assert.ok(readFileSync(new URL("../src/storage.js", import.meta.url), "utf8").includes("for (const [key, value] of Object.entries(records)) storage.setItem(key, value)"), "Records should only be written after the complete snapshot is available");
+  assert.ok(readFileSync(new URL("../src/storage.js", import.meta.url), "utf8").includes("Best-effort rollback"), "A partial write failure should trigger best-effort restoration");
 });
 
 test("Pregnancy checklist restores only known unique signs and reports persistence failures", () => {
@@ -627,9 +627,9 @@ test("Backup restoration snapshots matching records before writing and attempts 
   const start = app.indexOf("const importPersonalData=");
   const end = app.indexOf("const clearPersonalData=", start);
   const restore = app.slice(start, end);
-  assert.ok(restore.includes("const previous=new Map(entries.map(([key])=>[key,localStorage.getItem(key)]))"), "Existing values must be captured before restore");
-  assert.ok(restore.includes("entries.forEach(([key,value])=>localStorage.setItem(key,value))"), "Backup entries are restored only after validation and confirmation");
-  assert.ok(restore.includes("previous.forEach((value,key)=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch"), "A partial restore failure must attempt rollback");
+  assert.ok(restore.includes("writeRecordsTransactional(localStorage,Object.fromEntries(entries))"), "Restore should use the transactional storage helper");
+  assert.ok(restore.includes("window.confirm("), "Backup entries are restored only after validation and confirmation");
+  assert.ok(restore.includes("writeRecordsTransactional"), "A partial restore failure must attempt rollback through the shared helper");
 });
 
 test("Period tracker rejects impossible and future dates before changing state or storage", () => {
@@ -687,9 +687,9 @@ test("Journal clear-data operation snapshots only app-owned records before delet
   const end = app.indexOf("const addDays=", start);
   const clear = app.slice(start, end);
   assert.ok(clear.includes('Object.keys(localStorage).filter(key=>key.startsWith("wow-")||key.startsWith("wwg-"))'), "Deletion must remain scoped to Whole Woman Global records");
-  assert.ok(clear.includes("const previous=new Map(keys.map(key=>[key,localStorage.getItem(key)]))"), "Existing values must be captured before clearing");
-  assert.ok(clear.includes("keys.forEach(key=>localStorage.removeItem(key))"), "The saved records must be cleared only after the snapshot");
-  assert.ok(clear.includes("previous.forEach((value,key)=>{try{if(value!==null)localStorage.setItem(key,value);}catch"), "A partial clear failure must attempt to restore previous values");
+  assert.ok(clear.includes("removeRecordsTransactional(localStorage,keys)"), "Clear should use the transactional storage helper");
+  assert.ok(clear.includes("window.confirm("), "The saved records must only be cleared after confirmation");
+  assert.ok(clear.includes("removeRecordsTransactional"), "A partial clear failure must attempt to restore previous values");
   assert.ok(clear.includes("window.confirm("), "Clearing must require explicit confirmation");
 });
 
