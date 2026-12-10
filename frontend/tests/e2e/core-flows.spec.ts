@@ -245,3 +245,53 @@ test("BMI calculator does not display a result for zero or missing measurements"
   await page.getByLabel("Height (cm)").fill("");
   await expect(page.getByText("Your BMI")).toHaveCount(0);
 });
+
+
+test("every Relationships, Finance, Career and Health module keeps its own reflection and completion after reload", async ({ page }) => {
+  const pathways = [
+    { name: "Relationships", nav: "Relationship learning modules", count: 8, selector: ".wwg-reflection textarea" },
+    { name: "Financial Empowerment", nav: "Financial empowerment modules", count: 10, selector: ".wwg-reflection textarea" },
+    { name: "Career & Entrepreneurship", nav: "Career and Entrepreneurship modules", count: 9, selector: ".wwg-reflection textarea" },
+    { name: "Health & Wellness", nav: "Health and Wellness modules", count: 7, selector: ".wow-health-lesson textarea" },
+  ];
+  for (const pathway of pathways) {
+    await nav(page, pathway.name).click();
+    const moduleNav = page.getByRole("navigation", { name: pathway.nav });
+    await expect(moduleNav.getByRole("button")).toHaveCount(pathway.count);
+    const expected: string[] = [];
+    for (let index = 0; index < pathway.count; index++) {
+      await moduleNav.getByRole("button").nth(index).click();
+      const value = `${pathway.name} module ${index + 1}: an independent reflection.`;
+      await page.locator(pathway.selector).first().fill(value);
+      expected.push(value);
+      await page.getByRole("button", { name: "Mark module as completed" }).click();
+    }
+    await expect(page.getByText(`${pathway.count} of ${pathway.count} modules completed`)).toBeVisible();
+    await page.reload();
+    await nav(page, pathway.name).click();
+    const restoredNav = page.getByRole("navigation", { name: pathway.nav });
+    await expect(restoredNav.getByRole("button")).toHaveCount(pathway.count);
+    await expect(restoredNav.locator('[aria-label="Completed"]')).toHaveCount(pathway.count);
+    for (let index = 0; index < pathway.count; index++) {
+      await restoredNav.getByRole("button").nth(index).click();
+      await expect(page.locator(pathway.selector).first()).toHaveValue(expected[index]);
+    }
+    await expect(page.getByText(`${pathway.count} of ${pathway.count} modules completed`)).toBeVisible();
+  }
+});
+
+test("desktop layout and essential accessibility landmarks remain available", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  await expect(page.locator("main#main-content")).toBeVisible();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth,
+  }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+  await nav(page, "Financial Empowerment").click();
+  await expect(page.getByRole("navigation", { name: "Financial empowerment modules" })).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: "Completed financial empowerment modules" })).toHaveAttribute("aria-valuenow", "0");
+  await expect(page.getByLabel(/What is one thing/).first()).toBeVisible();
+});
