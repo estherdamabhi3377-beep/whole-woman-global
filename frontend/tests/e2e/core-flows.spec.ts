@@ -80,3 +80,79 @@ test("keyboard users can skip navigation and reach the main content", async ({ p
   await expect(page.locator("#main-content")).toBeFocused();
   await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
 });
+
+
+test("Journal backup restores validated app records through the real file input", async ({ page }) => {
+  await nav(page, "Journal").click();
+  await page.getByLabel("My vision and direction for the year").fill("A vision recovered from backup.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+  await page.getByRole("button", { name: "Download my data" }).click();
+  const backup = {
+    product: "Whole Woman Global",
+    exportedAt: new Date().toISOString(),
+    records: { "wow-vision": "Restored from a verified backup." },
+  };
+  page.once("dialog", dialog => dialog.accept());
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
+    name: "whole-woman-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await page.waitForLoadState("load");
+  await nav(page, "Journal").click();
+  await expect(page.getByLabel("My vision and direction for the year")).toHaveValue("Restored from a verified backup.");
+});
+
+test("Journal reports a browser storage write failure without claiming the entry was saved", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "wow-vision" || key === "wow-anchor-word") throw new DOMException("Quota exceeded", "QuotaExceededError");
+      return original.call(this, key, value);
+    };
+  });
+  await page.goto("/");
+  await nav(page, "Journal").click();
+  await page.getByLabel("My vision and direction for the year").fill("This must not be reported as saved.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+  await expect(page.getByRole("alert")).toContainText("Could not save annual vision and planning entries");
+});
+
+test("clearing saved data removes app records but preserves unrelated browser storage", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    localStorage.setItem("wow-vision", "private plan");
+    localStorage.setItem("unrelated-site-setting", "keep me");
+  });
+  await nav(page, "Journal").click();
+  page.once("dialog", dialog => dialog.accept());
+  await page.getByRole("button", { name: "Clear my saved data" }).click();
+  await page.waitForLoadState("load");
+  const values = await page.evaluate(() => ({
+    app: localStorage.getItem("wow-vision"),
+    unrelated: localStorage.getItem("unrelated-site-setting"),
+  }));
+  expect(values).toEqual({ app: null, unrelated: "keep me" });
+});
+
+test("adult BMI calculator supports unit conversion and gives a bounded result", async ({ page }) => {
+  await nav(page, "Food & Body").click();
+  await page.getByLabel("Weight (kg)").fill("65");
+  await page.getByLabel("Height (cm)").fill("170");
+  await expect(page.getByText("22.5", { exact: true })).toBeVisible();
+  await page.getByLabel("Weight unit").selectOption("lb");
+  await expect(page.getByLabel("Weight (lb)")).toHaveValue("143.3");
+  await page.getByLabel("Height unit").selectOption("in");
+  await expect(page.getByLabel("Height (in)")).toHaveValue("66.93");
+});
+
+test("mobile viewport keeps navigation and main content available without horizontal overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(overflow).toBe(false);
+  await nav(page, "Pregnancy").click();
+  await expect(page.getByRole("heading", { name: "Pregnancy, one step at a time." })).toBeVisible();
+});
