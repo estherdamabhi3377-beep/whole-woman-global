@@ -692,3 +692,53 @@ test("Journal clear-data operation snapshots only app-owned records before delet
   assert.ok(clear.includes("previous.forEach((value,key)=>{try{if(value!==null)localStorage.setItem(key,value);}catch"), "A partial clear failure must attempt to restore previous values");
   assert.ok(clear.includes("window.confirm("), "Clearing must require explicit confirmation");
 });
+
+
+import { writeRecordsTransactional, removeRecordsTransactional } from "../src/storage.js";
+
+class FailureInjectingStorage {
+  values = new Map();
+  failNextGet = false;
+  failSetAt = 0;
+  failRemoveAt = 0;
+  setCalls = 0;
+  removeCalls = 0;
+  constructor(initial = {}) { for (const [key, value] of Object.entries(initial)) this.values.set(key, value); }
+  getItem(key) { if (this.failNextGet) { this.failNextGet = false; throw new Error("Injected getItem failure"); } return this.values.has(key) ? this.values.get(key) : null; }
+  setItem(key, value) { this.setCalls++; if (this.failSetAt && this.setCalls === this.failSetAt) throw new Error("Injected setItem failure"); this.values.set(key, String(value)); }
+  removeItem(key) { this.removeCalls++; if (this.failRemoveAt && this.removeCalls === this.failRemoveAt) throw new Error("Injected removeItem failure"); this.values.delete(key); }
+}
+
+test("transactional backup restore rolls back earlier writes after a mid-restore quota failure", () => {
+  const storage = new FailureInjectingStorage({ "wow-journal": "old journal", "wwg-learning-completed": "old progress" });
+  storage.failSetAt = 2;
+  assert.equal(writeRecordsTransactional(storage, { "wow-journal": "new journal", "wwg-learning-completed": "new progress" }), false);
+  assert.equal(storage.getItem("wow-journal"), "old journal");
+  assert.equal(storage.getItem("wwg-learning-completed"), "old progress");
+});
+
+test("transactional save does not write anything when the initial storage snapshot fails", () => {
+  const storage = new FailureInjectingStorage({ "wow-journal": "keep" });
+  storage.failNextGet = true;
+  assert.equal(writeRecordsTransactional(storage, { "wow-journal": "replace", "wow-notes": "new" }), false);
+  assert.equal(storage.setCalls, 0);
+  assert.equal(storage.getItem("wow-journal"), "keep");
+  assert.equal(storage.getItem("wow-notes"), null);
+});
+
+test("transactional Journal clearing restores removed records after a mid-clear failure", () => {
+  const storage = new FailureInjectingStorage({ "wow-journal": "journal", "wwg-learning-completed": "[1]", "unrelated": "keep" });
+  storage.failRemoveAt = 2;
+  assert.equal(removeRecordsTransactional(storage, ["wow-journal", "wwg-learning-completed"]), false);
+  assert.equal(storage.getItem("wow-journal"), "journal");
+  assert.equal(storage.getItem("wwg-learning-completed"), "[1]");
+  assert.equal(storage.getItem("unrelated"), "keep");
+});
+
+test("transactional Journal clearing leaves storage untouched when snapshot reads fail", () => {
+  const storage = new FailureInjectingStorage({ "wow-journal": "journal" });
+  storage.failNextGet = true;
+  assert.equal(removeRecordsTransactional(storage, ["wow-journal"]), false);
+  assert.equal(storage.removeCalls, 0);
+  assert.equal(storage.getItem("wow-journal"), "journal");
+});
