@@ -352,6 +352,9 @@ test("keyboard focus can move through visible navigation and form controls on de
   });
   expect(focused.tag).toBeTruthy();
   expect(focused.visible).toBe(true);
-  await page.getByLabel("My vision and direction for the year").focus();
-  await expect(page.getByLabel("My vision and direction for the year")).toBeFocused();
+  await nav(page, "Journal").click();
+  const journalEntry = page.getByLabel("Daily journal entries");
+  await expect(journalEntry).toBeVisible();
+  await journalEntry.focus();
+  await expect(journalEntry).toBeFocused();
 });
