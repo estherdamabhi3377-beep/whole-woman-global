@@ -52,7 +52,7 @@ test("foundational learning reflections and completion restore after reload", as
   await page.reload();
   await nav(page, "Learn").click();
   await expect(page.getByText("1 of 12 lessons completed")).toBeVisible();
-  await expect(page.locator("#wwg-learning-reflection-1")).toHaveValue("I will make one practical change this week.");
+  await expect(page.locator("#wwg-learning-reflection-1-0")).toHaveValue("I will make one practical change this week.");
 });
 
 test("Relationships, Finance, Career and Health completion records persist independently", async ({ page }) => {
@@ -93,13 +93,14 @@ test("Journal backup restores validated app records through the real file input"
     records: { "wow-vision": "Restored from a verified backup." },
   };
   page.on("dialog", dialog => dialog.accept());
+  const restoreReload = page.waitForNavigation({ waitUntil: "load" });
   await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
     name: "whole-woman-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(backup)),
   });
+  await restoreReload;
   await expect.poll(() => page.evaluate(() => localStorage.getItem("wow-vision"))).toBe("Restored from a verified backup.");
-  await page.reload();
   await nav(page, "Journal").click();
   await expect(page.getByLabel("My vision and direction for the year")).toHaveValue("Restored from a verified backup.");
 });
