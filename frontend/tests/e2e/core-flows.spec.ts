@@ -46,7 +46,7 @@ test("Food and Body meal notes and shopping list persist across reload", async (
 test("foundational learning reflections and completion restore after reload", async ({ page }) => {
   await nav(page, "Learn").click();
   await expect(page.getByText("0 of 12 lessons completed")).toBeVisible();
-  const reflection = page.locator("#wwg-learning-reflection-1");
+  const reflection = page.locator("#wwg-learning-reflection-1-0");
   await reflection.fill("I will make one practical change this week.");
   await page.getByRole("button", { name: "Mark lesson as completed" }).click();
   await page.reload();
@@ -92,7 +92,6 @@ test("Journal backup restores validated app records through the real file input"
     exportedAt: new Date().toISOString(),
     records: { "wow-vision": "Restored from a verified backup." },
   };
-  page.once("dialog", dialog => dialog.accept());
   page.once("dialog", dialog => dialog.accept());
   await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
     name: "whole-woman-backup.json",
