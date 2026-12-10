@@ -304,7 +304,7 @@ test("BMI screening clearly excludes pregnancy and people under 18", () => {
 
 test("cycle and pregnancy date inputs prevent future dates and retain the selected date", () => {
   assert.equal((app.match(/type="date" max=\{localDateValue\(\)\}/g) ?? []).length, 2);
-  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);setPregnancyStorageError(!writeLS("wow-last-period",value))}'));
+  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);setPregnancyStorageError(!writeLS("wow-last-period",value));}else{setPregnancyStorageError(true);}'));
   assert.ok(app.includes("function localDateValue()"), "Use local calendar dates rather than UTC date boundaries");
 });
 
@@ -361,7 +361,7 @@ test("pregnancy last-period input rejects invalid and future dates before saving
   assert.ok(app.includes("function isValidPastDate(value:string):boolean"));
   assert.ok(app.includes("value>localDateValue()"));
   assert.ok(app.includes("isValidPastDate(value)?value"));
-  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);setPregnancyStorageError(!writeLS("wow-last-period",value))}'));
+  assert.ok(app.includes('if(value===""||isValidPastDate(value)){setLast(value);setPregnancyStorageError(!writeLS("wow-last-period",value));}else{setPregnancyStorageError(true);}'));
 });
 
 test("Food and Body BMI calculation rejects non-finite and implausible measurement values", () => {
