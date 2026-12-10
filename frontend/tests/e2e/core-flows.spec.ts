@@ -156,3 +156,67 @@ test("mobile viewport keeps navigation and main content available without horizo
   await nav(page, "Pregnancy").click();
   await expect(page.getByRole("heading", { name: "Pregnancy, one step at a time." })).toBeVisible();
 });
+
+
+test("Journal rejects an invalid backup without replacing existing browser data", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("wow-vision", "keep the existing plan"));
+  await nav(page, "Journal").click();
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
+    name: "invalid-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({
+      product: "Not Whole Woman Global",
+      records: { "wow-vision": "must not be imported" },
+    })),
+  });
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("wow-vision"))).toBe("keep the existing plan");
+});
+
+test("Journal failed browser storage restore does not claim success or replace previous data", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("wow-vision", "existing plan");
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "wow-vision") throw new DOMException("Quota exceeded", "QuotaExceededError");
+      return original.call(this, key, value);
+    };
+  });
+  await page.goto("/");
+  await nav(page, "Journal").click();
+  page.on("dialog", dialog => dialog.accept());
+  await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
+    name: "valid-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify({
+      product: "Whole Woman Global",
+      exportedAt: new Date().toISOString(),
+      records: { "wow-vision": "replacement plan" },
+    })),
+  });
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("wow-vision"))).toBe("existing plan");
+});
+
+test("Pregnancy checklist rejects a future last-period date and retains the previous valid date", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => localStorage.setItem("wow-last-period", "2026-11-01"));
+  await page.reload();
+  await nav(page, "Pregnancy").click();
+  const date = page.getByLabel("First day of last period");
+  await expect(date).toHaveValue("2026-11-01");
+  await date.fill("2027-01-01");
+  await expect(date).toHaveValue("2026-11-01");
+  await expect(page.getByRole("alert")).toContainText("could not be saved");
+});
+
+test("BMI calculator does not display a result for zero or missing measurements", async ({ page }) => {
+  await page.goto("/");
+  await nav(page, "Food & Body").click();
+  await page.getByLabel("Weight (kg)").fill("0");
+  await page.getByLabel("Height (cm)").fill("170");
+  await expect(page.getByText("Your BMI")).toHaveCount(0);
+  await page.getByLabel("Weight (kg)").fill("65");
+  await page.getByLabel("Height (cm)").fill("");
+  await expect(page.getByText("Your BMI")).toHaveCount(0);
+});
