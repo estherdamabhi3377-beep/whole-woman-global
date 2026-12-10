@@ -338,7 +338,7 @@ test("screen-reader essentials expose named controls, image alternatives and ord
 
 test("keyboard focus can move through visible navigation and form controls on desktop", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await nav(page, "Journal").click();
+  await page.goto("/");
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
   await page.keyboard.press("Tab");
