@@ -55,6 +55,28 @@ test("foundational learning reflections and completion restore after reload", as
   await expect(page.locator("#wwg-learning-reflection-1-0")).toHaveValue("I will make one practical change this week.");
 });
 
+test("all twelve foundational lesson reflections persist independently across reloads", async ({ page }) => {
+  await nav(page, "Learn").click();
+  const expected: string[] = [];
+  for (let id = 1; id <= 12; id++) {
+    const reflectionId = `#wwg-learning-reflection-${id}-0`;
+    const value = `Foundational lesson ${id}: one practical step.`;
+    await page.locator(reflectionId).fill(value);
+    expected.push(value);
+    if (id < 12) {
+      await page.getByRole("button", { name: new RegExp(`^0?${id + 1}\\s`) }).click();
+    }
+  }
+  await page.reload();
+  await nav(page, "Learn").click();
+  for (let id = 1; id <= 12; id++) {
+    await expect(page.locator(`#wwg-learning-reflection-${id}-0`)).toHaveValue(expected[id - 1]);
+    if (id < 12) {
+      await page.getByRole("button", { name: new RegExp(`^0?${id + 1}\\s`) }).click();
+    }
+  }
+});
+
 test("Relationships, Finance, Career and Health completion records persist independently", async ({ page }) => {
   const cases = [
     { name: "Relationships", heading: "0 of 8 modules completed", done: "1 of 8 modules completed", button: "Mark module as completed" },
@@ -66,6 +88,8 @@ test("Relationships, Finance, Career and Health completion records persist indep
     await nav(page, item.name).click();
     await expect(page.getByText(item.heading)).toBeVisible();
     await page.getByRole("button", { name: item.button }).click();
+    await page.getByRole("button", { name: "Next module" }).click();
+    await page.getByRole("button", { name: "Previous module" }).click();
     await expect(page.getByText(item.done)).toBeVisible();
     await page.reload();
     await nav(page, item.name).click();
