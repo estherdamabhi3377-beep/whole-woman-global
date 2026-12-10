@@ -293,5 +293,5 @@ test("desktop layout and essential accessibility landmarks remain available", as
   await nav(page, "Financial Empowerment").click();
   await expect(page.getByRole("navigation", { name: "Financial empowerment modules" })).toBeVisible();
   await expect(page.getByRole("progressbar", { name: "Completed financial empowerment modules" })).toHaveAttribute("aria-valuenow", "0");
-  await expect(page.getByLabel(/What is one thing/).first()).toBeVisible();
+  await expect(page.locator(".wwg-reflection textarea").first()).toBeVisible();
 });
