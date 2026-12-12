@@ -5,6 +5,7 @@ function restoreRecords(storage, previous, mode) {
       if (mode === "write" && value === null) storage.removeItem(key);
       else if (value !== null) storage.setItem(key, value);
     } catch {
+      // Best-effort rollback: continue restoring other records if one recovery write fails.
       rollbackComplete = false;
     }
   }
