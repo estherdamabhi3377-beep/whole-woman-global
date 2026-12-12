@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { writeRecordsTransactional, removeRecordsTransactional } from "../src/storage.js";
+import { writeRecordsTransactional, removeRecordsTransactional, writeRecordsTransactionalDetailed, removeRecordsTransactionalDetailed } from "../src/storage.js";
 
 class FakeStorage {
   values = new Map();
@@ -92,4 +92,53 @@ test("transactional deletion reports failure when restoring a removed record is 
   // A browser that rejects the recovery write can leave a partially restored state.
   assert.equal(storage.values.has("wow-one"), false);
   assert.equal(storage.values.get("wow-two"), "two");
+});
+
+test("detailed transactional writes distinguish a complete rollback from an incomplete rollback", () => {
+  const recovered = new FakeStorage({ "wow-one": "old" });
+  recovered.failSetKeyOnce = "wow-two";
+  assert.deepEqual(writeRecordsTransactionalDetailed(recovered, { "wow-one": "replacement", "wow-two": "new" }), {
+    ok: false,
+    status: "rolled_back"
+  });
+
+  const incomplete = new FakeStorage({ "wow-one": "old" });
+  incomplete.failSetKeyOnce = "wow-two";
+  incomplete.failRollbackSetKey = "wow-one";
+  assert.deepEqual(writeRecordsTransactionalDetailed(incomplete, { "wow-one": "replacement", "wow-two": "new" }), {
+    ok: false,
+    status: "rollback_incomplete"
+  });
+});
+
+test("detailed transactional deletion distinguishes a complete rollback from an incomplete rollback", () => {
+  const recovered = new FakeStorage({ "wow-one": "one", "wow-two": "two" });
+  recovered.failRemoveKeyOnce = "wow-two";
+  assert.deepEqual(removeRecordsTransactionalDetailed(recovered, ["wow-one", "wow-two"]), {
+    ok: false,
+    status: "rolled_back"
+  });
+
+  const incomplete = new FakeStorage({ "wow-one": "one", "wow-two": "two" });
+  incomplete.failRemoveKeyOnce = "wow-two";
+  incomplete.failRollbackSetKey = "wow-one";
+  assert.deepEqual(removeRecordsTransactionalDetailed(incomplete, ["wow-one", "wow-two"]), {
+    ok: false,
+    status: "rollback_incomplete"
+  });
+});
+
+test("detailed transactions identify preflight failures without attempting writes or deletion", () => {
+  const storage = new FakeStorage({ "wow-one": "one" });
+  storage.failGetKey = "wow-one";
+  assert.deepEqual(writeRecordsTransactionalDetailed(storage, { "wow-one": "replacement" }), {
+    ok: false,
+    status: "preflight_failed"
+  });
+  assert.deepEqual(removeRecordsTransactionalDetailed(storage, ["wow-one"]), {
+    ok: false,
+    status: "preflight_failed"
+  });
+  assert.deepEqual(storage.writes, []);
+  assert.deepEqual(storage.removals, []);
 });
