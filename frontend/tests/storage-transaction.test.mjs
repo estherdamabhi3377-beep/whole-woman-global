@@ -33,6 +33,7 @@ class FakeStorage {
     this.removals.push(key);
     if (key === this.failRemoveKeyOnce) {
       this.failRemoveKeyOnce = null;
+      this.rollbackStarted = true;
       throw new DOMException("Storage unavailable", "QuotaExceededError");
     }
     this.values.delete(key);
@@ -80,4 +81,15 @@ test("transactional deletion restores already removed records after a mid-delete
   assert.equal(storage.values.get("wow-one"), "one");
   assert.equal(storage.values.get("wow-two"), "two");
   assert.equal(storage.values.get("unrelated-setting"), "keep");
+});
+
+
+test("transactional deletion reports failure when restoring a removed record is blocked", () => {
+  const storage = new FakeStorage({ "wow-one": "one", "wow-two": "two" });
+  storage.failRemoveKeyOnce = "wow-two";
+  storage.failRollbackSetKey = "wow-one";
+  assert.equal(removeRecordsTransactional(storage, ["wow-one", "wow-two"]), false);
+  // A browser that rejects the recovery write can leave a partially restored state.
+  assert.equal(storage.values.has("wow-one"), false);
+  assert.equal(storage.values.get("wow-two"), "two");
 });
