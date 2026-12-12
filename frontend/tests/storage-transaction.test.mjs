@@ -8,6 +8,7 @@ class FakeStorage {
   failSetKeyOnce = null;
   failRemoveKeyOnce = null;
   failRollbackSetKey = null;
+  rollbackStarted = false;
   writes = [];
   removals = [];
 
@@ -22,9 +23,10 @@ class FakeStorage {
     this.writes.push(key);
     if (key === this.failSetKeyOnce) {
       this.failSetKeyOnce = null;
+      this.rollbackStarted = true;
       throw new DOMException("Quota exceeded", "QuotaExceededError");
     }
-    if (key === this.failRollbackSetKey) throw new DOMException("Storage remains unavailable", "QuotaExceededError");
+    if (this.rollbackStarted && key === this.failRollbackSetKey) throw new DOMException("Storage remains unavailable", "QuotaExceededError");
     this.values.set(key, String(value));
   }
   removeItem(key) {
