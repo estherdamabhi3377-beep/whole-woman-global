@@ -1,6 +1,6 @@
 # Whole Woman Global — Master Content & Product Map
 
-Last reviewed: 8 December 2026
+Last reviewed: 12 December 2026
 
 ## Product purpose
 
@@ -120,7 +120,7 @@ Every pathway should have two linked layers:
 ## Financial Empowerment pathway — master curriculum draft
 
 - Master knowledge base: `content/financial-empowerment-master-knowledge-base.md` (ten modules, practical worksheets, FAQs, safety and editorial guidance).
-- Status: master curriculum and first app learning experience created; deployment verification and professional review remain outstanding.
+- Status: ten-module app learning experience is published and passed the latest release checks. Qualified financial and jurisdiction-specific review remains outstanding.
 - Covers financial foundations, spending plans, savings, debt and credit, financial safety, income and skills, entrepreneurship, investing literacy, insurance and retirement, and decisions across life stages.
 - All content is general education, not individual financial, investment, tax, pension, insurance, credit or legal advice.
 - Country-specific financial rules and consumer-protection resources must be checked against current official sources before publication. Do not recommend products, promise returns or imply that any business or investment will succeed.
@@ -131,7 +131,7 @@ Every pathway should have two linked layers:
 
 - Master knowledge base: `content/career-entrepreneurship-master-knowledge-base.md`.
 - App component: `frontend/src/Career.tsx`.
-- Nine modules: strengths and direction; career goals; CV and portfolio; job search; interviews; pay and negotiation; workplace rights and safety; business idea validation; business operations and ethical growth.
+- Nine modules are published: strengths and direction; career goals; CV and portfolio; job search; interviews; pay and negotiation; workplace rights and safety; business idea validation; business operations and ethical growth. Professional and jurisdiction-specific review remains outstanding.
 - Includes browser-local reflections and progress tracking. The current app is a static frontend; it does not provide job placement, recruitment, legal representation, business funding or guaranteed outcomes.
 - Country-specific employment, tax, company registration, intellectual property and consumer rules require current official sources and qualified local advice.
 
@@ -150,11 +150,11 @@ Every pathway should have two linked layers:
 - Improve keyboard navigation, semantic headings, accessible labels, contrast and small-screen usability.
 - Review date calculations, input validation, storage failure handling and health disclaimers.
 
-### Priority 2 — Complete the first premium pathway
-Build one substantial pathway from the Master Knowledge Base through to the App Experience. The strategic starting point is Marriage & Intimacy because the source framework provides a clear foundation and the topic connects communication, emotional wellbeing, parenting, sexual health and safety. Include partner choice, compatibility, attachment as a lens rather than a diagnosis, shared responsibility, conflict repair, trust, consent, intimacy across life stages, abuse recognition and help-seeking. Require expert review for clinical, sexual-health and safety content.
+### Priority 2 — Strengthen and professionally review Relationships & Partnership
+The first eight-module app pathway is published and connected to its master knowledge base. Continue editorial alignment between the app lessons and the source curriculum; deepen practical exercises and examples where needed; and obtain qualified review for clinical sexual-health, domestic-abuse, safeguarding and jurisdiction-specific legal material. Keep consent, personal agency, safety and help-seeking central. Do not present expert review as complete until it has actually been obtained.
 
-### Priority 3 — Expand practical life capability
-Build Financial Empowerment and Career & Entrepreneurship with practical templates, decision tools, job-search resources, business fundamentals, financial safety and realistic examples.
+### Priority 3 — Improve Financial Empowerment and Career & Entrepreneurship
+Both pathways are now published: Financial Empowerment has ten modules and Career & Entrepreneurship has nine. Continue quality assurance, jurisdiction-aware examples, practical templates, financial safety, employment-rights boundaries and qualified professional review. Do not imply job placement, funding, regulated advice or guaranteed outcomes.
 
 ### Priority 4 — Build parenting and life-stage wellbeing
 Build Parenting by Life Stage and expert-reviewed pathways for pregnancy/postpartum, menopause, nutrition, movement and preventive health. Design for women who are not mothers as well as mothers and caregivers.
@@ -164,7 +164,7 @@ Secure accounts, cloud synchronisation, email subscriptions, AI coaching, modera
 
 ## Release verification
 
-A GitHub Actions deployment completed successfully on 8 December 2026 for commit d65a0056333d58d678d96bf682bbed102033d39e. Subsequent changes to journal data controls and the About-page email messaging are newer than that release and must pass the workflow and be deployed before they are described as live.
+A GitHub Actions deployment completed successfully on 12 December 2026 for commit `8b870e6cecd543f5597fd57089e5f5b2d0fec74f` (workflow run #271, ID `49018228049`). Verified release checks: TypeScript validation passed; 83 automated tests passed with zero failures; the production build succeeded; 20 Playwright browser tests passed; and the GitHub Pages deployment job succeeded. Continue to verify the live site after every subsequent release.
 
 Repository: https://github.com/estherdamabhi3377-beep/whole-woman-global
 Live site: https://estherdamabhi3377-beep.github.io/whole-woman-global/
