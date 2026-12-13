@@ -750,3 +750,13 @@ test("Journal includes an independently saved monthly reflection for each of the
   assert.ok(review.includes("Save my five-pillar review"), "The review should have an explicit save action");
   assert.ok(review.includes('type="month"'), "The reflection should identify the month being reviewed");
 });
+
+
+test("Five-pillar monthly reflections use month-specific keys and restore the selected month's entries", () => {
+  for (const pillar of ["faith", "family", "finance", "femininity", "fulfilment"]) {
+    assert.ok(app.includes('"wow-pillar-review-"+month+"-'+pillar+'"'), "Month selector should restore the selected month's " + pillar + " reflection");
+    assert.ok(app.includes('"wow-pillar-review-"+pillarReviewMonth+"-'+pillar+'"'), "Save action should use a month-specific " + pillar + " key");
+  }
+  assert.ok(app.includes('readLS("wow-pillar-review-"+localDateValue().slice(0,7)+"-faith"'), "The initial month should restore its saved Faith reflection");
+  assert.ok(app.includes('if(!/^\\d{4}-\\d{2}$/.test(month))return'), "Invalid month values should not replace the selected review month");
+});
