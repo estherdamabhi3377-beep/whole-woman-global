@@ -167,7 +167,7 @@ Secure accounts, cloud synchronisation, email subscriptions, AI coaching, modera
 
 ## Release verification
 
-A GitHub Actions deployment completed successfully on 12 December 2026 for commit `8b870e6cecd543f5597fd57089e5f5b2d0fec74f` (workflow run #271, ID `49018228049`). Verified release checks: TypeScript validation passed; 83 automated tests passed with zero failures; the production build succeeded; 20 Playwright browser tests passed; and the GitHub Pages deployment job succeeded. Continue to verify the live site after every subsequent release.
+A GitHub Actions deployment completed successfully on 13 December 2026 for commit `a72d25820b777c1f78a068ece2e7b2eb624aea32` (workflow run #273, ID `49112027892`). The workflow's build job, production build, Chromium installation, browser-level regression tests, publishing preparation and GitHub Pages deployment job all completed successfully. The detailed test counts were not re-read from this run's logs during this documentation update; refer to the workflow run for its authoritative results. Continue to verify the live site after every subsequent release.
 
 Repository: https://github.com/estherdamabhi3377-beep/whole-woman-global
 Live site: https://estherdamabhi3377-beep.github.io/whole-woman-global/
