@@ -20,12 +20,16 @@ The deployed frontend is a React + TypeScript + Vite application on GitHub Pages
 | Food & Body | Meal ideas, meal planning, shopping notes and BMI calculator | Published; not individualised nutrition care |
 | My Book | Five-pillar framework, selected chapter cards and devotional calendar | Published; not a complete transcription or full course |
 | Learn | Twelve foundational lessons with four teaching sections each, reflections, related lessons and local progress | Published |
-| Journal | Vision, goals, planning, reviews, diary, prayer and notes | Published; browser-local storage only |
+| Journal | Vision, goals, five-pillar monthly check-in, planning, reviews, diary, prayer and notes | Published; browser-local storage only |
 | Relationships | Eight learning modules on discernment, communication, boundaries, trust, consent, shared responsibilities, transitions and safety | Published after the latest successful release; expert/local resource review remains required |
 | Financial Empowerment | Ten modules on financial foundations, spending plans, savings, debt, financial safety, income, business, investing literacy and later-life planning | Published; qualified and jurisdiction-specific review remains outstanding |
 | Career & Entrepreneurship | Nine modules on career direction, skills, CVs, job search, interviews, negotiation, workplace safety and business development | Published; qualified and jurisdiction-specific review remains outstanding |
 | Health & Wellness | Seven modules on health literacy, nutrition, movement, mental wellbeing, reproductive health and prevention | Published; qualified clinical review remains outstanding |
 | About | Mission and platform purpose | Published; email subscriptions are not active |
+
+### Five-pillar monthly review
+
+The Journal includes a monthly check-in with separate reflections for Faith, Family & Friends, Finance, Femininity and Fulfilment. Learners select the month being reviewed and save each pillar's reflection independently through the existing guarded browser-local storage handler. The review is a reflection aid, not a score, assessment or clinical/financial recommendation. Entries remain on the current device/browser profile, are not encrypted or synchronised, and are included in the app's personal-data export and clear-data controls because they use app-owned `wow-` keys.
 
 ### Devotional calendar editorial note
 
