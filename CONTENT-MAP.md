@@ -22,6 +22,9 @@ The deployed frontend is a React + TypeScript + Vite application on GitHub Pages
 | Learn | Twelve foundational lessons with four teaching sections each, reflections, related lessons and local progress | Published |
 | Journal | Vision, goals, planning, reviews, diary, prayer and notes | Published; browser-local storage only |
 | Relationships | Eight learning modules on discernment, communication, boundaries, trust, consent, shared responsibilities, transitions and safety | Published after the latest successful release; expert/local resource review remains required |
+| Financial Empowerment | Ten modules on financial foundations, spending plans, savings, debt, financial safety, income, business, investing literacy and later-life planning | Published; qualified and jurisdiction-specific review remains outstanding |
+| Career & Entrepreneurship | Nine modules on career direction, skills, CVs, job search, interviews, negotiation, workplace safety and business development | Published; qualified and jurisdiction-specific review remains outstanding |
+| Health & Wellness | Seven modules on health literacy, nutrition, movement, mental wellbeing, reproductive health and prevention | Published; qualified clinical review remains outstanding |
 | About | Mission and platform purpose | Published; email subscriptions are not active |
 
 ### Devotional calendar editorial note
