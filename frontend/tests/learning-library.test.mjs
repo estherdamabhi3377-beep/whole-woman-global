@@ -738,3 +738,15 @@ test("transactional Journal clearing leaves storage untouched when snapshot read
   assert.equal(storage.removeCalls, 0);
   assert.equal(storage.getItem("wow-journal"), "journal");
 });
+
+
+test("Journal includes an independently saved monthly reflection for each of the five original pillars", () => {
+  const journalStart = app.indexOf('id="journal-five-pillar-review-title"');
+  const journalEnd = app.indexOf('id="journal-annual-plan"', journalStart);
+  const review = journalStart >= 0 && journalEnd > journalStart ? app.slice(journalStart, journalEnd) : "";
+  assert.ok(review, "The five-pillar monthly review should appear in My Journal");
+  for (const pillar of ["Faith", "Family & Friends", "Finance", "Femininity", "Fulfilment"]) assert.ok(review.includes("<h3>" + pillar + "</h3>"), "Missing monthly review pillar: " + pillar);
+  for (const key of ["wow-pillar-review-month", "wow-pillar-faith", "wow-pillar-family", "wow-pillar-finance", "wow-pillar-femininity", "wow-pillar-fulfilment"]) assert.ok(review.includes('"' + key + '"'), "Missing saved review field: " + key);
+  assert.ok(review.includes("Save my five-pillar review"), "The review should have an explicit save action");
+  assert.ok(review.includes('type="month"'), "The reflection should identify the month being reviewed");
+});
