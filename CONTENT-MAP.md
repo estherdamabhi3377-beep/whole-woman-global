@@ -109,6 +109,48 @@ Every pathway should have two linked layers:
 - Clear progress and privacy explanations.
 - No simulated AI, community, professional service or clinical functionality presented as live.
 
+## Primary source journal audit — 48-page scan identified
+
+**Source located:** `CamScanner 12-04-2026 19.19.pdf` in the project Library. The PDF contains 48 scanned pages. Its scan order is not chronological, so the audit below uses the printed page numbers visible on the original pages wherever possible. The opening pages identify the work as the *Winning Woman* planner and journal and explicitly define the five pillars. This is the primary source to preserve when refining the platform; the duplicate scan should not be treated as a separate source.
+
+### Original framework confirmed in the scan
+
+The source names the five pillars as **Faith; Family/Friends; Finance; Femininity; Fulfilment**. It describes them as connected dimensions of womanhood and warns against neglecting one pillar while overdeveloping another. The platform's established labels should retain this framework and may use the current brand wording “Family & Friends” without changing the meaning.
+
+- **Faith:** spiritual life, relationship with God, prayer, Bible study, fellowship, worship, service and spiritual growth.
+- **Family & Friends:** intentional relationships, care, time together, encouragement, community, forgiveness and connection.
+- **Finance:** financial capacity, assets and liabilities, savings, budgeting, investing literacy, negotiation and income-building skills.
+- **Femininity:** whole-person body care and wellbeing across life stages, including hygiene, nutrition, movement, dental and skin care, self-care and appropriate preventive health.
+- **Fulfilment:** purpose, service, contribution, generosity, legacy, mentoring, outreach and using one's gifts.
+
+### Source-to-platform feature crosswalk
+
+| Original source element | Evidence in the scan | Existing platform area to preserve or align | Audit status |
+|---|---|---|---|
+| Five pillars of womanhood | Printed pp. 14–16 | Five-pillar framework and pillar-linked learning | Framework confirmed; verify each current screen and activity against it |
+| Annual goals and SMART goals | Printed pp. 17–19 | Vision board, annual/quarterly goals and planning tools | Source structure confirmed; exact interaction parity still needs testing |
+| Year calendar and anchor word | Printed p. 6 | Calendar and annual planning | Source structure confirmed; check current calendar behaviour |
+| Taking inventory and reflection questions | Printed pp. 7–12 | Personal journal, annual review and reflection tools | Source prompts confirmed; ensure reflections remain editable and independently saved |
+| Monthly map and monthly review | Printed planner guide and monthly map pages | Monthly planner/review and budget review | Source structure confirmed; check all fields and save/export behaviour |
+| Weekly map and daily map | Printed planner guide; daily map examples include priorities, people to contact, growth tasks, appointments and “Boss Move” | Weekly planner and daily time map | Source structure confirmed; preserve the distinct planning categories |
+| Five-pillar monthly calendar review | Printed monthly review pages (including printed pp. 304–305) | Monthly review and five-pillar progress | Source structure confirmed; verify that all five pillars are represented independently |
+| Winning with God daily devotionals | Monthly devotional calendars, including January, February, April, May, June, October, November and December in the scan | Devotional calendar and faith learning | Source material confirmed; preserve month/day structure and review scripture references before reuse |
+| Weekend gratitude and reflection journals | Printed p. 300 and related planner pages | Gratitude journal and weekly reflection | Source structure confirmed; preserve separate gratitude and “what I will do differently” prompts |
+| Mini-vision board | Printed p. 13 | Vision board | Source structure confirmed; verify saved board and export |
+| Contemporary meal plan | Printed pp. 398–399 | Food and body tools / meal ideas | Source material confirmed; update for current nutrition guidance, allergies, affordability and diverse food cultures before publication |
+| Travelling essentials for women | Printed p. 397 | Practical life resources | Source element confirmed; check whether a corresponding platform resource exists before marking integrated |
+| End-of-year reflection gifts | Printed p. 400 | Annual reflection and gratitude | Source element confirmed; check whether the current annual review retains the people, habits, opportunities and gifts prompts |
+
+### Preservation and modernization rules from this audit
+
+1. Treat the scanned journal as the source of the original framework and planning architecture, not as a reason to replace the current website with a static reproduction.
+2. Preserve the five pillars, their distinct meanings, the annual-to-quarterly-to-monthly-to-weekly-to-daily planning rhythm, the devotional calendar, reflection prompts, gratitude practice and practical tools.
+3. Clearly distinguish original journal-derived structures from new WHOLE WOMAN GLOBAL additions. Do not label new generic content as original journal material.
+4. The scan contains historical 2023/2024 examples and calendars. Keep their historical context if archived; create new dated calendars rather than silently relabelling old dates.
+5. The meal-plan pages contain culturally specific food examples and general wellness statements. They are historical source material, not current clinical nutrition guidance. Have qualified reviewers check health claims and offer culturally adaptable options before presenting recommendations as authoritative.
+6. Some source pages include handwritten personal reflections and entries. Do not reproduce private handwritten details in public website content; use only the blank template structures and generalised design principles.
+7. This is a first-pass source identification and structural audit, not a claim that every original page has been transcribed or every feature has been verified in the live application.
+
 ## Editorial and safety principles
 
 1. Use original writing. Extract ideas and principles from uploaded materials; do not reproduce copyrighted passages or large portions of books.
