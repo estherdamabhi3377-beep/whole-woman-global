@@ -81,7 +81,7 @@ test("journal privacy controls allow backup and deletion of app-owned browser da
 
 test("backup restore validates record names, value types, per-item and total size before writing", () => {
   assert.ok(app.includes("const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/"), "Only app-owned, well-formed storage keys should be restored");
-  assert.ok(app.includes("allEntries.length>100"), "Restore should reject unexpectedly large record counts");
+  assert.ok(app.includes("allEntries.length>5000"), "Restore should reject unexpectedly large record counts");
   assert.ok(app.includes("value.length>200000"), "Restore should bound individual records");
   assert.ok(app.includes("totalCharacters>1800000"), "Restore should bound combined backup content");
   assert.ok(app.includes("No information was restored"), "Invalid backups should be rejected before writing");
@@ -395,7 +395,7 @@ test("Journal backup restore validates the file, scopes imported keys and confir
   assert.ok(app.includes("file.size>2*1024*1024"));
   assert.ok(app.includes('parsed?.product!=="Whole Woman Global"'));
   assert.ok(app.includes('const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/'));
-  assert.ok(app.includes("allEntries.length>100"));
+  assert.ok(app.includes("allEntries.length>5000"));
   assert.ok(app.includes("value.length>200000"));
   assert.ok(app.includes("totalCharacters>1800000"));
   assert.ok(app.includes("No information was restored"));
@@ -759,4 +759,11 @@ test("Five-pillar monthly reflections use month-specific keys and restore the se
   }
   assert.ok(app.includes('readLS("wow-pillar-review-"+localDateValue().slice(0,7)+"-faith"'), "The initial month should restore its saved Faith reflection");
   assert.ok(app.includes('if(!/^\\d{4}-\\d{2}$/.test(month))return'), "Invalid month values should not replace the selected review month");
+});
+
+
+test("Monthly five-pillar journals are not prematurely excluded from long-term backup restore", () => {
+  assert.ok(app.includes("allEntries.length>5000"), "Backup restore should allow a reasonable multi-year collection of monthly journal records");
+  assert.ok(app.includes('"wow-pillar-review-"+pillarReviewMonth+"-faith"'), "Monthly reflection keys should be retained in saved backup data");
+  assert.ok(app.includes("Object.keys(localStorage).filter(key=>key.startsWith(\"wow-\")||key.startsWith(\"wwg-\"))"), "Export should include all app-owned monthly journal records");
 });
