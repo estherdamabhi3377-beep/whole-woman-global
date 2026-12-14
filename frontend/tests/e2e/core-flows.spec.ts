@@ -401,6 +401,7 @@ test("five-pillar reflections for multiple months survive a real backup and rest
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   page.once("dialog", dialog => dialog.accept());
+  await nav(page, "Journal").click();
   const restoreReload = page.waitForNavigation({ waitUntil: "load" });
   await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
     name: "whole-woman-multi-month-backup.json",
