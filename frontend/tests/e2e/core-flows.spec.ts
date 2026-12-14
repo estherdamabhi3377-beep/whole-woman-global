@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 const nav = (page, name: string) =>
   page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name });
@@ -357,4 +358,62 @@ test("keyboard focus can move through visible navigation and form controls on de
   await expect(journalEntry).toBeVisible();
   await journalEntry.focus();
   await expect(journalEntry).toBeFocused();
+});
+
+
+test("five-pillar reflections for multiple months survive a real backup and restore", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const month = page.getByLabel("Month under review");
+  const pillars = [
+    { label: "Faith monthly reflection", key: "faith" },
+    { label: "Family and Friends monthly reflection", key: "family" },
+    { label: "Finance monthly reflection", key: "finance" },
+    { label: "Femininity monthly reflection", key: "femininity" },
+    { label: "Fulfilment monthly reflection", key: "fulfilment" },
+  ];
+  const expected = new Map<string, string[]>();
+
+  for (const [monthValue, prefix] of [["2026-01", "January"], ["2026-02", "February"]]) {
+    await month.fill(monthValue);
+    const values = pillars.map(({ key }) => `${prefix} ${key} reflection preserved.`);
+    for (let index = 0; index < pillars.length; index++) {
+      await page.getByLabel(pillars[index].label).fill(values[index]);
+    }
+    await page.getByRole("button", { name: "Save my five-pillar review" }).click();
+    await expect(page.getByRole("status")).toContainText("Saved five-pillar monthly review");
+    expected.set(monthValue, values);
+  }
+
+  page.once("dialog", dialog => dialog.accept());
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download my data" }).click();
+  const download = await downloadPromise;
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  const backup = JSON.parse(await readFile(backupPath!, "utf8"));
+  expect(backup.product).toBe("Whole Woman Global");
+  for (const [monthValue, values] of expected) {
+    for (let index = 0; index < pillars.length; index++) {
+      expect(backup.records[`wow-pillar-review-${monthValue}-${pillars[index].key}`]).toBe(values[index]);
+    }
+  }
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  page.once("dialog", dialog => dialog.accept());
+  const restoreReload = page.waitForNavigation({ waitUntil: "load" });
+  await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
+    name: "whole-woman-multi-month-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await restoreReload;
+  await nav(page, "Journal").click();
+
+  for (const [monthValue, values] of expected) {
+    await month.fill(monthValue);
+    for (let index = 0; index < pillars.length; index++) {
+      await expect(page.getByLabel(pillars[index].label)).toHaveValue(values[index]);
+    }
+  }
 });
