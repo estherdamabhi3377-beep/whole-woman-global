@@ -419,3 +419,40 @@ test("five-pillar reflections for multiple months survive a real backup and rest
     }
   }
 });
+
+
+test("daily time maps remain separate by date and restore after reload", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const date = page.getByLabel("Planning date");
+  const outcome = page.getByLabel("My main outcome for today");
+  const morning = page.getByLabel("Morning schedule and activities");
+
+  await date.fill("2026-12-14");
+  await outcome.fill("Finish the December planning review.");
+  await morning.fill("08:00 — focused writing.");
+  await page.getByRole("button", { name: "Save my daily plan and time map" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved daily plan and time map");
+
+  await date.fill("2026-12-15");
+  await expect(outcome).toHaveValue("");
+  await expect(morning).toHaveValue("");
+  await outcome.fill("Prepare the next day's priorities.");
+  await morning.fill("09:00 — project preparation.");
+  await page.getByRole("button", { name: "Save my daily plan and time map" }).click();
+
+  await date.fill("2026-12-14");
+  await expect(outcome).toHaveValue("Finish the December planning review.");
+  await expect(morning).toHaveValue("08:00 — focused writing.");
+  await date.fill("2026-12-15");
+  await expect(outcome).toHaveValue("Prepare the next day's priorities.");
+  await expect(morning).toHaveValue("09:00 — project preparation.");
+
+  await page.reload();
+  await nav(page, "Journal").click();
+  await expect(date).toHaveValue("2026-12-15");
+  await expect(outcome).toHaveValue("Prepare the next day's priorities.");
+  await expect(morning).toHaveValue("09:00 — project preparation.");
+  await date.fill("2026-12-14");
+  await expect(outcome).toHaveValue("Finish the December planning review.");
+  await expect(morning).toHaveValue("08:00 — focused writing.");
+});
