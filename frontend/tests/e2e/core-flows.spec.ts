@@ -456,3 +456,32 @@ test("daily time maps remain separate by date and restore after reload", async (
   await expect(outcome).toHaveValue("Finish the December planning review.");
   await expect(morning).toHaveValue("08:00 — focused writing.");
 });
+
+
+test("weekly priorities remain separate by ISO week and restore after reload", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const week = page.getByLabel("Week beginning");
+  const weeklyPlan = page.getByLabel("My weekly priorities and schedule");
+
+  await week.fill("2026-W50");
+  await weeklyPlan.fill("Week 50: finish the current project and make time for rest.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved annual vision and planning entries");
+
+  await week.fill("2026-W51");
+  await expect(weeklyPlan).toHaveValue("");
+  await weeklyPlan.fill("Week 51: review progress and prepare the next quarter.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+
+  await week.fill("2026-W50");
+  await expect(weeklyPlan).toHaveValue("Week 50: finish the current project and make time for rest.");
+  await week.fill("2026-W51");
+  await expect(weeklyPlan).toHaveValue("Week 51: review progress and prepare the next quarter.");
+
+  await page.reload();
+  await nav(page, "Journal").click();
+  await expect(week).toHaveValue("2026-W51");
+  await expect(weeklyPlan).toHaveValue("Week 51: review progress and prepare the next quarter.");
+  await week.fill("2026-W50");
+  await expect(weeklyPlan).toHaveValue("Week 50: finish the current project and make time for rest.");
+});
