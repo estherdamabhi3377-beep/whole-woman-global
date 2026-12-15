@@ -637,13 +637,13 @@ test("annual, monthly, weekly and daily planning periods survive a full backup a
   await page.reload();
   await nav(page, "Journal").click();
   page.on("dialog", dialog => dialog.accept());
-  const restoreReload = page.waitForNavigation({ waitUntil: "load" });
   await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
     name: "whole-woman-all-planning-periods-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(backup)),
   });
-  await restoreReload;
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("wow-vision-2027"))).toBe("2027 annual vision retained after restore.");
+  await page.reload();
   await nav(page, "Journal").click();
 
   await expect(year).toHaveValue("2027");
@@ -663,4 +663,46 @@ test("annual, monthly, weekly and daily planning periods survive a full backup a
   await expect(weekly).toHaveValue("Week 50 priorities retained.");
   await day.fill("2026-12-14");
   await expect(daily).toHaveValue("December 14 daily outcome retained.");
+});
+
+
+test("monthly devotional reflections save independently and restore after reload", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const month = page.getByLabel("Devotional month under review");
+  const reflection = page.getByLabel("My devotional reflection");
+
+  await month.fill("2026-01");
+  await expect(page.getByRole("heading", { name: "January reading focus" })).toBeVisible();
+  await reflection.fill("January: Ruth's story reminds me to practise loyalty and wise care.");
+  await page.getByRole("button", { name: "Save my devotional reflection" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved monthly devotional reflection");
+
+  await month.fill("2026-02");
+  await expect(page.getByRole("heading", { name: "February reading focus" })).toBeVisible();
+  await expect(reflection).toHaveValue("");
+  await reflection.fill("February: Deborah and Hannah encourage prayer, courage and decisive action.");
+  await page.getByRole("button", { name: "Save my devotional reflection" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved monthly devotional reflection");
+
+  await month.fill("2026-01");
+  await expect(reflection).toHaveValue("January: Ruth's story reminds me to practise loyalty and wise care.");
+  await month.fill("2026-02");
+  await expect(reflection).toHaveValue("February: Deborah and Hannah encourage prayer, courage and decisive action.");
+
+  await page.reload();
+  await nav(page, "Journal").click();
+  await expect(month).toHaveValue("2026-02");
+  await expect(reflection).toHaveValue("February: Deborah and Hannah encourage prayer, courage and decisive action.");
+  await month.fill("2026-01");
+  await expect(reflection).toHaveValue("January: Ruth's story reminds me to practise loyalty and wise care.");
+
+  page.once("dialog", dialog => dialog.accept());
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download my data" }).click();
+  const download = await downloadPromise;
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  const backup = JSON.parse(await readFile(backupPath!, "utf8"));
+  expect(backup.records["wow-devotional-reflection-2026-01"]).toBe("January: Ruth's story reminds me to practise loyalty and wise care.");
+  expect(backup.records["wow-devotional-reflection-2026-02"]).toBe("February: Deborah and Hannah encourage prayer, courage and decisive action.");
 });
