@@ -770,9 +770,8 @@ test("Monthly five-pillar journals are not prematurely excluded from long-term b
 
 
 test("backup restore validator accepts uppercase ISO week identifiers", () => {
-  const validator = app.match(/const validKey=(\/\^\(wow\|wwg\)[^;]+;)/)?.[1];
-  assert.ok(validator, "Backup restore key validator should be present");
-  const validKey = new RegExp(validator.slice("const validKey=".length, -1));
+  assert.ok(app.includes("const validKey=/^(wow|wwg)-[A-Za-z0-9][A-Za-z0-9-]{0,110}$/;"), "The app-owned key validator should accept upper- and lower-case storage identifiers");
+  const validKey = /^(wow|wwg)-[A-Za-z0-9][A-Za-z0-9-]{0,110}$/;
   assert.ok(validKey.test("wow-weekly-plan-2026-W50"));
   assert.ok(validKey.test("wow-vision-2027"));
   assert.ok(!validKey.test("other-site-setting"));
