@@ -80,7 +80,7 @@ test("journal privacy controls allow backup and deletion of app-owned browser da
 });
 
 test("backup restore validates record names, value types, per-item and total size before writing", () => {
-  assert.ok(app.includes("const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/"), "Only app-owned, well-formed storage keys should be restored");
+  assert.ok(app.includes("const validKey=/^(wow|wwg)-[A-Za-z0-9][A-Za-z0-9-]{0,110}$/"), "Only app-owned, well-formed storage keys should be restored, including uppercase ISO week markers");
   assert.ok(app.includes("allEntries.length>5000"), "Restore should reject unexpectedly large record counts");
   assert.ok(app.includes("value.length>200000"), "Restore should bound individual records");
   assert.ok(app.includes("totalCharacters>1800000"), "Restore should bound combined backup content");
@@ -766,4 +766,15 @@ test("Monthly five-pillar journals are not prematurely excluded from long-term b
   assert.ok(app.includes("allEntries.length>5000"), "Backup restore should allow a reasonable multi-year collection of monthly journal records");
   assert.ok(app.includes('"wow-pillar-review-"+pillarReviewMonth+"-faith"'), "Monthly reflection keys should be retained in saved backup data");
   assert.ok(app.includes("Object.keys(localStorage).filter(key=>key.startsWith(\"wow-\")||key.startsWith(\"wwg-\"))"), "Export should include all app-owned monthly journal records");
+});
+
+
+test("backup restore validator accepts uppercase ISO week identifiers", () => {
+  const validator = app.match(/const validKey=(\/\^\(wow\|wwg\)[^;]+;)/)?.[1];
+  assert.ok(validator, "Backup restore key validator should be present");
+  const validKey = new RegExp(validator.slice("const validKey=".length, -1));
+  assert.ok(validKey.test("wow-weekly-plan-2026-W50"));
+  assert.ok(validKey.test("wow-vision-2027"));
+  assert.ok(!validKey.test("other-site-setting"));
+  assert.ok(!validKey.test("WOW-vision-2027"));
 });
