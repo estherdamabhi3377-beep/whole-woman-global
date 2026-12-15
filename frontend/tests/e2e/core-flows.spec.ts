@@ -580,3 +580,87 @@ test("legacy annual and monthly journal backups migrate into the selected period
   await month.fill("2024-06");
   await expect(monthly).toHaveValue("Legacy June 2024 monthly reflection.");
 });
+
+
+test("annual, monthly, weekly and daily planning periods survive a full backup and restore", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const year = page.getByLabel("Planning year");
+  const vision = page.getByLabel("My vision and direction for the year");
+  const monthlyPeriod = page.getByLabel("Month under review for personal planning");
+  const monthly = page.getByLabel("Monthly reflection and progress review");
+  const week = page.getByLabel("Week beginning");
+  const weekly = page.getByLabel("My weekly priorities and schedule");
+  const day = page.getByLabel("Planning date");
+  const daily = page.getByLabel("My main outcome for today");
+
+  await year.fill("2026");
+  await vision.fill("2026 annual vision retained after restore.");
+  await monthlyPeriod.fill("2026-01");
+  await monthly.fill("January 2026 monthly review retained.");
+  await week.fill("2026-W50");
+  await weekly.fill("Week 50 priorities retained.");
+  await day.fill("2026-12-14");
+  await daily.fill("December 14 daily outcome retained.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved annual vision and planning entries");
+  await page.getByRole("button", { name: "Save my daily plan and time map" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved daily plan and time map");
+
+  await year.fill("2027");
+  await vision.fill("2027 annual vision retained after restore.");
+  await monthlyPeriod.fill("2027-02");
+  await monthly.fill("February 2027 monthly review retained.");
+  await week.fill("2027-W05");
+  await weekly.fill("Week 5 priorities retained.");
+  await day.fill("2027-02-02");
+  await daily.fill("February 2 daily outcome retained.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+  await page.getByRole("button", { name: "Save my daily plan and time map" }).click();
+
+  page.once("dialog", dialog => dialog.accept());
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download my data" }).click();
+  const download = await downloadPromise;
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  const backup = JSON.parse(await readFile(backupPath!, "utf8"));
+  expect(backup.records["wow-vision-2026"]).toBe("2026 annual vision retained after restore.");
+  expect(backup.records["wow-vision-2027"]).toBe("2027 annual vision retained after restore.");
+  expect(backup.records["wow-monthly-review-2026-01"]).toBe("January 2026 monthly review retained.");
+  expect(backup.records["wow-monthly-review-2027-02"]).toBe("February 2027 monthly review retained.");
+  expect(backup.records["wow-weekly-plan-2026-W50"]).toBe("Week 50 priorities retained.");
+  expect(backup.records["wow-weekly-plan-2027-W05"]).toBe("Week 5 priorities retained.");
+  expect(backup.records["wow-plan-2026-12-14-goal"]).toBe("December 14 daily outcome retained.");
+  expect(backup.records["wow-plan-2027-02-02-goal"]).toBe("February 2 daily outcome retained.");
+
+  await page.evaluate(() => localStorage.clear());
+  await page.reload();
+  await nav(page, "Journal").click();
+  page.on("dialog", dialog => dialog.accept());
+  const restoreReload = page.waitForNavigation({ waitUntil: "load" });
+  await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
+    name: "whole-woman-all-planning-periods-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await restoreReload;
+  await nav(page, "Journal").click();
+
+  await expect(year).toHaveValue("2027");
+  await expect(vision).toHaveValue("2027 annual vision retained after restore.");
+  await expect(monthlyPeriod).toHaveValue("2027-02");
+  await expect(monthly).toHaveValue("February 2027 monthly review retained.");
+  await expect(week).toHaveValue("2027-W05");
+  await expect(weekly).toHaveValue("Week 5 priorities retained.");
+  await expect(day).toHaveValue("2027-02-02");
+  await expect(daily).toHaveValue("February 2 daily outcome retained.");
+
+  await year.fill("2026");
+  await expect(vision).toHaveValue("2026 annual vision retained after restore.");
+  await monthlyPeriod.fill("2026-01");
+  await expect(monthly).toHaveValue("January 2026 monthly review retained.");
+  await week.fill("2026-W50");
+  await expect(weekly).toHaveValue("Week 50 priorities retained.");
+  await day.fill("2026-12-14");
+  await expect(daily).toHaveValue("December 14 daily outcome retained.");
+});
