@@ -706,3 +706,43 @@ test("monthly devotional reflections save independently and restore after reload
   expect(backup.records["wow-devotional-reflection-2026-01"]).toBe("January: Ruth's story reminds me to practise loyalty and wise care.");
   expect(backup.records["wow-devotional-reflection-2026-02"]).toBe("February: Deborah and Hannah encourage prayer, courage and decisive action.");
 });
+
+
+test("gratitude journal keeps entries separate by date and includes them in backups", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const date = page.getByLabel("Gratitude date");
+  const entry = page.getByLabel("What am I grateful for today?");
+
+  await date.fill("2026-12-14");
+  await entry.fill("I am grateful for the encouragement and progress I experienced.");
+  await page.getByRole("button", { name: "Save my gratitude entry" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved gratitude journal entry");
+
+  await date.fill("2026-12-15");
+  await expect(entry).toHaveValue("");
+  await entry.fill("I appreciate the opportunity to learn and serve.");
+  await page.getByRole("button", { name: "Save my gratitude entry" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved gratitude journal entry");
+
+  await date.fill("2026-12-14");
+  await expect(entry).toHaveValue("I am grateful for the encouragement and progress I experienced.");
+  await date.fill("2026-12-15");
+  await expect(entry).toHaveValue("I appreciate the opportunity to learn and serve.");
+
+  await page.reload();
+  await nav(page, "Journal").click();
+  await expect(date).toHaveValue("2026-12-15");
+  await expect(entry).toHaveValue("I appreciate the opportunity to learn and serve.");
+  await date.fill("2026-12-14");
+  await expect(entry).toHaveValue("I am grateful for the encouragement and progress I experienced.");
+
+  page.once("dialog", dialog => dialog.accept());
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download my data" }).click();
+  const download = await downloadPromise;
+  const backupPath = await download.path();
+  expect(backupPath).toBeTruthy();
+  const backup = JSON.parse(await readFile(backupPath!, "utf8"));
+  expect(backup.records["wow-gratitude-2026-12-14"]).toBe("I am grateful for the encouragement and progress I experienced.");
+  expect(backup.records["wow-gratitude-2026-12-15"]).toBe("I appreciate the opportunity to learn and serve.");
+});
