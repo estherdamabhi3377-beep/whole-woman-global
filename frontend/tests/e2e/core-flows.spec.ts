@@ -363,7 +363,7 @@ test("keyboard focus can move through visible navigation and form controls on de
 
 test("five-pillar reflections for multiple months survive a real backup and restore", async ({ page }) => {
   await nav(page, "Journal").click();
-  const month = page.getByLabel("Month under review");
+  const month = page.getByRole("textbox", { name: "Month under review", exact: true });
   const pillars = [
     { label: "Faith monthly reflection", key: "faith" },
     { label: "Family and Friends monthly reflection", key: "family" },
