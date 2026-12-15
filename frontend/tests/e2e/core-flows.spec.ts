@@ -637,13 +637,13 @@ test("annual, monthly, weekly and daily planning periods survive a full backup a
   await page.reload();
   await nav(page, "Journal").click();
   page.on("dialog", dialog => dialog.accept());
+  const restoreNavigation = page.waitForNavigation({ waitUntil: "load" });
   await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
     name: "whole-woman-all-planning-periods-backup.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(backup)),
   });
-  await expect.poll(() => page.evaluate(() => localStorage.getItem("wow-vision-2027"))).toBe("2027 annual vision retained after restore.");
-  await page.reload();
+  await restoreNavigation;
   await nav(page, "Journal").click();
 
   await expect(year).toHaveValue("2027");
