@@ -394,7 +394,7 @@ test("Journal backup restore validates the file, scopes imported keys and confir
   assert.ok(app.includes("const importPersonalData=(file:File|null)=>"));
   assert.ok(app.includes("file.size>2*1024*1024"));
   assert.ok(app.includes('parsed?.product!=="Whole Woman Global"'));
-  assert.ok(app.includes('const validKey=/^(wow|wwg)-[a-z0-9][a-z0-9-]{0,110}$/'));
+  assert.ok(app.includes('const validKey=/^(wow|wwg)-[A-Za-z0-9][A-Za-z0-9-]{0,110}$/'));
   assert.ok(app.includes("allEntries.length>5000"));
   assert.ok(app.includes("value.length>200000"));
   assert.ok(app.includes("totalCharacters>1800000"));
