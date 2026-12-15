@@ -149,6 +149,7 @@ test("clearing saved data removes app records but preserves unrelated browser st
   await page.goto("/");
   await page.evaluate(() => {
     localStorage.setItem("wow-vision", "private plan");
+    localStorage.setItem("wow-gratitude-2026-12-14", "private gratitude entry");
     localStorage.setItem("unrelated-site-setting", "keep me");
   });
   await nav(page, "Journal").click();
@@ -157,9 +158,10 @@ test("clearing saved data removes app records but preserves unrelated browser st
   await page.waitForLoadState("load");
   const values = await page.evaluate(() => ({
     app: localStorage.getItem("wow-vision"),
+    gratitude: localStorage.getItem("wow-gratitude-2026-12-14"),
     unrelated: localStorage.getItem("unrelated-site-setting"),
   }));
-  expect(values).toEqual({ app: null, unrelated: "keep me" });
+  expect(values).toEqual({ app: null, gratitude: null, unrelated: "keep me" });
 });
 
 test("adult BMI calculator supports unit conversion and gives a bounded result", async ({ page }) => {
@@ -745,4 +747,47 @@ test("gratitude journal keeps entries separate by date and includes them in back
   const backup = JSON.parse(await readFile(backupPath!, "utf8"));
   expect(backup.records["wow-gratitude-2026-12-14"]).toBe("I am grateful for the encouragement and progress I experienced.");
   expect(backup.records["wow-gratitude-2026-12-15"]).toBe("I appreciate the opportunity to learn and serve.");
+});
+
+
+test("gratitude entries restore from backup and clear without affecting unrelated browser data", async ({ page }) => {
+  await page.goto("/");
+  const backup = {
+    product: "Whole Woman Global",
+    exportedAt: "2026-12-15T00:00:00.000Z",
+    records: {
+      "wow-gratitude-2026-12-14": "Restored gratitude entry for December 14.",
+      "wow-gratitude-2026-12-15": "Restored gratitude entry for December 15.",
+    },
+  };
+  await page.evaluate(() => localStorage.setItem("unrelated-site-setting", "preserve this"));
+  page.on("dialog", dialog => dialog.accept());
+  const restoreNavigation = page.waitForNavigation({ waitUntil: "load" });
+  await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
+    name: "gratitude-restore-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await restoreNavigation;
+  await nav(page, "Journal").click();
+
+  const date = page.getByLabel("Gratitude date");
+  const entry = page.getByLabel("What am I grateful for today?");
+  await date.fill("2026-12-14");
+  await expect(entry).toHaveValue("Restored gratitude entry for December 14.");
+  await date.fill("2026-12-15");
+  await expect(entry).toHaveValue("Restored gratitude entry for December 15.");
+
+  await page.evaluate(() => {
+    localStorage.setItem("wow-gratitude-2026-12-14", "Restored gratitude entry for December 14.");
+    localStorage.setItem("wow-gratitude-2026-12-15", "Restored gratitude entry for December 15.");
+  });
+  await page.getByRole("button", { name: "Clear my saved data" }).click();
+  await page.waitForLoadState("load");
+  const result = await page.evaluate(() => ({
+    first: localStorage.getItem("wow-gratitude-2026-12-14"),
+    second: localStorage.getItem("wow-gratitude-2026-12-15"),
+    unrelated: localStorage.getItem("unrelated-site-setting"),
+  }));
+  expect(result).toEqual({ first: null, second: null, unrelated: "preserve this" });
 });
