@@ -518,6 +518,9 @@ test("annual and monthly planning histories remain separate by period", async ({
   await expect(q1).toHaveValue("2026 Q1: complete the first learning milestone.");
   await month.fill("2026-01");
   await expect(monthly).toHaveValue("January 2026: establish consistent routines.");
+  // Persist the selected 2026 year and January review as the active planning context.
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved annual vision and planning entries");
 
   await page.reload();
   await nav(page, "Journal").click();
@@ -526,4 +529,54 @@ test("annual and monthly planning histories remain separate by period", async ({
   await expect(q1).toHaveValue("2026 Q1: complete the first learning milestone.");
   await month.fill("2027-01");
   await expect(monthly).toHaveValue("January 2027: review new priorities.");
+});
+
+
+test("legacy annual and monthly journal backups migrate into the selected period records", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const backup = {
+    product: "Whole Woman Global",
+    exportedAt: new Date().toISOString(),
+    records: {
+      "wow-planning-year": "2024",
+      "wow-vision": "Legacy vision from the 2024 journal.",
+      "wow-anchor-word": "Steadfast",
+      "wow-quarter-1": "Legacy Q1 action plan.",
+      "wow-quarter-2": "Legacy Q2 action plan.",
+      "wow-quarter-3": "Legacy Q3 action plan.",
+      "wow-quarter-4": "Legacy Q4 action plan.",
+      "wow-monthly-review-month": "2024-06",
+      "wow-monthly-review": "Legacy June 2024 monthly reflection.",
+    },
+  };
+
+  page.on("dialog", dialog => dialog.accept());
+  const restoreReload = page.waitForNavigation({ waitUntil: "load" });
+  await page.getByLabel("Choose a Whole Woman Global backup file").setInputFiles({
+    name: "whole-woman-legacy-planning-backup.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(backup)),
+  });
+  await restoreReload;
+  await nav(page, "Journal").click();
+
+  const year = page.getByLabel("Planning year");
+  const vision = page.getByLabel("My vision and direction for the year");
+  const q1 = page.getByLabel("Quarter 1 goals and action plan");
+  const month = page.getByLabel("Month under review for personal planning");
+  const monthly = page.getByLabel("Monthly reflection and progress review");
+  await expect(year).toHaveValue("2024");
+  await expect(vision).toHaveValue("Legacy vision from the 2024 journal.");
+  await expect(q1).toHaveValue("Legacy Q1 action plan.");
+  await expect(month).toHaveValue("2024-06");
+  await expect(monthly).toHaveValue("Legacy June 2024 monthly reflection.");
+
+  await year.fill("2025");
+  await expect(vision).toHaveValue("");
+  await month.fill("2024-07");
+  await expect(monthly).toHaveValue("");
+  await year.fill("2024");
+  await expect(vision).toHaveValue("Legacy vision from the 2024 journal.");
+  await month.fill("2024-06");
+  await expect(monthly).toHaveValue("Legacy June 2024 monthly reflection.");
 });
