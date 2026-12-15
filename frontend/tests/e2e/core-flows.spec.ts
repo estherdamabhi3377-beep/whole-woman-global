@@ -485,3 +485,45 @@ test("weekly priorities remain separate by ISO week and restore after reload", a
   await week.fill("2026-W50");
   await expect(weeklyPlan).toHaveValue("Week 50: finish the current project and make time for rest.");
 });
+
+
+test("annual and monthly planning histories remain separate by period", async ({ page }) => {
+  await nav(page, "Journal").click();
+  const year = page.getByLabel("Planning year");
+  const vision = page.getByLabel("My vision and direction for the year");
+  const q1 = page.getByLabel("Quarter 1 goals and action plan");
+  const month = page.getByLabel("Month under review for personal planning");
+  const monthly = page.getByLabel("Monthly reflection and progress review");
+
+  await year.fill("2026");
+  await vision.fill("2026: build a stable and purposeful year.");
+  await q1.fill("2026 Q1: complete the first learning milestone.");
+  await month.fill("2026-01");
+  await monthly.fill("January 2026: establish consistent routines.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved annual vision and planning entries");
+
+  await year.fill("2027");
+  await expect(vision).toHaveValue("");
+  await expect(q1).toHaveValue("");
+  await vision.fill("2027: develop the next stage of the platform.");
+  await q1.fill("2027 Q1: complete the next development milestone.");
+  await month.fill("2027-01");
+  await expect(monthly).toHaveValue("");
+  await monthly.fill("January 2027: review new priorities.");
+  await page.getByRole("button", { name: "Save my annual plan" }).click();
+
+  await year.fill("2026");
+  await expect(vision).toHaveValue("2026: build a stable and purposeful year.");
+  await expect(q1).toHaveValue("2026 Q1: complete the first learning milestone.");
+  await month.fill("2026-01");
+  await expect(monthly).toHaveValue("January 2026: establish consistent routines.");
+
+  await page.reload();
+  await nav(page, "Journal").click();
+  await expect(year).toHaveValue("2026");
+  await expect(vision).toHaveValue("2026: build a stable and purposeful year.");
+  await expect(q1).toHaveValue("2026 Q1: complete the first learning milestone.");
+  await month.fill("2027-01");
+  await expect(monthly).toHaveValue("January 2027: review new priorities.");
+});
