@@ -752,6 +752,7 @@ test("gratitude journal keeps entries separate by date and includes them in back
 
 test("gratitude entries restore from backup and clear without affecting unrelated browser data", async ({ page }) => {
   await page.goto("/");
+  await nav(page, "Journal").click();
   const backup = {
     product: "Whole Woman Global",
     exportedAt: "2026-12-15T00:00:00.000Z",
@@ -778,10 +779,6 @@ test("gratitude entries restore from backup and clear without affecting unrelate
   await date.fill("2026-12-15");
   await expect(entry).toHaveValue("Restored gratitude entry for December 15.");
 
-  await page.evaluate(() => {
-    localStorage.setItem("wow-gratitude-2026-12-14", "Restored gratitude entry for December 14.");
-    localStorage.setItem("wow-gratitude-2026-12-15", "Restored gratitude entry for December 15.");
-  });
   await page.getByRole("button", { name: "Clear my saved data" }).click();
   await page.waitForLoadState("load");
   const result = await page.evaluate(() => ({
