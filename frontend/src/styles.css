@@ -136,3 +136,70 @@
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Amazing Sisters — complete 365-day devotional */
+.wwg-devotional{max-width:1180px;margin-inline:auto}
+.wwg-devotional-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.34fr);gap:24px;align-items:center;padding:clamp(24px,5vw,52px);margin:20px 0 24px;border:1px solid #eadce8;border-radius:22px;background:linear-gradient(125deg,#fff8fc 0%,#f5eef8 58%,#fffaf2 100%)}
+.wwg-devotional-eyebrow,.wwg-devotional-prepared,.wwg-devotional-month>span,.wwg-devotional-day-title>span,.wwg-devotional-scripture>span,.wwg-devotional-anchor>span,.wwg-devotional-prayer>span,.wwg-devotional-declaration>span,.wwg-devotional-reflection>span,.wwg-devotional-closing>span{display:block;font-size:10px;letter-spacing:.16em;font-weight:800;color:#80516f}
+.wwg-devotional-hero h1{margin:8px 0;color:#3d2945;font-family:Georgia,serif;font-size:clamp(36px,6vw,64px);letter-spacing:.035em}
+.wwg-devotional-subtitle{font-family:Georgia,serif;font-size:clamp(19px,2.7vw,28px);color:#59415d;line-height:1.35}
+.wwg-devotional-prepared{margin-top:22px;letter-spacing:.04em;text-transform:none}
+.wwg-devotional-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid #ddc8d9;border-radius:50%;background:#fffafc;color:#a77a99;font-family:Georgia,serif;font-size:26px;box-shadow:0 12px 35px #6d426015}
+.wwg-devotional-mark span{font-size:clamp(42px,6vw,66px);line-height:1;color:#523b58}
+.wwg-devotional-mark small{font:800 9px system-ui;letter-spacing:.15em}
+.wwg-devotional-progress{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:18px 0}
+.wwg-devotional-progress>div:first-child{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--deep);font-size:12px}
+.wwg-devotional-progress span{color:var(--muted)}
+.wwg-devotional-track{height:8px;margin-top:12px;background:#f0e8ef;border-radius:20px;overflow:hidden}
+.wwg-devotional-track span{display:block;height:100%;background:var(--purple);border-radius:20px}
+.wwg-devotional-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 130px auto;gap:10px;align-items:end;margin:18px 0}
+.wwg-devotional-toolbar label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:var(--deep)}
+.wwg-devotional-toolbar input{width:100%;min-width:0;padding:11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.wwg-devotional-toolbar button,.wwg-devotional-day-picker>div:first-child+button{padding:11px 15px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--deep);font-weight:700}
+.wwg-devotional-layout{display:grid;grid-template-columns:minmax(190px,.3fr) minmax(0,1fr);gap:18px;align-items:start;margin:22px 0}
+.wwg-devotional-sidebar{position:sticky;top:12px;display:grid;gap:6px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.wwg-devotional-sidebar h2{font-size:16px;margin:0 0 5px;color:var(--deep)}
+.wwg-devotional-sidebar button{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;text-align:left;padding:9px;border:1px solid transparent;border-radius:9px;background:#fff;color:var(--ink)}
+.wwg-devotional-sidebar button.active{background:#f8f0f7;border-color:#dfc8dc;color:var(--deep)}
+.wwg-devotional-sidebar button span,.wwg-devotional-sidebar button small{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.wwg-devotional-sidebar button b{font-size:12px}
+.wwg-devotional-reading{min-width:0;padding:clamp(18px,3.5vw,34px);border:1px solid var(--line);border-radius:16px;background:#fff}
+.wwg-devotional-month{padding-bottom:17px;border-bottom:1px solid var(--line)}
+.wwg-devotional-month h2{margin:9px 0 0;font-family:Georgia,serif;font-size:clamp(20px,2.8vw,29px);line-height:1.3;color:var(--deep)}
+.wwg-devotional-day-title{padding:24px 0 12px}
+.wwg-devotional-day-title h2{font-family:Georgia,serif;font-size:clamp(25px,3.6vw,37px);line-height:1.2;color:var(--deep);margin:8px 0}
+.wwg-devotional-scripture{padding:16px 18px;margin:14px 0 22px;border-left:3px solid var(--gold);border-radius:0 10px 10px 0;background:#fff9ee}
+.wwg-devotional-scripture h3{margin:6px 0;color:var(--deep);font-size:20px}
+.wwg-devotional-scripture p{margin:0;font-size:12px;color:var(--muted)}
+.wwg-devotional-teaching p,.wwg-devotional-prayer p,.wwg-devotional-anchor p,.wwg-devotional-declaration p,.wwg-devotional-reflection p{font-size:14px;line-height:1.9;color:var(--ink);white-space:pre-line}
+.wwg-devotional-anchor,.wwg-devotional-prayer,.wwg-devotional-declaration,.wwg-devotional-reflection{margin:22px 0;padding:17px 19px;border-radius:12px}
+.wwg-devotional-anchor{background:#f8f2f8;border:1px solid #eaddeb}
+.wwg-devotional-prayer{background:#f6f8f5;border:1px solid #e2e9df}
+.wwg-devotional-declaration{background:#fff8ec;border:1px solid #f0e2c6}
+.wwg-devotional-reflection{background:#f7f7fb;border:1px solid #e7e5ef}
+.wwg-devotional-anchor p,.wwg-devotional-prayer p,.wwg-devotional-declaration p,.wwg-devotional-reflection p{margin:8px 0 0}
+.wwg-devotional-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.wwg-devotional-actions>div{display:flex;gap:8px}
+.wwg-devotional-actions>div button{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--deep);font-weight:650}
+.wwg-devotional-actions button:disabled{opacity:.4;cursor:not-allowed}
+.wwg-devotional-day-picker{margin:28px 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.wwg-devotional-day-picker>div:first-child{display:inline-block}
+.wwg-devotional-day-picker h2{margin:0;color:var(--deep);font-size:20px}
+.wwg-devotional-day-picker>div:first-child p{margin:5px 0 15px;font-size:12px;color:var(--muted)}
+.wwg-devotional-days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:460px;overflow:auto;margin-top:12px}
+.wwg-devotional-days button{display:grid;grid-template-columns:35px minmax(0,1fr) 16px;gap:8px;align-items:center;text-align:left;padding:9px;border:1px solid #eee7ee;border-radius:8px;background:#fff;color:var(--ink);font-size:11px}
+.wwg-devotional-days button.active{border-color:var(--purple);background:#f8f0f7}
+.wwg-devotional-days button span{font-variant-numeric:tabular-nums;color:var(--muted)}
+.wwg-devotional-days button b{font-weight:600}
+.wwg-devotional-days button i{color:#28734b;font-style:normal;font-weight:800}
+.wwg-devotional-search-results{display:grid;gap:6px;margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.wwg-devotional-search-results>strong{font-size:12px;color:var(--deep)}
+.wwg-devotional-search-results button{display:grid;gap:3px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.wwg-devotional-search-results button span,.wwg-devotional-search-results button small{font-size:10px;color:var(--muted)}
+.wwg-devotional-search-results button b{font-size:13px;color:var(--deep)}
+.wwg-devotional-closing{margin:24px 0;padding:22px;border:1px solid #eadce8;border-radius:15px;background:#fff8fc}
+.wwg-devotional-closing p{white-space:pre-line;font-size:13px;line-height:1.8}
+.wwg-devotional-closing strong{display:block;margin-top:16px;color:var(--deep);line-height:1.7}
+@media(max-width:760px){.wwg-devotional-hero{grid-template-columns:1fr}.wwg-devotional-mark{display:none}.wwg-devotional-layout{grid-template-columns:1fr}.wwg-devotional-sidebar{position:static;grid-template-columns:repeat(3,minmax(0,1fr))}.wwg-devotional-sidebar h2{grid-column:1/-1}.wwg-devotional-sidebar button{grid-template-columns:1fr;gap:2px;text-align:center}.wwg-devotional-sidebar button small{display:none}.wwg-devotional-toolbar{grid-template-columns:minmax(0,1fr) 100px}.wwg-devotional-toolbar>button{grid-column:1/-1}.wwg-devotional-days{grid-template-columns:1fr}}
+@media(max-width:430px){.wwg-devotional-sidebar{grid-template-columns:repeat(2,minmax(0,1fr))}.wwg-devotional-toolbar{grid-template-columns:minmax(0,1fr) 86px}.wwg-devotional-actions{align-items:stretch}.wwg-devotional-actions>button,.wwg-devotional-actions>div{width:100%}.wwg-devotional-actions>div button{flex:1}.wwg-devotional-progress>div:first-child{display:grid}}
