@@ -32,5 +32,5 @@ test("devotional reader exposes monthly navigation, search, progress and daily a
     assert.ok(page.includes(text), "Missing devotional reader feature: " + text);
   }
   assert.ok(app.includes('["devotional","Devotional"]'));
-  assert.ok(app.includes('Annual Bible Reading Plan'));
+  assert.ok(app.includes('Bible Reading for the Year'));
 });
