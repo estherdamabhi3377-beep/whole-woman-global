@@ -1,17 +1,17 @@
 export type DevotionalEntry = { day:number; month:string; title:string; scripture:string; theme:string; teaching:string; anchor:string; prayer:string; declaration:string; reflection:string };
 export const devotionalThemes: Record<string,string> = {
-  "January": "Discovering who you are in God and becoming intentional about the life He has",
+  "January": "Discovering who you are in God and becoming intentional about the life He has entrusted to you.",
   "February": "Growing in prayer, thanksgiving, spiritual maturity and confidence in God's Word.",
-  "March": "Recognising opportunities, developing healthy relationships and becoming a woman",
-  "April": "Building homes and relationships through love, wisdom, communication and",
-  "May": "Developing capacity, using gifts, pursuing excellence and making meaningful",
-  "June": "Allowing God’s truth to shape your response to disappointment, grief, emotional wounds",
+  "March": "Recognising opportunities, developing healthy relationships and becoming a woman whose character supports meaningful influence.",
+  "April": "Building homes and relationships through love, wisdom, communication and responsibility.",
+  "May": "Developing capacity, using gifts, pursuing excellence and making meaningful contributions.",
+  "June": "Allowing God’s truth to shape your response to disappointment, grief, emotional wounds and new beginnings.",
   "July": "Developing resilient faith, confronting fear and moving forward with courage.",
-  "August": "Managing resources, developing financial wisdom, practising generosity and building",
+  "August": "Managing resources, developing financial wisdom, practising generosity and building responsibly.",
   "September": "Developing discernment, seeking God's counsel and making wise decisions.",
-  "October": "Preparing for responsibility, expanding knowledge and developing the capacity to",
-  "November": "Living fruitfully, serving others, developing meaningful influence and leaving a positive",
-  "December": "Remembering God's goodness, reviewing the year, celebrating growth and preparing for"
+  "October": "Preparing for responsibility, expanding knowledge and developing the capacity to handle meaningful opportunities.",
+  "November": "Living fruitfully, serving others, developing meaningful influence and leaving a positive legacy.",
+  "December": "Remembering God's goodness, reviewing the year, celebrating growth and preparing for the next season."
 };
 export const devotionalEntries: DevotionalEntry[] = [
   {
