@@ -4306,7 +4306,7 @@ export const devotionalEntries: DevotionalEntry[] = [
     "theme": "Remembering God's goodness, reviewing the year, celebrating growth and preparing for",
     "teaching": "Thank God for women who have prayed with you, encouraged you, corrected you and celebrated your progress. Consider how you can become an even more supportive sister to others.",
     "anchor": "",
-    "prayer": "Father, strengthen El Shalom WholeWomen Hub and help us grow in love and truth. Amen.",
+    "prayer": "Father, strengthen El Shaddai Women Hope and help us grow in love and truth. Amen.",
     "declaration": "I will contribute to a sisterhood where women encourage, strengthen and build one another.",
     "reflection": ""
   },
@@ -4395,4 +4395,4 @@ export const devotionalEntries: DevotionalEntry[] = [
     "reflection": "What are the five most important lessons you are taking from this devotional year, and what practical steps will you take to live them out?"
   }
 ];
-export const devotionalClosingMessage = "May this devotional become more than something you read each morning. May it influence how you pray, speak, think, make decisions, handle money, nurture your family, pursue your career and relate with other people. Remember these five commitments throughout your journey: 1. I will grow spiritually and remain grounded in God's Word. 2. I will nurture healthy relationships and contribute positively to my family and community. 3. I will develop my knowledge, gifts and professional abilities. 4. I will manage my health, emotions, time and resources responsibly. 5. I will live with gratitude, integrity, courage and purpose. A final word: The goal is not simply to complete 365 readings. The goal is to become a woman who increasingly lives out the truth she has received. With love, faith and purpose, El Shalom WholeWomen Hub";
+export const devotionalClosingMessage = "May this devotional become more than something you read each morning. May it influence how you pray, speak, think, make decisions, handle money, nurture your family, pursue your career and relate with other people. Remember these five commitments throughout your journey: 1. I will grow spiritually and remain grounded in God's Word. 2. I will nurture healthy relationships and contribute positively to my family and community. 3. I will develop my knowledge, gifts and professional abilities. 4. I will manage my health, emotions, time and resources responsibly. 5. I will live with gratitude, integrity, courage and purpose. A final word: The goal is not simply to complete 365 readings. The goal is to become a woman who increasingly lives out the truth she has received. With love, faith and purpose, El Shaddai Women Hope";
