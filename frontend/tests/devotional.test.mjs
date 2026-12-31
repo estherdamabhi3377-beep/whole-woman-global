@@ -31,6 +31,6 @@ test("devotional reader exposes monthly navigation, search, progress and daily a
   for (const text of ["AMAZING SISTERS","365 Days of Prayer, Purpose and Whole Womanhood","El Shaddai Women Hope","Search title, Scripture or topic","Mark today's reading complete","Browse all 365 days","READ AND MEDITATE","PRAYER","I SPEAK THIS INTO BEING"]) {
     assert.ok(page.includes(text), "Missing devotional reader feature: " + text);
   }
-  assert.ok(app.includes('["devotional","Devotional"]'));
+  assert.ok(app.includes('["devotional","365-Day Devotional"]'));
   assert.ok(app.includes('Bible Reading for the Year'));
 });
