@@ -9,7 +9,7 @@ test("WHOLE Women Devotional Calendar lists twelve months with identifiable bibl
   assert.ok(!/Edith|requires confirmation|biblical identity.*confirm/i.test(block), "Do not publish unresolved names or references");
   assert.ok(block.includes("The Samaritan woman — John 4:1–42"));
   assert.ok(block.includes("Leah — Genesis 29:16–35"));
-  assert.ok(app.includes("Annual Bible Reading Plan"), "The monthly Scripture calendar must be clearly labelled as the annual Bible reading plan");
+  assert.ok(app.includes("Bible Reading for the Year"), "The monthly Scripture calendar must be clearly labelled as the annual Bible reading plan");
   assert.ok(app.includes("devotional"), "The separate 365-day devotional must remain available in navigation");
 });
 
